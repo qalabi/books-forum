@@ -73,11 +73,14 @@ button,input,textarea,select{font-family:inherit}
  var bar=document.getElementById('a2hs'),t=document.getElementById('a2hs-t'),ok=document.getElementById('a2hs-ok'),no=document.getElementById('a2hs-no'),dp=null;
  var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  var dismissed=false;try{dismissed=localStorage.getItem('a2hs-dismissed')==='1'}catch(e){}
- function show(msg,btn){if(standalone||dismissed)return;t.textContent=msg;ok.hidden=!btn;bar.style.display='flex'}
+ function fitBar(){var h=bar.offsetHeight;document.body.style.paddingBottom=h?(h+24)+'px':''}
+ function hideBar(){bar.style.display='none';document.body.style.paddingBottom=''}
+ function show(msg,btn){if(standalone||dismissed)return;t.textContent=msg;ok.hidden=!btn;bar.style.display='flex';fitBar()}
+ addEventListener('resize',function(){if(bar.style.display!=='none')fitBar()});
  addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show('ثبّت التطبيق على شاشة موبايلك.',true)});
- ok.onclick=function(){if(dp){dp.prompt();dp=null;bar.style.display='none'}};
- no.onclick=function(){bar.style.display='none';try{localStorage.setItem('a2hs-dismissed','1')}catch(e){}};
- addEventListener('appinstalled',function(){bar.style.display='none'});
+ ok.onclick=function(){if(dp){dp.prompt();dp=null;hideBar()}};
+ no.onclick=function(){hideBar();try{localStorage.setItem('a2hs-dismissed','1')}catch(e){}};
+ addEventListener('appinstalled',function(){hideBar()});
  if(/iphone|ipad|ipod/i.test(navigator.userAgent))show('على الآيفون: اضغط مشاركة ثم "إضافة إلى الشاشة الرئيسية".',false);
 })();
 </script><style>.q-status{margin:0 0 14px;font-size:13.5px;line-height:1.65;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
