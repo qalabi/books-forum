@@ -77,23 +77,46 @@ button,input,textarea,select{font-family:inherit}
 .sh-actions .sh-alt{background:transparent;color:var(--ink)}
 .sh-actions .sh-close{margin-inline-start:auto;border:1px solid var(--line-2);background:transparent;border-radius:10px;min-height:46px;padding:0 16px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
 @media(max-width:420px){.q-actions{flex-wrap:wrap}}
+
+.theme-card{margin:16px 0 0;background:linear-gradient(180deg,#eef1ff,#ffffff);border:1px solid #dfe4ff;border-radius:var(--r);padding:16px 18px}
+.theme-label{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent-2)}
+.theme-title{margin:0 0 6px;font-size:clamp(19px,2.6vw,24px);font-weight:800;color:var(--ink)}
+.theme-line{margin:0 0 6px;font-size:14.5px;color:var(--ink-2)}
+.theme-count{margin:0;font-size:13px;font-weight:700;color:var(--ink-3)}
+.q-tag-theme{color:#123bd0;background:#eef1ff}
+.q-idea .q-text{border-inline-start-color:#8c7a5b}
+.idea-note{margin:-6px 0 14px;font-size:14.5px;color:var(--ink-2)}
+.idea-list{margin-top:6px}
+.idea-form{margin-bottom:8px}
 </style><script>
 (function(){
 'use strict';
 
 var KEY='books-forum-save-v1';
-var SEED='seed-2026-12-02';
+var SEED='seed-2026-12-03';
 var BOOK={title:'ظل الفانوس',author:'مؤلف تجريبي',site:'منتدى الكتب'};
 var FB={apiKey:'AIzaSyBBcWoFINgWYSSEMl_sHoZRvkum2X_nH4o',projectId:'booksforumquotes'};
 var colors=['#5b6b8c','#8c5b5b','#5b8c72','#8c7a5b','#7a5b8c'];
 
+var THEMES=[
+ {day:'الأحد',name:'يوم الفلوس والأعمال',line:'كتب عن الفلوس والشغل والبزنس، وأفكار عملية منها.'},
+ {day:'الاثنين',name:'يوم الفلسفة والفكر',line:'كتب بتسأل أسئلة كبيرة، وأفكار بتخليك تقف وتفكر.'},
+ {day:'الثلاثاء',name:'يوم الخيال العلمي',line:'عوالم مستقبلية وتكنولوجيا، وأسئلة عن اللي جاي.'},
+ {day:'الأربعاء',name:'يوم السيرة والذكريات',line:'حكايات ناس حقيقية، وكتابات عن حياتهم.'},
+ {day:'الخميس',name:'يوم الشعر',line:'بيت شعر أو جملة موزونة عجبتك، من أي كتاب.'},
+ {day:'الجمعة',name:'يوم القراية الهادية',line:'كتاب قصير أو فصل واحد تقراه في هدوء.'},
+ {day:'السبت',name:'يوم الرواية الرومانسية',line:'حكايات حب وروايات رومانسية، واقتباسات منها.'}
+];
+var today=THEMES[new Date().getDay()];
+
 var seedQuotes=[
- {id:'s1',who:'ليلى (عضو تجريبي)',c:colors[0],when:'من ساعتين',page:12,likes:14,text:'اللي بيمشي ورا الضوء بيوصل، حتى لو الطريق طويل.',replies:[{who:'عمر (عضو تجريبي)',c:colors[1],text:'الجملة دي فكرتني ببداية الفصل التاني، أحلى حاجة في الكتاب.'}],seed:true},
- {id:'s2',who:'عمر (عضو تجريبي)',c:colors[1],when:'من 5 ساعات',page:47,likes:9,text:'القراية مش سباق، هي مكان بترجعله كل ما تحتاج.',replies:[],seed:true},
- {id:'s3',who:'سلمى (عضو تجريبي)',c:colors[2],when:'إمبارح',page:83,likes:21,text:'كل كتاب بتخلّصه بيسيب فيك حاجة، حتى لو ما كنتش واخد بالك.',replies:[{who:'ليلى (عضو تجريبي)',c:colors[0],text:'فعلًا، أنا بعيد قرايتها كل فترة.'},{who:'يوسف (عضو تجريبي)',c:colors[3],text:'ممكن نعمل قراية جماعية للفصل ده؟'}],seed:true}
+ {id:'s1',who:'ليلى (عضو تجريبي)',c:colors[0],when:'من ساعتين',page:12,likes:14,text:'اللي بيمشي ورا الضوء بيوصل، حتى لو الطريق طويل.',replies:[{who:'عمر (عضو تجريبي)',c:colors[1],text:'الجملة دي فكرتني ببداية الفصل التاني، أحلى حاجة في الكتاب.'}],seed:true,kind:'quote'},
+ {id:'s2',who:'عمر (عضو تجريبي)',c:colors[1],when:'من 5 ساعات',page:47,likes:9,text:'القراية مش سباق، هي مكان بترجعله كل ما تحتاج.',replies:[],seed:true,kind:'quote'},
+ {id:'s3',who:'سلمى (عضو تجريبي)',c:colors[2],when:'إمبارح',page:83,likes:21,text:'كل كتاب بتخلّصه بيسيب فيك حاجة، حتى لو ما كنتش واخد بالك.',replies:[{who:'ليلى (عضو تجريبي)',c:colors[0],text:'فعلًا، أنا بعيد قرايتها كل فترة.'},{who:'يوسف (عضو تجريبي)',c:colors[3],text:'ممكن نعمل قراية جماعية للفصل ده؟'}],seed:true,kind:'quote'},
+ {id:'i1',who:'سلمى (عضو تجريبي)',c:colors[2],when:'من 3 ساعات',page:0,likes:7,text:'الكتاب مش عن الفانوس، هو عن اللي بيدوّر على نور ومش عارف هو فين. كل فصل بيقرّب حد من حاجة ويبعّده عن حاجة تانية.',replies:[],seed:true,kind:'idea'}
 ];
 
-var quotes=[], openId=null, youName='', status='local';
+var posts=[], openId=null, youName='', status='local';
 var cards=[].slice.call(document.querySelectorAll('.q-card')).filter(function(x){return !x.classList.contains('q-reply')});
 var host=cards[0].parentNode;
 cards.forEach(function(x){x.remove()});
@@ -102,32 +125,56 @@ var heading=[].slice.call(document.querySelectorAll('h1,h2,h3,div,span,p')).filt
 var statusEl=document.createElement('p'); statusEl.className='q-status'; statusEl.id='q-status';
 wrap.parentNode.insertBefore(statusEl,wrap);
 
+/* ---------- today's theme block ---------- */
+var callout=document.querySelector('.file-callout');
+var themeEl=document.createElement('section');
+themeEl.className='theme-card'; themeEl.id='theme-card';
+if(callout&&callout.parentNode)callout.parentNode.insertBefore(themeEl,callout.nextSibling);
+
+/* ---------- ideas section ---------- */
+var closing=document.querySelector('.file-closing');
+var ideaSection=document.createElement('section');
+ideaSection.className='file-group'; ideaSection.id='ideas';
+ideaSection.innerHTML='<hgroup class="file-group-head"><p class="file-group-label">شارك أفكارك</p><h2 id="ideas-h" class="file-group-heading">الكتاب بيتكلم عن إيه؟</h2></hgroup>'+
+ '<p class="idea-note">مش لازم اقتباس. اكتب رأيك في اللي الكتاب بيقوله، أو الحكاية اللي ورا السطور.</p>'+
+ '<div class="q-form idea-form"><label>اسمك<input placeholder="مثلًا: سارة" value=""/></label><label>صفحة (اختياري)<input inputMode="numeric" placeholder="مثلًا: 52" value=""/></label><label>فكرتك<textarea rows="3" placeholder="الكتاب بيقول إن..."></textarea></label><button class="go" disabled="">انشر الفكرة</button></div>'+
+ '<div class="idea-list" id="idea-list"></div>';
+if(closing&&closing.parentNode)closing.parentNode.insertBefore(ideaSection,closing);
+
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function av(n,c,sz){return '<div class="q-av" style="background:'+c+(sz?';width:'+sz+'px;height:'+sz+'px':'')+'">'+esc((n||'؟').trim().charAt(0))+'</div>'}
+function isToday(ms){if(!ms)return false;var a=new Date(ms),b=new Date();return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
+function whenText(q){
+ if(q.seed||!q.at)return q.when;
+ var mins=Math.floor((Date.now()-q.at)/60000);
+ if(mins<1)return 'دلوقتي';
+ if(mins<60)return 'من '+mins+' دقيقة';
+ var h=Math.floor(mins/60); if(h<24)return 'من '+h+' ساعة';
+ var d=Math.floor(h/24); if(d===1)return 'إمبارح'; if(d<7)return 'من '+d+' أيام';
+ return 'من '+Math.floor(d/7)+' أسبوع';
+}
 
 /* ---------- device store ---------- */
 function readStore(){
  try{
   var raw=localStorage.getItem(KEY); if(!raw)return null;
-  var o=JSON.parse(raw); if(!o||typeof o!=='object'||!Array.isArray(o.quotes))return null;
+  var o=JSON.parse(raw); if(!o||typeof o!=='object'||!Array.isArray(o.posts))return null;
   return o;
  }catch(e){return null}
 }
 function writeStore(){
- try{
-  localStorage.setItem(KEY,JSON.stringify({v:2,seed:SEED,you:youName,quotes:quotes}));
-  return true;
- }catch(e){return false}
+ try{localStorage.setItem(KEY,JSON.stringify({v:3,seed:SEED,you:youName,posts:posts}));return true}catch(e){return false}
 }
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function normalise(q){
  if(!q||typeof q!=='object')return null;
- var page=parseInt(q.page,10); if(!isFinite(page)||page<1)page=1;
+ var page=parseInt(q.page,10); if(!isFinite(page)||page<0)page=0;
  var out={id:String(q.id||('l-'+Date.now()+'-'+Math.random().toString(36).slice(2,7))),
   who:String(q.who||'عضو'),c:String(q.c||colors[0]),when:String(q.when||'دلوقتي'),
   page:page,likes:isFinite(q.likes)?+q.likes:0,text:String(q.text||''),
   replies:Array.isArray(q.replies)?q.replies.map(function(r){return {who:String(r&&r.who||'عضو'),c:String(r&&r.c||colors[1]),text:String(r&&r.text||'')}}):[],
-  seed:!!q.seed,mine:!!q.mine,remoteId:q.remoteId?String(q.remoteId):'',pending:!!q.pending};
+  seed:!!q.seed,mine:!!q.mine,remoteId:q.remoteId?String(q.remoteId):'',pending:!!q.pending,
+  kind:(q.kind==='idea'?'idea':'quote'),theme:q.theme?String(q.theme):'',at:isFinite(q.at)?+q.at:0};
  if(!out.text)return null;
  return out;
 }
@@ -135,12 +182,12 @@ function loadLocal(){
  var stored=readStore();
  if(stored&&stored.seed===SEED){
   youName=typeof stored.you==='string'?stored.you:'';
-  quotes=stored.quotes.map(normalise).filter(Boolean);
-  var have={}; quotes.forEach(function(q){have[q.id]=1});
-  seedQuotes.forEach(function(s){if(!have[s.id])quotes.push(clone(s))});
+  posts=stored.posts.map(normalise).filter(Boolean);
+  var have={}; posts.forEach(function(q){have[q.id]=1});
+  seedQuotes.forEach(function(s){if(!have[s.id])posts.push(clone(s))});
  }else{
-  var mine=stored&&Array.isArray(stored.quotes)?stored.quotes.map(normalise).filter(function(q){return q&&!q.seed&&(q.mine||q.remoteId)}):[];
-  quotes=seedQuotes.map(clone).concat(mine);
+  var mine=stored&&Array.isArray(stored.posts)?stored.posts.map(normalise).filter(function(q){return q&&!q.seed&&(q.mine||q.remoteId)}):[];
+  posts=seedQuotes.map(clone).concat(mine);
   if(stored&&typeof stored.you==='string')youName=stored.you;
  }
  writeStore();
@@ -151,28 +198,28 @@ function fsBase(){return 'https://firestore.googleapis.com/v1/projects/'+encodeU
 function fsOn(){return !!(FB&&FB.apiKey&&FB.projectId&&window.fetch)}
 function toFields(q){
  return {
-  text:{stringValue:q.text},page:{integerValue:String(q.page)},who:{stringValue:q.who},
-  book:{stringValue:BOOK.title},author:{stringValue:BOOK.author},created:{timestampValue:new Date().toISOString()}
+  text:{stringValue:q.text},page:{integerValue:String(q.page||0)},who:{stringValue:q.who},
+  book:{stringValue:BOOK.title},author:{stringValue:BOOK.author},created:{timestampValue:new Date(q.at||Date.now()).toISOString()},
+  kind:{stringValue:q.kind||'quote'},theme:{stringValue:q.theme||''}
  };
 }
 function fromDoc(d){
  var f=(d&&d.fields)||{};
- function sv(k){return f[k]&&(f[k].stringValue!==undefined?f[k].stringValue:(f[k].integerValue!==undefined?f[k].integerValue:''))||''}
+ function sv(k){if(!f[k])return '';if(f[k].stringValue!==undefined)return f[k].stringValue;if(f[k].integerValue!==undefined)return f[k].integerValue;if(f[k].timestampValue!==undefined)return f[k].timestampValue;return ''}
  var t=String(sv('text')||''); if(!t)return null;
- var page=parseInt(sv('page'),10); if(!isFinite(page)||page<1)page=1;
+ var page=parseInt(sv('page'),10); if(!isFinite(page)||page<0)page=0;
+ var at=Date.parse(String(sv('created')||''))||0;
+ var kind=String(sv('kind')||'quote')==='idea'?'idea':'quote';
  return {id:'r-'+String(d.name||'').split('/').pop(),who:String(sv('who')||'عضو'),c:colors[3],
-  when:'من السيرفر',page:page,likes:0,text:t,replies:[],remoteId:String(d.name||'').split('/').pop(),seed:false,mine:false,pending:false};
+  when:'من السيرفر',page:page,likes:0,text:t,replies:[],remoteId:String(d.name||'').split('/').pop(),
+  seed:false,mine:false,pending:false,kind:kind,theme:String(sv('theme')||''),at:at};
 }
 function fetchShared(){
  if(!fsOn())return Promise.reject(new Error('off'));
  var body={structuredQuery:{from:[{collectionId:'quotes'}],orderBy:[{field:{fieldPath:'created'},direction:'DESCENDING'}],limit:100}};
  return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
-  .then(function(rows){
-   var out=[];
-   (Array.isArray(rows)?rows:[]).forEach(function(row){var q=fromDoc(row.document);if(q)out.push(q)});
-   return out;
-  });
+  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(row){var q=fromDoc(row.document);if(q)out.push(q)});return out});
 }
 function postShared(q){
  if(!fsOn())return Promise.reject(new Error('off'));
@@ -181,82 +228,110 @@ function postShared(q){
   .then(function(doc){return String((doc&&doc.name||'').split('/').pop())});
 }
 function mergeRemote(remote){
- var byRemote={};
- quotes.forEach(function(q){if(q.remoteId)byRemote[q.remoteId]=q});
+ var byRemote={}; posts.forEach(function(q){if(q.remoteId)byRemote[q.remoteId]=q});
  remote.forEach(function(r){
   var have=byRemote[r.remoteId];
-  if(have){have.when=r.when;return}
-  quotes.unshift(r);
+  if(have){if(r.at&&!have.at)have.at=r.at;return}
+  posts.unshift(r);
  });
 }
 function syncIn(){
  if(!fsOn()){status='local';paintStatus();return}
  status='loading';paintStatus();
- fetchShared().then(function(remote){
-  mergeRemote(remote); status='shared'; writeStore(); render(); paintStatus();
-  flushPending();
- }).catch(function(){status='local';paintStatus()});
+ fetchShared().then(function(remote){mergeRemote(remote);status='shared';writeStore();render();paintStatus();flushPending()})
+  .catch(function(){status='local';paintStatus()});
 }
 function flushPending(){
  if(!fsOn())return;
- quotes.filter(function(q){return q.pending&&!q.remoteId}).forEach(function(q){
-  postShared(q).then(function(id){
-   q.remoteId=id;q.pending=false;writeStore();render();
-  }).catch(function(){});
+ posts.filter(function(q){return q.pending&&!q.remoteId}).forEach(function(q){
+  postShared(q).then(function(id){q.remoteId=id;q.pending=false;writeStore();render()}).catch(function(){});
  });
 }
 
-/* ---------- render ---------- */
+/* ---------- status + theme paint ---------- */
 function paintStatus(){
  var map={
-  loading:'بنجيب اقتباسات الأعضاء…',
-  shared:'مشترك: الاقتباسات بتحفظ في السيرفر وبتظهر لكل الأعضاء، ونسخة على جهازك كمان.',
-  local:fsOn()?'مفيش اتصال بالسيرفر دلوقتي: الاقتباسات الجديدة بتتحفظ على جهازك، وهتترفع أول ما الاتصال يرجع.':'محفوظ على جهازك بس (مفيش سيرفر متوصل).'
+  loading:'بنجيب كلام الأعضاء…',
+  shared:'مشترك: الاقتباسات والأفكار بتتحفظ في السيرفر وبتظهر لكل الأعضاء، ونسخة على جهازك كمان.',
+  local:fsOn()?'مفيش اتصال بالسيرفر دلوقتي: اللي بتكتبه بيتحفظ على جهازك، وهيترفع أول ما الاتصال يرجع.':'محفوظ على جهازك بس (مفيش سيرفر متوصل).'
  };
  statusEl.textContent=map[status]||map.local;
  statusEl.setAttribute('data-state',status);
 }
-function render(){
- if(heading)heading.textContent='الاقتباسات والردود ('+quotes.length+')';
- wrap.innerHTML=quotes.map(function(q){
-  var rs=q.replies.map(function(r){return '<div class="q-card q-reply"><div class="q-head">'+av(r.who,r.c,32)+'<div class="q-name">'+esc(r.who)+'</div></div><p class="q-text" style="border-inline-start-width:0;padding-inline-start:0">'+esc(r.text)+'</p></div>'}).join('');
-  var box=openId===q.id?'<div class="q-form" style="margin-top:12px"><textarea rows="2" id="rb" placeholder="اكتب ردك"></textarea><button class="go" data-send="'+esc(q.id)+'">ابعت الرد</button></div>':'';
-  var badge=q.remoteId?'<span class="q-tag">مشترك</span>':(q.mine?'<span class="q-tag q-tag-local">على جهازك</span>':'');
-  return '<div class="q-card"><div class="q-head">'+av(q.who,q.c)+'<div><div class="q-name">'+esc(q.who)+'</div><div class="q-meta">'+esc(q.when)+' '+badge+'</div></div></div><p class="q-text">'+esc(q.text)+'</p><span class="q-page">صفحة '+q.page+'</span>'+rs+'<div class="q-actions"><button data-like="'+esc(q.id)+'">أعجبني · '+q.likes+'</button><button data-reply="'+esc(q.id)+'">رد ('+q.replies.length+')</button><button data-share="'+esc(q.id)+'" aria-label="مشاركة الاقتباس كصورة">صورة</button></div>'+box+'</div>'}).join('');
+function paintTheme(){
+ var mine=posts.filter(function(q){return q.theme===today.name&&isToday(q.at)});
+ var qn=mine.filter(function(q){return q.kind==='quote'}).length, inn=mine.filter(function(q){return q.kind==='idea'}).length;
+ var count=mine.length?('النهاردة في الثيم ده: '+qn+' اقتباس و'+inn+' فكرة.'):'مفيش حاجة في الثيم ده النهاردة، ابدأ انت.';
+ themeEl.innerHTML='<p class="theme-label">نهار النهاردة</p>'+
+  '<h2 class="theme-title">'+esc(today.day)+' · '+esc(today.name)+'</h2>'+
+  '<p class="theme-line">'+esc(today.line)+'</p>'+
+  '<p class="theme-count">'+esc(count)+'</p>';
 }
-wrap.addEventListener('click',function(e){
- var b=e.target.closest('button'); if(!b)return;
- var l=b.getAttribute('data-like'),r=b.getAttribute('data-reply'),s=b.getAttribute('data-send'),sh=b.getAttribute('data-share');
- if(l){quotes.forEach(function(q){if(q.id===l)q.likes++});writeStore();render()}
- else if(r){openId=openId===r?null:r;render()}
- else if(sh){var q=findQuote(sh);if(q)openShare(q)}
- else if(s){var ta=document.getElementById('rb');var v=ta?ta.value.trim():'';if(!v)return;
-  quotes.forEach(function(q){if(q.id===s)q.replies.push({who:(youName||'أنت')+' (تجريبي)',c:colors[4],text:v})});
-  openId=null;writeStore();render()}
-});
-function findQuote(id){for(var i=0;i<quotes.length;i++){if(quotes[i].id===id)return quotes[i]}return null}
 
-/* ---------- posting ---------- */
-var form=document.querySelector('.q-form'),inp=form.querySelectorAll('input'),ta=form.querySelector('textarea'),go=form.querySelector('.go');
-if(youName)inp[0].value=youName;
-function chk(){go.disabled=!(inp[0].value.trim()&&ta.value.trim()&&+inp[1].value>0)}
-inp[1].addEventListener('input',function(){inp[1].value=inp[1].value.replace(/[^0-9]/g,'');chk()});
-inp[0].addEventListener('input',function(){youName=inp[0].value.trim();writeStore();chk()});
-ta.addEventListener('input',chk); chk();
-go.addEventListener('click',function(){
- if(go.disabled)return;
- var q={id:'l-'+Date.now(),who:inp[0].value.trim()+' (تجريبي)',c:colors[quotes.length%5],when:'دلوقتي',
-  page:+inp[1].value,likes:0,text:ta.value.trim(),replies:[],mine:true,pending:true,remoteId:'',seed:false};
- youName=inp[0].value.trim();
- quotes.unshift(q); inp[1].value=''; ta.value=''; chk(); writeStore(); render();
- if(fsOn()){
-  postShared(q).then(function(id){q.remoteId=id;q.pending=false;writeStore();render()})
-   .catch(function(){status='local';paintStatus()});
- }
-});
+/* ---------- render ---------- */
+function cardHtml(q){
+ var rs=q.replies.map(function(r){return '<div class="q-card q-reply"><div class="q-head">'+av(r.who,r.c,32)+'<div class="q-name">'+esc(r.who)+'</div></div><p class="q-text" style="border-inline-start-width:0;padding-inline-start:0">'+esc(r.text)+'</p></div>'}).join('');
+ var box=openId===q.id?'<div class="q-form" style="margin-top:12px"><textarea rows="2" id="rb" placeholder="اكتب ردك"></textarea><button class="go" data-send="'+esc(q.id)+'">ابعت الرد</button></div>':'';
+ var badges='';
+ if(q.theme)badges+='<span class="q-tag q-tag-theme">'+esc(q.theme)+'</span>';
+ if(q.remoteId)badges+='<span class="q-tag">مشترك</span>';
+ else if(q.mine)badges+='<span class="q-tag q-tag-local">على جهازك</span>';
+ var page=q.page>0?'<span class="q-page">صفحة '+q.page+'</span>':'';
+ var share=q.kind==='quote'?'<button data-share="'+esc(q.id)+'" aria-label="مشاركة الاقتباس كصورة">صورة</button>':'';
+ return '<div class="q-card'+(q.kind==='idea'?' q-idea':'')+'"><div class="q-head">'+av(q.who,q.c)+'<div><div class="q-name">'+esc(q.who)+'</div><div class="q-meta">'+esc(whenText(q))+' '+badges+'</div></div></div><p class="q-text">'+esc(q.text)+'</p>'+page+rs+'<div class="q-actions"><button data-like="'+esc(q.id)+'">أعجبني · '+q.likes+'</button><button data-reply="'+esc(q.id)+'">رد ('+q.replies.length+')</button>'+share+'</div>'+box+'</div>';
+}
+function render(){
+ var qs=posts.filter(function(q){return q.kind!=='idea'}), is=posts.filter(function(q){return q.kind==='idea'});
+ if(heading)heading.textContent='الاقتباسات والردود ('+qs.length+')';
+ wrap.innerHTML=qs.map(cardHtml).join('');
+ var ih=document.getElementById('ideas-h');
+ if(ih)ih.textContent='الكتاب بيتكلم عن إيه؟ ('+is.length+')';
+ document.getElementById('idea-list').innerHTML=is.map(cardHtml).join('');
+ paintTheme();
+}
+function bindList(el){
+ el.addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b)return;
+  var l=b.getAttribute('data-like'),r=b.getAttribute('data-reply'),s=b.getAttribute('data-send'),sh=b.getAttribute('data-share');
+  if(l){posts.forEach(function(q){if(q.id===l)q.likes++});writeStore();render()}
+  else if(r){openId=openId===r?null:r;render()}
+  else if(sh){var q=findPost(sh);if(q)openShare(q)}
+  else if(s){var ta=document.getElementById('rb');var v=ta?ta.value.trim():'';if(!v)return;
+   posts.forEach(function(q){if(q.id===s)q.replies.push({who:(youName||'أنت')+' (تجريبي)',c:colors[4],text:v})});
+   openId=null;writeStore();render()}
+ });
+}
+bindList(wrap); bindList(document.getElementById('idea-list'));
+function findPost(id){for(var i=0;i<posts.length;i++){if(posts[i].id===id)return posts[i]}return null}
+
+/* ---------- forms ---------- */
+function wireForm(form,kind){
+ var inp=form.querySelectorAll('input'),ta=form.querySelector('textarea'),go=form.querySelector('.go');
+ if(youName&&!inp[0].value)inp[0].value=youName;
+ function chk(){go.disabled=!(inp[0].value.trim()&&ta.value.trim()&&(kind==='idea'||+inp[1].value>0))}
+ inp[1].addEventListener('input',function(){inp[1].value=inp[1].value.replace(/[^0-9]/g,'');chk()});
+ inp[0].addEventListener('input',function(){youName=inp[0].value.trim();writeStore();chk()});
+ ta.addEventListener('input',chk); chk();
+ go.addEventListener('click',function(){
+  if(go.disabled)return;
+  var page=kind==='idea'?(+inp[1].value||0):+inp[1].value;
+  var q={id:'l-'+Date.now()+'-'+kind,who:inp[0].value.trim()+' (تجريبي)',c:colors[posts.length%5],when:'دلوقتي',
+   page:page,likes:0,text:ta.value.trim(),replies:[],mine:true,pending:true,remoteId:'',seed:false,
+   kind:kind,theme:today.name,at:Date.now()};
+  youName=inp[0].value.trim();
+  posts.unshift(q); inp[1].value=''; ta.value=''; chk(); writeStore(); render();
+  if(fsOn()){
+   postShared(q).then(function(id){q.remoteId=id;q.pending=false;writeStore();render()})
+    .catch(function(){status='local';paintStatus()});
+  }
+ });
+}
+wireForm(document.querySelector('.q-form'),'quote');
+wireForm(document.querySelector('.idea-form'),'idea');
 
 /* ---------- share as image ---------- */
 var FONT='"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif';
+var cover=new Image(); cover.src='images/cf49fb8411.jpg';
 function roundRect(x,rx,ry,w,h,r){x.beginPath();if(x.roundRect){x.roundRect(rx,ry,w,h,r);return}x.moveTo(rx+r,ry);x.arcTo(rx+w,ry,rx+w,ry+h,r);x.arcTo(rx+w,ry+h,rx,ry+h,r);x.arcTo(rx,ry+h,rx,ry,r);x.arcTo(rx,ry,rx+w,ry,r);x.closePath()}
 function wrapLines(x,text,maxW){
  var words=String(text).split(/\s+/),lines=[],cur='';
@@ -278,11 +353,19 @@ function buildShareCanvas(q){
  x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';
  var right=W-pad-64;
  x.fillStyle='#1f4fff';x.font='700 30px '+FONT;x.fillText(BOOK.site,right,cy+120);
- x.fillStyle='#12141a';x.font='800 48px '+FONT;x.fillText(BOOK.title,right,cy+194);
- x.fillStyle='#4d525c';x.font='700 30px '+FONT;x.fillText(BOOK.author,right,cy+242);
- var maxW=cw-136;
+ x.fillStyle='#12141a';x.font='800 46px '+FONT;x.fillText(BOOK.title,right,cy+188);
+ x.fillStyle='#4d525c';x.font='700 28px '+FONT;x.fillText(BOOK.author,right,cy+232);
+ var coverW=0;
+ if(cover&&cover.complete&&cover.naturalWidth){
+  coverW=240;
+  var cvy=cy+290, cvh=320;
+  x.save();roundRect(x,cx+48,cvy,coverW,cvh,20);x.clip();
+  x.drawImage(cover,cx+48,cvy,coverW,cvh);x.restore();
+  x.strokeStyle='#e3e3de';x.lineWidth=2;roundRect(x,cx+48,cvy,coverW,cvh,20);x.stroke();
+ }
+ var maxW=cw-136-(coverW?coverW+56:0);
  var top=cy+380, bottom=cy+ch-230, maxBlockH=bottom-top;
- var sizes=[64,58,52,46,42,38,34,30], size=30, lines=[], lh=0;
+ var sizes=[62,56,50,46,42,38,34,30], size=30, lines=[], lh=0;
  for(var si=0;si<sizes.length;si++){
   size=sizes[si];x.font='700 '+size+'px '+FONT;
   lines=wrapLines(x,q.text,maxW);
@@ -317,32 +400,30 @@ function ensureOverlay(){
  return shEl;
 }
 function closeShare(){if(shEl)shEl.classList.remove('is-open')}
-var currentBlob=null,currentName='quote.png';
 function openShare(q){
- var c=buildShareCanvas(q),img=ensureOverlay().querySelector('#sh-img'),dl=document.getElementById('sh-dl'),btn=document.getElementById('sh-share');
- img.src=c.toDataURL('image/png');
- currentName='quote-'+q.page+'.png';
- c.toBlob(function(b){
-  currentBlob=b;
-  var url=URL.createObjectURL(b);
-  dl.href=url;dl.download=currentName;
-  var canShare=!!(navigator.canShare&&window.File&&navigator.share);
-  var file=null;
-  try{file=new File([b],currentName,{type:'image/png'})}catch(e){file=null}
-  var ok=canShare&&file&&navigator.canShare({files:[file]});
-  btn.style.display=ok?'':'none';
-  btn.onclick=function(){
-   if(!ok)return;
-   navigator.share({files:[file],title:BOOK.title,text:'اقتباس من '+BOOK.title}).catch(function(){});
-  };
-  shEl.classList.add('is-open');
-  dl.focus();
- }, 'image/png');
+ var ready=(cover&&cover.complete&&cover.naturalWidth)?Promise.resolve():new Promise(function(res){var t=setTimeout(res,1500);cover.onload=function(){clearTimeout(t);res()};cover.onerror=function(){clearTimeout(t);res()}});
+ ready.then(function(){
+  var c=buildShareCanvas(q),img=ensureOverlay().querySelector('#sh-img'),dl=document.getElementById('sh-dl'),btn=document.getElementById('sh-share');
+  img.src=c.toDataURL('image/png');
+  var name='quote-'+q.page+'.png';
+  c.toBlob(function(b){
+   var url=URL.createObjectURL(b);
+   dl.href=url;dl.download=name;
+   var canShare=!!(navigator.canShare&&window.File&&navigator.share);
+   var file=null;
+   try{file=new File([b],name,{type:'image/png'})}catch(e){file=null}
+   var ok=canShare&&file&&navigator.canShare({files:[file]});
+   btn.style.display=ok?'':'none';
+   btn.onclick=function(){if(!ok)return;navigator.share({files:[file],title:BOOK.title,text:'اقتباس من '+BOOK.title}).catch(function(){})};
+   shEl.classList.add('is-open');
+   dl.focus();
+  },'image/png');
+ });
 }
 
 /* ---------- boot ---------- */
 loadLocal(); render(); paintStatus(); syncIn();
-window.__bfShare=function(id){var q=findQuote(id);if(q)openShare(q)};
+window.__bfShare=function(id){var q=findPost(id);if(q)openShare(q)};
 })();
 
 </script></body></html>
