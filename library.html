@@ -20,8 +20,12 @@ body{background:var(--canvas);color:var(--ink);font-family:var(--display);font-s
 a{color:var(--accent-2)}
 .wrap{max-width:980px;margin:0 auto;padding:28px 18px 56px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.top-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .back{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
 .back:hover{border-color:var(--ink)}
+.lang-sw{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:var(--card)}
+.lang-sw button{min-height:40px;padding:0 13px;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.lang-sw button.is-on{background:var(--ink);color:#fff}
 h1{font-size:clamp(26px,4.6vw,38px);line-height:1.25;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
 .lead{margin:0 0 6px;font-size:17px;color:var(--ink-2);max-width:62ch}
 .note{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:14px;line-height:1.75;color:var(--ink-2);margin:16px 0 26px}
@@ -56,13 +60,16 @@ h1{font-size:clamp(26px,4.6vw,38px);line-height:1.25;margin:0 0 10px;font-weight
 <body>
 <main class="wrap">
   <div class="top">
-    <a class="back" href="index.html">→ رجوع إلى المنتدى</a>
-    <a class="back" href="#sources">المصادر</a>
+    <div class="top-side">
+      <a class="back" href="index.html">→ رجوع إلى المنتدى</a>
+      <a class="back" href="#sources">المصادر</a>
+    </div>
+    <span class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">English</button></span>
   </div>
   <h1>المكتبة المجانية</h1>
   <p class="lead">كتب مجانية من مصادر قانونية، لقراء العربية في كل مكان. اختر مصدرًا واقرأ أو حمّل من موقعه.</p>
   <div class="note">
-    <b>لا يستضيف المنتدى أي ملف كتاب.</b> كل بطاقة هنا تفتح موقع المصدر نفسه، والنص والملفات تبقى عنده. رخصة كل مصدر مكتوبة في بطاقته مع رابط لتفاصيلها، وهي رخصة المصدر لا رخصة المنتدى.
+    <b>لا يستضيف المنتدى أي ملف كتاب.</b> <span>كل بطاقة هنا تفتح موقع المصدر نفسه، والنص والملفات تبقى عنده. رخصة كل مصدر مكتوبة في بطاقته مع رابط لتفاصيلها، وهي رخصة المصدر لا رخصة المنتدى.</span>
   </div>
 
   <div class="filters">
@@ -74,56 +81,87 @@ h1{font-size:clamp(26px,4.6vw,38px);line-height:1.25;margin:0 0 10px;font-weight
   <p class="empty" id="empty" hidden>لا يوجد مصدر بهذا التصنيف وهذه اللغة. جرّب تصنيفًا آخر.</p>
 
   <p class="foot">
-    الروابط تفتح مواقع خارجية. المنتدى لا ينسخ الكتب ولا يرفعها ولا يبيعها. لو لقيت رابطًا لا يعمل أو مادة ليست حرة، راسل المشرف من <a href="index.html">صفحة المنتدى</a>.
+    <span>الروابط تفتح مواقع خارجية. المنتدى لا ينسخ الكتب ولا يرفعها ولا يبيعها. لو لقيت رابطًا لا يعمل أو مادة ليست حرة، راسل المشرف من</span>
+    <a href="index.html">صفحة المنتدى</a>.
   </p>
 </main>
 <script>
-(function(){
+var I18N={
+'المكتبة المجانية':'Free library',
+'رجوع إلى المنتدى':'Back to the forum',
+'المصادر':'Sources',
+'كتب مجانية من مصادر قانونية، لقراء العربية في كل مكان. اختر مصدرًا واقرأ أو حمّل من موقعه.':'Free books from legal sources, for Arabic readers everywhere. Pick a source, then read or download from its own site.',
+'لا يستضيف المنتدى أي ملف كتاب.':'The forum does not host any book file.',
+'كل بطاقة هنا تفتح موقع المصدر نفسه، والنص والملفات تبقى عنده. رخصة كل مصدر مكتوبة في بطاقته مع رابط لتفاصيلها، وهي رخصة المصدر لا رخصة المنتدى.':"Every card here opens the source's own site, and the text and files stay there. Each source's licence is written on its card with a link to the details, and it is the source's licence, not the forum's.",
+'التصنيف':'Category',
+'اللغة':'Language',
+'الكل':'All',
+'عدد المصادر المعروضة: {n} من {m}':'Showing {n} of {m} sources',
+'الرخصة:':'Licence:',
+'تفاصيل الرخصة':'Licence details',
+'افتح المصدر ↗':'Open source ↗',
+'لا يوجد مصدر بهذا التصنيف وهذه اللغة. جرّب تصنيفًا آخر.':'No source matches this category and language. Try another category.',
+'الروابط تفتح مواقع خارجية. المنتدى لا ينسخ الكتب ولا يرفعها ولا يبيعها. لو لقيت رابطًا لا يعمل أو مادة ليست حرة، راسل المشرف من':'Links open external sites. The forum does not copy, host or sell books. If a link is broken or a work is not free, message the moderator from',
+'صفحة المنتدى':'the forum page',
+/* categories */
+'رواية':'Novel','شعر':'Poetry','فلسفة وفكر':'Philosophy and thought','تاريخ':'History','دين':'Religion','علوم':'Science','أطفال':'Children','سير وذكريات':'Memoir','مسرح':'Drama',
+/* languages */
+'العربية':'Arabic','الإنجليزية':'English','الفرنسية':'French'
+};
 var SOURCES=[
- {name:'مؤسسة هنداوي',host:'hindawi.org',url:'https://www.hindawi.org/books/',
-  what:'أكثر من 3000 كتاب عربي: تراث وترجمات حديثة، تُحمَّل مجانًا بصيغة PDF وEPUB.',
-  cats:['رواية','شعر','فلسفة وفكر','تاريخ','علوم','أطفال','سير وذكريات'],
-  langs:['العربية'],
-  lic:'التحميل مجاني. كتب التراث في الملكية العامة، والكتب الحديثة تنشرها المؤسسة على موقعها، وحقوق كل كتاب على حدة.',
-  licUrl:'https://www.hindawi.org/'},
- {name:'مشروع جوتنبرج',host:'gutenberg.org',url:'https://www.gutenberg.org/',
-  what:'أكبر أرشيف للكتب الرقمية المجانية: كلاسيكيات العالم، وأغلبها بالإنجليزية.',
-  cats:['رواية','شعر','مسرح','فلسفة وفكر','تاريخ'],
-  langs:['الإنجليزية'],
-  lic:'ملكية عامة في الولايات المتحدة: التحميل وإعادة النشر مسموحان، بما في ذلك الاستخدام التجاري.',
-  licUrl:'https://www.gutenberg.org/policy/permission.html'},
- {name:'أرشيف الإنترنت',host:'archive.org',url:'https://archive.org/details/texts',
-  what:'ملايين النصوص الممسوحة. خذ فقط ما هو معلَّم كمِلكية عامة أو برخصة حرة.',
-  cats:['تاريخ','رواية','دين','علوم','شعر'],
-  langs:['العربية','الإنجليزية','الفرنسية'],
-  lic:'الرخصة تختلف من مادة إلى أخرى: ملكية عامة أو رخصة حرة. بعض الكتب متاحة بالإعارة فقط وليست مجانية.',
-  licUrl:'https://archive.org/about/terms.php'},
- {name:'المكتبة الشاملة',host:'shamela.ws',url:'https://shamela.ws/',
-  what:'كتب التراث الإسلامي واللغة العربية والتاريخ بنصوص كاملة قابلة للبحث والنسخ.',
-  cats:['دين','تاريخ','فلسفة وفكر'],
-  langs:['العربية'],
-  lic:'مشروع مجاني لا يهدف للربح، والنصوص متاحة للبحث والنسخ. لا توجد رخصة مفتوحة معلنة، فالمصدر هو المرجع في طريقة الاستخدام.',
-  licUrl:'https://shamela.ws/'},
- {name:'ويكي مصدر',host:'ar.wikisource.org',url:'https://ar.wikisource.org/',
-  what:'نصوص كاملة في الملكية العامة، تنشرها مؤسسة ويكيميديا وتحرّرها جماعيًا.',
-  cats:['تاريخ','شعر','دين','فلسفة وفكر','رواية'],
-  langs:['العربية'],
-  lic:'النصوص في الملكية العامة، والمحتوى الحر منشور برخصة المشاع الإبداعي CC BY-SA مع نسب المصدر.',
-  licUrl:'https://ar.wikisource.org/wiki/ويكي_مصدر:عن'},
- {name:'Standard Ebooks',host:'standardebooks.org',url:'https://standardebooks.org/',
-  what:'نسخ مصقولة من كلاسيكيات الملكية العامة، بتنسيق EPUB عالي الجودة.',
-  cats:['رواية','شعر','مسرح','فلسفة وفكر'],
-  langs:['الإنجليزية'],
-  lic:'ملكية عامة: النص والغلاف في الملكية العامة، والمشروع يضع عمله هو أيضًا في الملكية العامة.',
-  licUrl:'https://standardebooks.org/about'}
+ {name:{ar:'مؤسسة هنداوي',en:'Hindawi Foundation'},host:'hindawi.org',url:'https://www.hindawi.org/books/',
+  what:{ar:'أكثر من 3000 كتاب عربي: تراث وترجمات حديثة، تُحمَّل مجانًا بصيغة PDF وEPUB.',en:'More than 3,000 Arabic books: classics and modern translations, free to download as PDF and EPUB.'},
+  lic:{ar:'التحميل مجاني. كتب التراث في الملكية العامة، والكتب الحديثة تنشرها المؤسسة على موقعها، وحقوق كل كتاب على حدة.',en:"Free downloads. Classic works are in the public domain; modern books are published free on the foundation's site, with rights varying by book."},
+  licUrl:'https://www.hindawi.org/',
+  cats:['رواية','شعر','فلسفة وفكر','تاريخ','علوم','أطفال','سير وذكريات'],langs:['العربية']},
+ {name:{ar:'مشروع جوتنبرج',en:'Project Gutenberg'},host:'gutenberg.org',url:'https://www.gutenberg.org/',
+  what:{ar:'أكبر أرشيف للكتب الرقمية المجانية: كلاسيكيات العالم، وأغلبها بالإنجليزية.',en:'The largest archive of free digital books: world classics, most of them in English.'},
+  lic:{ar:'ملكية عامة في الولايات المتحدة: التحميل وإعادة النشر مسموحان، بما في ذلك الاستخدام التجاري.',en:'Public domain in the United States: downloading and republishing are allowed, including commercial use.'},
+  licUrl:'https://www.gutenberg.org/policy/permission.html',
+  cats:['رواية','شعر','مسرح','فلسفة وفكر','تاريخ'],langs:['الإنجليزية']},
+ {name:{ar:'أرشيف الإنترنت',en:'Internet Archive'},host:'archive.org',url:'https://archive.org/details/texts',
+  what:{ar:'ملايين النصوص الممسوحة. خذ فقط ما هو معلَّم كمِلكية عامة أو برخصة حرة.',en:'Millions of scanned texts. Take only what is marked public domain or under a free licence.'},
+  lic:{ar:'الرخصة تختلف من مادة إلى أخرى: ملكية عامة أو رخصة حرة. بعض الكتب متاحة بالإعارة فقط وليست مجانية.',en:'Licensing varies by item: public domain or a free licence. Some books are borrow-only and not free.'},
+  licUrl:'https://archive.org/about/terms.php',
+  cats:['تاريخ','رواية','دين','علوم','شعر'],langs:['العربية','الإنجليزية','الفرنسية']},
+ {name:{ar:'المكتبة الشاملة',en:'Al-Maktaba Al-Shamela'},host:'shamela.ws',url:'https://shamela.ws/',
+  what:{ar:'كتب التراث الإسلامي واللغة العربية والتاريخ بنصوص كاملة قابلة للبحث والنسخ.',en:'Classical Islamic, Arabic language and history books as full texts you can search and copy.'},
+  lic:{ar:'مشروع مجاني لا يهدف للربح، والنصوص متاحة للبحث والنسخ. لا توجد رخصة مفتوحة معلنة، فالمصدر هو المرجع في طريقة الاستخدام.',en:'A free, non-profit project; the texts can be searched and copied. No open licence is declared, so the source itself is the reference for how to use them.'},
+  licUrl:'https://shamela.ws/',
+  cats:['دين','تاريخ','فلسفة وفكر'],langs:['العربية']},
+ {name:{ar:'ويكي مصدر',en:'Wikisource'},host:'ar.wikisource.org',url:'https://ar.wikisource.org/',
+  what:{ar:'نصوص كاملة في الملكية العامة، تنشرها مؤسسة ويكيميديا وتحرّرها جماعيًا.',en:'Complete public-domain texts, published and edited collaboratively by the Wikimedia Foundation.'},
+  lic:{ar:'النصوص في الملكية العامة، والمحتوى الحر منشور برخصة المشاع الإبداعي CC BY-SA مع نسب المصدر.',en:'Texts are in the public domain, and free content is published under CC BY-SA with attribution.'},
+  licUrl:'https://ar.wikisource.org/wiki/ويكي_مصدر:عن',
+  cats:['تاريخ','شعر','دين','فلسفة وفكر','رواية'],langs:['العربية']},
+ {name:{ar:'Standard Ebooks',en:'Standard Ebooks'},host:'standardebooks.org',url:'https://standardebooks.org/',
+  what:{ar:'نسخ مصقولة من كلاسيكيات الملكية العامة، بتنسيق EPUB عالي الجودة.',en:'Carefully produced editions of public-domain classics, in high-quality EPUB.'},
+  lic:{ar:'ملكية عامة: النص والغلاف في الملكية العامة، والمشروع يضع عمله هو أيضًا في الملكية العامة.',en:'Public domain: the text and cover are in the public domain, and the project dedicates its own work to the public domain too.'},
+  licUrl:'https://standardebooks.org/about',
+  cats:['رواية','شعر','مسرح','فلسفة وفكر'],langs:['الإنجليزية']}
 ];
 var CATS=['رواية','شعر','فلسفة وفكر','تاريخ','دين','علوم','أطفال','سير وذكريات','مسرح'];
 var LANGS=['العربية','الإنجليزية','الفرنسية'];
-var cat='', lang='';
+var LANG=(function(){try{return localStorage.getItem('bf-lang')==='en'?'en':'ar'}catch(e){return 'ar'}})();
+var cat='',lang='';
+function T(s){if(LANG==='ar')return s;return I18N[s]||s}
+function TP(s,v){var o=T(s);for(var k in v){o=o.split('{'+k+'}').join(v[k])}return o}
+var origText=new WeakMap();
+function tr(root){
+ if(!root)return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;
+ while(n=w.nextNode()){
+  var p=n.parentNode&&n.parentNode.nodeName; if(p==='SCRIPT'||p==='STYLE')continue;
+  var cur=n.nodeValue; if(!cur||!cur.trim())continue;
+  if(!origText.has(n))origText.set(n,cur);
+  var base=origText.get(n),bt=base.trim(),en=I18N[bt];
+  n.nodeValue=(LANG==='en'&&en)?base.replace(bt,en):base;
+ }
+}
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function chips(row,items,cur,onPick,label){
- row.innerHTML=row.querySelector('.flabel').outerHTML+items.map(function(v){
-  return '<button type="button" class="chip'+(cur===v?' is-on':'')+'" data-v="'+esc(v)+'">'+esc(v||'الكل')+'</button>';
+function chips(row,items,cur,onPick){
+ row.innerHTML='<span class="flabel">'+esc(T(row.getAttribute('data-label')||''))+'</span>'+items.map(function(v){
+  return '<button type="button" class="chip'+(cur===v?' is-on':'')+'" data-v="'+esc(v)+'">'+esc(v?T(v):T('الكل'))+'</button>';
  }).join('');
  row.querySelectorAll('.chip').forEach(function(b){
   b.addEventListener('click',function(){onPick(b.getAttribute('data-v')||'')});
@@ -133,26 +171,40 @@ function paint(){
  var list=SOURCES.filter(function(s){
   return (!cat||s.cats.indexOf(cat)>=0)&&(!lang||s.langs.indexOf(lang)>=0);
  });
- document.getElementById('count').textContent='عدد المصادر المعروضة: '+list.length+' من '+SOURCES.length;
+ document.getElementById('count').textContent=TP('عدد المصادر المعروضة: {n} من {m}',{n:list.length,m:SOURCES.length});
  document.getElementById('empty').hidden=list.length>0;
  document.getElementById('sources').innerHTML=list.map(function(s){
   return '<article class="src">'+
-   '<div class="src-head"><h2>'+esc(s.name)+'</h2><span class="host">'+esc(s.host)+'</span></div>'+
-   '<p class="what">'+esc(s.what)+'</p>'+
-   '<div class="tags">'+s.cats.map(function(c){return '<span class="tag">'+esc(c)+'</span>'}).join('')+
-     s.langs.map(function(l){return '<span class="tag lang">'+esc(l)+'</span>'}).join('')+'</div>'+
-   '<p class="lic"><b>الرخصة:</b> '+esc(s.lic)+' <a href="'+esc(s.licUrl)+'" target="_blank" rel="noopener">تفاصيل الرخصة</a></p>'+
-   '<a class="go" href="'+esc(s.url)+'" target="_blank" rel="noopener">افتح المصدر ↗</a>'+
+   '<div class="src-head"><h2>'+esc(s.name[LANG]||s.name.ar)+'</h2><span class="host">'+esc(s.host)+'</span></div>'+
+   '<p class="what">'+esc(s.what[LANG]||s.what.ar)+'</p>'+
+   '<div class="tags">'+s.cats.map(function(c){return '<span class="tag">'+esc(T(c))+'</span>'}).join('')+
+     s.langs.map(function(l){return '<span class="tag lang">'+esc(T(l))+'</span>'}).join('')+'</div>'+
+   '<p class="lic"><b>'+esc(T('الرخصة:'))+'</b> '+esc(s.lic[LANG]||s.lic.ar)+' <a href="'+esc(s.licUrl)+'" target="_blank" rel="noopener">'+esc(T('تفاصيل الرخصة'))+'</a></p>'+
+   '<a class="go" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(T('افتح المصدر ↗'))+'</a>'+
   '</article>';
  }).join('');
 }
-var catRow=document.getElementById('cat-row'), langRow=document.getElementById('lang-row');
+var catRow=document.getElementById('cat-row'),langRow=document.getElementById('lang-row');
+catRow.setAttribute('data-label','التصنيف'); langRow.setAttribute('data-label','اللغة');
 function paintChips(){
  chips(catRow,[''].concat(CATS),cat,function(v){cat=v;paintChips();paint()});
  chips(langRow,[''].concat(LANGS),lang,function(v){lang=v;paintChips();paint()});
 }
-paintChips(); paint();
-})();
+function applyLang(){
+ document.documentElement.setAttribute('lang',LANG==='en'?'en':'ar');
+ document.documentElement.setAttribute('dir',LANG==='en'?'ltr':'rtl');
+ var sw=document.querySelectorAll('.lang-sw button');
+ for(var i=0;i<sw.length;i++){sw[i].className=(sw[i].getAttribute('data-lang')===LANG)?'is-on':''}
+ tr(document.body);
+ paintChips(); paint();
+}
+document.querySelector('.lang-sw').addEventListener('click',function(e){
+ var b=e.target.closest('[data-lang]'); if(!b)return;
+ LANG=b.getAttribute('data-lang')==='en'?'en':'ar';
+ try{localStorage.setItem('bf-lang',LANG)}catch(e2){}
+ applyLang();
+});
+applyLang();
 </script>
 </body>
 </html>

@@ -112,8 +112,179 @@ button,input,textarea,select{font-family:inherit}
 .upload-msg[data-state="ok"]{color:#0c6b4b;background:#e8f6f0;border-color:#c9e8da}
 .upload-msg[data-state="err"]{color:#8a2f0f;background:#fff0ec;border-color:#f2d3c9}
 .upload-msg[data-state="loading"]{color:var(--ink-2)}
+.book-list{display:grid;gap:14px;margin-top:6px}
+.book{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.book-cover{width:84px;height:118px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none;background:var(--canvas)}
+.book-body{min-width:0;display:flex;flex-direction:column;gap:4px}
+.book-title{margin:0;font-size:17px;font-weight:800;color:var(--ink)}
+.book-author{margin:0;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.book-desc{margin:4px 0 0;font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.book .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.lang-sw{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:var(--card)}
+.lang-sw button{min-height:38px;padding:0 12px;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.lang-sw button.is-on{background:var(--ink);color:#fff}
+
+/* ---- quotes from Buffett and Jobs ---- */
+.quote-list{display:grid;gap:10px;margin-top:6px}
+.quote-card{margin:0;background:#fff;border:1px solid #e3e0d6;border-radius:16px;padding:14px 16px}
+.quote-text{margin:0;font-size:16px;line-height:1.75;color:#23283a;border:0;padding:0;quotes:none}
+.quote-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:10px;font-size:13px;color:#6b6a60}
+.quote-who{font-weight:700;color:#2b3350}
+.quote-src{flex:1 1 140px;min-width:0}
+.quote-link{color:#5b6b8c;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+html[dir="ltr"] .quote-text{font-size:16.5px}
 </style>
 <script>
+/* Books forum interface dictionary. Keys are the Arabic UI strings; values are the English ones.
+   Content (post text, names, book titles) is never in here, so it is never translated. */
+var I18N={
+/* page frame */
+'منتدى الكتب':'Books Forum',
+'عرض تجريبي':'Demo preview',
+'مكان بيقرا فيه الناس كتاب واحد مع بعض، ويشاركوا اقتباساتهم برقم الصفحة، ويتناقشوا تحت كل اقتباس.':'A place where people read one book together, share quotes with page numbers, and talk under each quote.',
+'ده عرض تجريبي':'This is a demo',
+'حكم وأقوال':'Quotes',
+'ما قاله بافيت وجوبز':'What Buffett and Jobs said',
+'أقوال حقيقية منسوبة لأصحابها مع رابط المصدر. النص الإنجليزي هو الأصل، والعربية ترجمة له.':'Real quotes, attributed, each with a link to its source. The English is the original wording; the Arabic is a translation.',
+'المصدر':'Source',
+'من ساعتين':'2 hours ago',
+'من 3 ساعات':'3 hours ago',
+'من 5 ساعات':'5 hours ago',
+'إمبارح':'Yesterday',
+'مؤلف تجريبي':'Sample author',
+'الكتاب والأعضاء والاقتباسات كلها بيانات تجريبية مش حقيقية. لا يوجد تسجيل دخول: ما تكتبه يُحفظ على جهازك، ويُرسل أيضًا إلى قاعدة بيانات المنتدى ليظهر لكل الأعضاء.':'The book, the members and the quotes are all sample data, not real. No sign-in needed: what you write is saved on your device and also sent to the forum database so other members can see it.',
+
+'لا يوجد تسجيل دخول: ما تكتبه يُحفظ على جهازك، ويُرسل أيضًا إلى قاعدة بيانات المنتدى ليظهر لكل الأعضاء.':'No sign-in needed: what you write is saved on your device and also sent to the forum database so other members can see it.',
+'كتاب الشهر':'Book of the month',
+'ظل الفانوس (عنوان تجريبي)':"Lantern's Shadow (sample title)",
+'المؤلف':'Author',
+'القراية دلوقتي':'Reading now',
+'الفصول 1 إلى 4':'Chapters 1 to 4',
+'القرّاء':'Readers',
+'5 أعضاء تجريبيين':'5 sample members',
+'نقاش الأسبوع':"This week's discussion",
+'هل الطريق الطويل هو اللي بيعمل الوصول؟':'Does the long road make the arrival?',
+'شارك اقتباس':'Share a quote',
+'اكتب اقتباس برقم الصفحة':'Write a quote with its page number',
+'اسمك':'Your name',
+'رقم الصفحة':'Page number',
+'الاقتباس':'The quote',
+'انشر الاقتباس':'Publish quote',
+'النقاش':'Discussion',
+'عرض تجريبي خاص. كل الأسماء والاقتباسات مثال.':'Private demo preview. All names and quotes are examples.',
+'تثبيت':'Install',
+'إغلاق':'Close',
+'الغلاف':'Cover',
+'غلاف تجريبي: فانوس مضيء على كثيب رملي وكتاب مفتوح عند الغروب، ملء الشاشة':'Sample cover: a lit lantern on a sand dune with an open book at sunset, full screen',
+'غلاف تجريبي: فانوس مضيء على كثيب رملي وكتاب مفتوح عند الغروب':'Sample cover: a lit lantern on a sand dune with an open book at sunset',
+'مثلًا: سارة':'e.g. Sara',
+'مثلًا: 52':'e.g. 52',
+'اكتب الجملة اللي عجبتك':'Write the line you liked',
+'ثبّت التطبيق على شاشة موبايلك.':"Install the app on your phone's home screen.",
+'على الآيفون: اضغط مشاركة ثم "إضافة إلى الشاشة الرئيسية".':'On iPhone: tap Share, then "Add to Home Screen".',
+/* weekdays and themes */
+'الأحد':'Sunday','الاثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','السبت':'Saturday',
+'يوم الفلوس والأعمال':'Money and business day',
+'كتب عن الفلوس والشغل والبزنس، وأفكار عملية منها.':'Books about money, work and business, with practical ideas from them.',
+'يوم الفلسفة والفكر':'Philosophy and ideas day',
+'كتب بتسأل أسئلة كبيرة، وأفكار بتخليك تقف وتفكر.':'Books that ask big questions, and ideas that make you stop and think.',
+'يوم الخيال العلمي':'Science fiction day',
+'عوالم مستقبلية وتكنولوجيا، وأسئلة عن اللي جاي.':'Future worlds and technology, and questions about what comes next.',
+'يوم السيرة والذكريات':'Memoir day',
+'حكايات ناس حقيقية، وكتابات عن حياتهم.':'Stories of real people, and writing about their lives.',
+'يوم الشعر':'Poetry day',
+'بيت شعر أو جملة موزونة عجبتك، من أي كتاب.':'A verse or a rhythmical line you liked, from any book.',
+'يوم القراية الهادية':'Quiet reading day',
+'كتاب قصير أو فصل واحد تقراه في هدوء.':'A short book or a single chapter, read in calm.',
+'يوم الرواية الرومانسية':'Romance novel day',
+'حكايات حب وروايات رومانسية، واقتباسات منها.':'Love stories and romance novels, with quotes from them.',
+/* nav */
+'المكتبة المجانية':'Free library',
+'الروايات':'Novels',
+'كتب الأعضاء':'Member books',
+'انشر كتابك':'Publish your book',
+'شارك أفكارك':'Share your thoughts',
+/* status */
+'جارٍ تحميل مشاركات الأعضاء…':"Loading members' posts…",
+'مشترك: الاقتباسات والأفكار والروايات تُحفظ في قاعدة بيانات المنتدى وتظهر لكل الأعضاء، مع نسخة على جهازك.':'Shared: quotes, ideas and novels are saved in the forum database and appear to all members, with a copy on your device.',
+'لا يوجد اتصال بقاعدة البيانات الآن: ما تكتبه يُحفظ على جهازك، ويُرفع عند عودة الاتصال.':'No database connection right now: what you write is saved on your device and uploaded when the connection returns.',
+'محفوظ على جهازك فقط (لا توجد قاعدة بيانات متصلة).':'Saved on your device only (no database connected).',
+/* theme card */
+'ثيم اليوم':"Today's theme",
+'اليوم في هذا الثيم: {q} اقتباس و{i} فكرة.':'Today in this theme: {q} quotes and {i} ideas.',
+'لا توجد مشاركات في هذا الثيم اليوم. ابدأ أنت.':'No posts in this theme today. Start it yourself.',
+/* ideas */
+'عن ماذا يتحدث الكتاب؟':'What is the book about?',
+'لا يلزم اقتباس. اكتب رأيك فيما يقوله الكتاب، أو الحكاية التي خلف السطور.':'No quote needed. Write what you think the book is saying, or the story behind the lines.',
+'صفحة (اختياري)':'Page (optional)',
+'فكرتك':'Your thought',
+'الكتاب يقول إن...':'The book says that…',
+'انشر الفكرة':'Publish thought',
+/* novels */
+'قسم الروايات':'Novels section',
+'قسم منفصل للروايات. انشر روايتك إن كنت مؤلفها أو صاحب حقوقها، أو رواية من مصدر حر قانوني مع رابط المصدر.':'A separate section for novels. Post your own novel if you wrote it or hold its rights, or a novel from a legal free source with the source link.',
+'عنوان الرواية':'Novel title',
+'اسم مؤلف الرواية':"Novel author's name",
+'التصنيف':'Category',
+'رابط المصدر (إن لم تكن أنت المؤلف)':'Source link (if you are not the author)',
+'نبذة قصيرة':'Short description',
+'عن ماذا تتحدث الرواية؟':'What is the novel about?',
+'أتعهد بأنني المؤلف أو صاحب الحقوق، أو أن الرواية من مصدر حر قانوني.':'I confirm I am the author or the rights holder, or that the novel comes from a legal free source.',
+'انشر الرواية':'Publish novel',
+'لا توجد روايات في هذا التصنيف بعد.':'No novels in this category yet.',
+'الكل':'All',
+'رومانسي':'Romance','بوليسي':'Crime','خيال علمي':'Science fiction','تاريخي':'Historical','رعب':'Horror',
+/* member books */
+'كتب وصلت من المؤلفين، ووافق عليها المشرف قبل النشر.':'Books sent by authors, approved by the moderator before publishing.',
+'لا توجد كتب منشورة من الأعضاء بعد.':'No member books published yet.',
+'افتح ملف الكتاب ↗':'Open the book file ↗',
+'غلاف {t}':'Cover of {t}',
+/* upload */
+'ارفع كتابك للمراجعة':'Submit your book for review',
+'اكتب بيانات كتابك. كل كتاب يراجعه المشرف قبل النشر، ولا يُنشر أي شيء تلقائيًا.':"Add your book's details. Every book is reviewed by the moderator before publishing; nothing goes live automatically.",
+'عنوان الكتاب':'Book title',
+'اسم المؤلف':'Author name',
+'اسمك كما تريد ظهوره':'Your name as you want it shown',
+'اللغة':'Language',
+'رابط صورة الغلاف (اختياري)':'Cover image link (optional)',
+'رابط ملف PDF أو EPUB':'PDF or EPUB file link',
+'أو الصق النص هنا':'Or paste the text here',
+'نص الكتاب أو مقتطف منه':"The book's text, or an excerpt",
+'أؤكد أنني كاتب هذا العمل أو أملك حقوق نشره.':'I confirm I wrote this work or hold the rights to publish it.',
+'أرسل للمراجعة':'Send for review',
+'جارٍ الإرسال…':'Sending…',
+'تم استلام الكتاب. سيراجعه المشرف قبل النشر، ولا يُنشر تلقائيًا.':'Your book has been received. The moderator will review it before publishing; it is not published automatically.',
+'تعذر الإرسال الآن. تحقق من الاتصال ثم حاول مرة أخرى.':'Could not send right now. Check your connection and try again.',
+/* categories and languages (stored values stay Arabic) */
+'رواية':'Novel','شعر':'Poetry','فلسفة وفكر':'Philosophy and thought','تاريخ':'History','دين':'Religion','علوم':'Science','أطفال':'Children','سير وذكريات':'Memoir','مسرح':'Drama',
+'العربية':'Arabic','الإنجليزية':'English','الفرنسية':'French','أخرى':'Other',
+/* cards */
+'مشترك':'Shared',
+'على جهازك':'On your device',
+'صورة':'Image',
+'المصدر ↗':'Source ↗',
+'صفحة {n}':'Page {n}',
+'أعجبني · {n}':'Like · {n}',
+'رد ({n})':'Reply ({n})',
+'اكتب ردك':'Write your reply',
+'ابعت الرد':'Send reply',
+'عن ماذا يتحدث الكتاب؟ ({n})':'What is the book about? ({n})',
+'قسم الروايات ({n})':'Novels section ({n})',
+'كتب الأعضاء ({n})':'Member books ({n})',
+'الاقتباسات والردود ({n})':'Quotes and replies ({n})',
+/* share image */
+'صورة الاقتباس جاهزة للمشاركة':'Quote image, ready to share',
+'مشاركة':'Share',
+'تنزيل الصورة':'Download image',
+/* time */
+'الآن':'Just now',
+'قبل {n} دقيقة':'{n} min ago',
+'قبل {n} ساعة':'{n} h ago',
+'أمس':'Yesterday',
+'قبل {n} أيام':'{n} days ago',
+'قبل {n} أسابيع':'{n} weeks ago'
+};
+
 (function(){
 'use strict';
 
@@ -146,6 +317,55 @@ var seedQuotes=[
 
 var posts=[], openId=null, youName='', status='local', novelGenre='';
 
+/* ---------- language ---------- */
+var LANG=(function(){try{return localStorage.getItem('bf-lang')==='en'?'en':'ar'}catch(e){return 'ar'}})();
+function T(s){if(LANG==='ar')return s;var e=I18N[s];return e||s}
+function TP(s,v){var out=T(s);for(var k in v){out=out.split('{'+k+'}').join(v[k])}return out}
+var origText=new WeakMap(), origAttr=new WeakMap();
+function tr(root){
+ if(!root)return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;
+ while(n=w.nextNode()){
+  var par=n.parentNode&&n.parentNode.nodeName;
+  if(par==='SCRIPT'||par==='STYLE')continue;
+  var cur=n.nodeValue; if(!cur||!cur.trim())continue;
+  if(!origText.has(n))origText.set(n,cur);
+  var base=origText.get(n), bt=base.trim(), en=I18N[bt];
+  n.nodeValue=(LANG==='en'&&en)?base.replace(bt,en):base;
+ }
+ if(root.querySelectorAll){
+  var els=root.querySelectorAll('[placeholder],[aria-label],[title],[alt]');
+  for(var i=0;i<els.length;i++){
+   (function(el){
+    ['placeholder','aria-label','title','alt'].forEach(function(a){
+     if(!el.hasAttribute(a))return;
+     var store=origAttr.get(el)||{};
+     if(!(a in store)){store[a]=el.getAttribute(a);origAttr.set(el,store)}
+     var base=store[a], en=I18N[base];
+     el.setAttribute(a,(LANG==='en'&&en)?en:base);
+    });
+   })(els[i]);
+  }
+ }
+}
+function applyLang(){
+ var html=document.documentElement;
+ html.setAttribute('lang',LANG==='en'?'en':'ar');
+ html.setAttribute('dir',LANG==='en'?'ltr':'rtl');
+ var main=document.querySelector('main');
+ if(main){main.setAttribute('dir',LANG==='en'?'ltr':'rtl');main.setAttribute('lang',LANG==='en'?'en':'ar')}
+ var sw=document.querySelectorAll('.lang-sw button');
+ for(var i=0;i<sw.length;i++){sw[i].className=(sw[i].getAttribute('data-lang')===LANG)?'is-on':''}
+ tr(document.body);
+}
+function setLang(l){
+ LANG=(l==='en')?'en':'ar';
+ try{localStorage.setItem('bf-lang',LANG)}catch(e){}
+ shEl=null;
+ applyLang(); render(); paintStatus(); paintBooks(booksCache); paintQuotes();
+}
+var booksCache=[];
+
 /* ---------- page anchors ---------- */
 var cards=[].slice.call(document.querySelectorAll('.q-card')).filter(function(x){return !x.classList.contains('q-reply')});
 var host=cards[0].parentNode;
@@ -159,7 +379,9 @@ wrap.parentNode.insertBefore(statusEl,wrap);
 var header=document.querySelector('.file-header');
 if(header&&header.parentNode){
  var nav=document.createElement('nav'); nav.className='bf-nav'; nav.setAttribute('aria-label','أقسام المنتدى');
- nav.innerHTML='<a href="library.html">المكتبة المجانية</a><a href="#novels">الروايات</a><a href="#upload">انشر كتابك</a><a href="#ideas">شارك أفكارك</a>';
+ nav.innerHTML='<span class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">English</button></span>'+
+  '<a href="library.html">المكتبة المجانية</a><a href="#novels">الروايات</a><a href="#books">كتب الأعضاء</a><a href="#upload">انشر كتابك</a><a href="#ideas">شارك أفكارك</a><a href="#quotes">حكم وأقوال</a>';
+ nav.addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(b)setLang(b.getAttribute('data-lang'))});
  header.parentNode.insertBefore(nav,header.nextSibling);
 }
 
@@ -199,6 +421,14 @@ novelsEl.innerHTML='<hgroup class="file-group-head"><p class="file-group-label">
  '<div class="novel-list" id="novel-list"></div>';
 if(closing&&closing.parentNode)closing.parentNode.insertBefore(novelsEl,closing);
 
+/* ---------- member books (approved submissions) ---------- */
+var booksEl=document.createElement('section');
+booksEl.className='file-group'; booksEl.id='books';
+booksEl.innerHTML='<hgroup class="file-group-head"><p class="file-group-label">كتب الأعضاء</p><h2 id="books-h" class="file-group-heading">كتب الأعضاء</h2></hgroup>'+
+ '<p class="sec-note">كتب وصلت من المؤلفين، ووافق عليها المشرف قبل النشر.</p>'+
+ '<div class="book-list" id="book-list"></div>';
+if(closing&&closing.parentNode)closing.parentNode.insertBefore(booksEl,closing);
+
 /* ---------- author upload ---------- */
 var uploadEl=document.createElement('section');
 uploadEl.className='file-group'; uploadEl.id='upload';
@@ -217,7 +447,50 @@ uploadEl.innerHTML='<hgroup class="file-group-head"><p class="file-group-label">
   '<button class="go" disabled="">أرسل للمراجعة</button>'+
  '</div>'+
  '<p class="upload-msg" id="upload-msg" role="status" hidden=""></p>';
-if(closing&&closing.parentNode)closing.parentNode.insertBefore(uploadEl,closing);
+if(closing&&closing.parentNode)closing.parentNode.insertBefore(uploadEl,booksEl);
+
+/* ---------- quotes from Buffett and Jobs (real, attributed) ---------- */
+var QUOTES=[
+ {who:{ar:'وارن بافيت',en:'Warren Buffett'},
+  src:{ar:'رسالة بيركشاير هاثاواي السنوية 2013',en:"Berkshire Hathaway annual letter, 2013"},
+  url:'https://www.berkshirehathaway.com/letters/2013ltr.pdf',
+  text:{ar:'من كل الاستثمارات التي قمت بها في حياتي، كان شراء كتاب بن هو أفضل استثمار (باستثناء شرائي رخصتَي زواج).',
+        en:"Of all the investments I ever made, buying Ben's book was the best (except for my purchase of two marriage licenses)."}},
+ {who:{ar:'ستيف جوبز',en:'Steve Jobs'},
+  src:{ar:'خطاب التخرّج في جامعة ستانفورد، 2005',en:'Stanford University commencement address, 2005'},
+  url:'https://news.stanford.edu/2005/06/12/youve-got-find-love-jobs-says/',
+  text:{ar:'لا يمكنك أن تربط النقاط وأنت تنظر إلى الأمام، إنما تربطها وأنت تنظر إلى الخلف، فعليك أن تثق بأن النقاط ستتصل يومًا في مستقبلك.',
+        en:"You can't connect the dots looking forward. You can only connect them looking backwards, so you have to trust that the dots will somehow connect in your future."}},
+ {who:{ar:'ستيف جوبز',en:'Steve Jobs'},
+  src:{ar:'خطاب التخرّج في جامعة ستانفورد، 2005',en:'Stanford University commencement address, 2005'},
+  url:'https://news.stanford.edu/2005/06/12/youve-got-find-love-jobs-says/',
+  text:{ar:'كثير مما وصلت إليه وأنا أتبع فضولي وحدسي، صار بعدها بلا ثمن.',
+        en:'And much of what I stumbled into, by following my curiosity and intuition, turned out to be priceless later on.'}},
+ {who:{ar:'ستيف جوبز',en:'Steve Jobs'},
+  src:{ar:'مقابلة مجلة وايرد، 1996',en:'Wired interview, 1996'},
+  url:'https://www.wired.com/1996/02/jobs-2/',
+  text:{ar:'الإبداع ليس إلا ربط الأشياء ببعضها. حين تسأل أصحاب الأفكار الخلاقة كيف فعلوا شيئًا، يشعرون بقليل من الذنب، لأنهم لم يفعلوه في الحقيقة، بل رأوا شيئًا.',
+        en:"Creativity is just connecting things. When you ask creative people how they did something, they feel a little guilty because they didn't really do it, they just saw something."}}
+];
+var quotesEl=document.createElement('section');
+quotesEl.className='file-group'; quotesEl.id='quotes';
+quotesEl.innerHTML='<hgroup class="file-group-head"><p class="file-group-label">حكم وأقوال</p><h2 id="quotes-h" class="file-group-heading">ما قاله بافيت وجوبز</h2></hgroup>'+
+ '<p class="sec-note">أقوال حقيقية منسوبة لأصحابها مع رابط المصدر. النص الإنجليزي هو الأصل، والعربية ترجمة له.</p>'+
+ '<div class="quote-list" id="quote-list"></div>';
+if(closing&&closing.parentNode)closing.parentNode.insertBefore(quotesEl,closing);
+function paintQuotes(){
+ var box=document.getElementById('quote-list'); if(!box)return;
+ box.innerHTML=QUOTES.map(function(q){
+  var en=(LANG==='en'), t=q.text[en?'en':'ar'], w=q.who[en?'en':'ar'], src=q.src[en?'en':'ar'];
+  t=en?('\u201C'+t+'\u201D'):('\u00AB'+t+'\u00BB');
+  return '<figure class="quote-card"><blockquote class="quote-text">'+esc(t)+'</blockquote>'+
+   '<figcaption class="quote-meta"><span class="quote-who">'+esc(w)+'</span>'+
+   '<span class="quote-src">'+esc(src)+'</span>'+
+   '<a class="quote-link" href="'+q.url+'" target="_blank" rel="noopener noreferrer">'+esc(T('المصدر'))+'</a></figcaption></figure>';
+ }).join('');
+}
+paintQuotes();
+
 
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function av(n,c,sz){return '<div class="q-av" style="background:'+c+(sz?';width:'+sz+'px;height:'+sz+'px':'')+'">'+esc((n||'؟').trim().charAt(0))+'</div>'}
@@ -226,11 +499,11 @@ function safeUrl(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''}
 function whenText(q){
  if(q.seed||!q.at)return q.when;
  var mins=Math.floor((Date.now()-q.at)/60000);
- if(mins<1)return 'الآن';
- if(mins<60)return 'قبل '+mins+' دقيقة';
- var h=Math.floor(mins/60); if(h<24)return 'قبل '+h+' ساعة';
- var d=Math.floor(h/24); if(d===1)return 'أمس'; if(d<7)return 'قبل '+d+' أيام';
- return 'قبل '+Math.floor(d/7)+' أسابيع';
+ if(mins<1)return T('الآن');
+ if(mins<60)return TP('قبل {n} دقيقة',{n:mins});
+ var h=Math.floor(mins/60); if(h<24)return TP('قبل {n} ساعة',{n:h});
+ var d=Math.floor(h/24); if(d===1)return T('أمس'); if(d<7)return TP('قبل {n} أيام',{n:d});
+ return TP('قبل {n} أسابيع',{n:Math.floor(d/7)});
 }
 
 /* ---------- device store ---------- */
@@ -330,6 +603,24 @@ function submitBook(o){
  return fetch(fsBase()+'/submissions?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f}),cache:'no-store'})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()});
 }
+function fetchBooks(){
+ if(!fsOn())return Promise.reject(new Error('off'));
+ var body={structuredQuery:{from:[{collectionId:'submissions'}],
+  where:{fieldFilter:{field:{fieldPath:'status'},op:'EQUAL',value:{stringValue:'approved'}}},limit:50}};
+ return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(row){var b=fromBook(row.document);if(b)out.push(b)});
+   out.sort(function(a,b){return (b.at||0)-(a.at||0)});return out});
+}
+function fromBook(d){
+ if(!d||!d.fields)return null;
+ var f=d.fields;
+ function s(k){return f[k]&&f[k].stringValue!==undefined?f[k].stringValue:''}
+ var title=s('title'); if(!title)return null;
+ var at=Date.parse(String(s('reviewedAt')||s('created')||''))||0;
+ return {id:String(d.name||'').split('/').pop(),title:title,author:s('author'),language:s('language'),
+  category:s('category'),desc:s('desc'),cover:safeUrl(s('cover')),file:safeUrl(s('fileUrl')),at:at};
+}
 function mergeRemote(remote){
  var byRemote={}; posts.forEach(function(q){if(q.remoteId)byRemote[q.remoteId]=q});
  remote.forEach(function(r){
@@ -358,61 +649,79 @@ function paintStatus(){
   shared:'مشترك: الاقتباسات والأفكار والروايات تُحفظ في قاعدة بيانات المنتدى وتظهر لكل الأعضاء، مع نسخة على جهازك.',
   local:fsOn()?'لا يوجد اتصال بقاعدة البيانات الآن: ما تكتبه يُحفظ على جهازك، ويُرفع عند عودة الاتصال.':'محفوظ على جهازك فقط (لا توجد قاعدة بيانات متصلة).'
  };
- statusEl.textContent=map[status]||map.local;
+ statusEl.textContent=T(map[status]||map.local);
  statusEl.setAttribute('data-state',status);
 }
 function paintTheme(){
  var mine=posts.filter(function(q){return q.theme===today.name&&isToday(q.at)});
  var qn=mine.filter(function(q){return q.kind==='quote'}).length, inn=mine.filter(function(q){return q.kind==='idea'}).length;
- var count=mine.length?('اليوم في هذا الثيم: '+qn+' اقتباس و'+inn+' فكرة.'):'لا توجد مشاركات في هذا الثيم اليوم. ابدأ أنت.';
- themeEl.innerHTML='<p class="theme-label">ثيم اليوم</p>'+
-  '<h2 class="theme-title">'+esc(today.day)+' · '+esc(today.name)+'</h2>'+
-  '<p class="theme-line">'+esc(today.line)+'</p>'+
+ var count=mine.length?TP('اليوم في هذا الثيم: {q} اقتباس و{i} فكرة.',{q:qn,i:inn}):T('لا توجد مشاركات في هذا الثيم اليوم. ابدأ أنت.');
+ themeEl.innerHTML='<p class="theme-label">'+T('ثيم اليوم')+'</p>'+
+  '<h2 class="theme-title">'+esc(T(today.day)+' · '+T(today.name))+'</h2>'+
+  '<p class="theme-line">'+esc(T(today.line))+'</p>'+
   '<p class="theme-count">'+esc(count)+'</p>';
 }
 
 /* ---------- render ---------- */
 function cardHtml(q){
  var rs=q.replies.map(function(r){return '<div class="q-card q-reply"><div class="q-head">'+av(r.who,r.c,32)+'<div class="q-name">'+esc(r.who)+'</div></div><p class="q-text" style="border-inline-start-width:0;padding-inline-start:0">'+esc(r.text)+'</p></div>'}).join('');
- var box=openId===q.id?'<div class="q-form" style="margin-top:12px"><textarea rows="2" id="rb" placeholder="اكتب ردك"></textarea><button class="go" data-send="'+esc(q.id)+'">ابعت الرد</button></div>':'';
+ var box=openId===q.id?'<div class="q-form" style="margin-top:12px"><textarea rows="2" id="rb" placeholder="'+esc(T('اكتب ردك'))+'"></textarea><button class="go" data-send="'+esc(q.id)+'">'+esc(T('ابعت الرد'))+'</button></div>':'';
  var badges='';
- if(q.theme)badges+='<span class="q-tag q-tag-theme">'+esc(q.theme)+'</span>';
- if(q.genre)badges+='<span class="q-tag q-tag-genre">'+esc(q.genre)+'</span>';
- if(q.remoteId)badges+='<span class="q-tag">مشترك</span>';
- else if(q.mine)badges+='<span class="q-tag q-tag-local">على جهازك</span>';
- var page=q.page>0?'<span class="q-page">صفحة '+q.page+'</span>':'';
+ if(q.theme)badges+='<span class="q-tag q-tag-theme">'+esc(T(q.theme))+'</span>';
+ if(q.genre)badges+='<span class="q-tag q-tag-genre">'+esc(T(q.genre))+'</span>';
+ if(q.remoteId)badges+='<span class="q-tag">'+esc(T('مشترك'))+'</span>';
+ else if(q.mine)badges+='<span class="q-tag q-tag-local">'+esc(T('على جهازك'))+'</span>';
+ var page=q.page>0?'<span class="q-page">'+esc(TP('صفحة {n}',{n:q.page}))+'</span>':'';
  var bookLine='';
  if(q.kind==='novel'&&(q.book||q.author)){
   bookLine='<p class="q-book">'+esc(q.book||'')+(q.author?' — '+esc(q.author):'')+'</p>';
  }
  var src=safeUrl(q.source);
- var srcLine=src?'<a class="q-src" href="'+esc(src)+'" target="_blank" rel="noopener nofollow">المصدر ↗</a>':'';
- var share=q.kind==='quote'?'<button data-share="'+esc(q.id)+'" aria-label="مشاركة الاقتباس كصورة">صورة</button>':'';
+ var srcLine=src?'<a class="q-src" href="'+esc(src)+'" target="_blank" rel="noopener nofollow">'+esc(T('المصدر ↗'))+'</a>':'';
+ var share=q.kind==='quote'?'<button data-share="'+esc(q.id)+'" aria-label="'+esc(T('صورة'))+'">'+esc(T('صورة'))+'</button>':'';
  var cls='q-card'+(q.kind==='idea'?' q-idea':'')+(q.kind==='novel'?' q-novel':'');
- return '<div class="'+cls+'"><div class="q-head">'+av(q.who,q.c)+'<div><div class="q-name">'+esc(q.who)+'</div><div class="q-meta">'+esc(whenText(q))+' '+badges+'</div></div></div>'+bookLine+'<p class="q-text">'+esc(q.text)+'</p>'+page+srcLine+rs+'<div class="q-actions"><button data-like="'+esc(q.id)+'">أعجبني · '+q.likes+'</button><button data-reply="'+esc(q.id)+'">رد ('+q.replies.length+')</button>'+share+'</div>'+box+'</div>';
+ return '<div class="'+cls+'"><div class="q-head">'+av(q.who,q.c)+'<div><div class="q-name">'+esc(q.who)+'</div><div class="q-meta">'+esc(whenText(q))+' '+badges+'</div></div></div>'+bookLine+'<p class="q-text">'+esc(q.text)+'</p>'+page+srcLine+rs+'<div class="q-actions"><button data-like="'+esc(q.id)+'">'+esc(TP('أعجبني · {n}',{n:q.likes}))+'</button><button data-reply="'+esc(q.id)+'">'+esc(TP('رد ({n})',{n:q.replies.length}))+'</button>'+share+'</div>'+box+'</div>';
 }
 function paintGenres(){
  var el=document.getElementById('genre-chips'); if(!el)return;
  var all=[''].concat(GENRES);
  el.innerHTML=all.map(function(g){
-  var label=g||'الكل';
+  var label=g?T(g):T('الكل');
   return '<button type="button" class="chip'+(novelGenre===g?' is-on':'')+'" data-genre="'+esc(g)+'">'+esc(label)+'</button>';
  }).join('');
+}
+function paintBooks(list){
+ booksCache=list||[];
+ var el=document.getElementById('book-list'); if(!el)return;
+ el.innerHTML=list&&list.length?list.map(bookHtml).join(''):'<p class="empty">'+esc(T('لا توجد كتب منشورة من الأعضاء بعد.'))+'</p>';
+ var h=document.getElementById('books-h');
+ if(h)h.textContent=TP('كتب الأعضاء ({n})',{n:list?list.length:0});
+}
+function bookHtml(b){
+ return '<article class="book">'+
+  (b.cover?'<img class="book-cover" src="'+esc(b.cover)+'" alt="'+esc(TP('غلاف {t}',{t:b.title}))+'" loading="lazy"/>':'')+
+  '<div class="book-body"><h3 class="book-title">'+esc(b.title)+'</h3>'+
+  '<p class="book-author">'+esc(b.author)+'</p>'+
+  '<div class="tags">'+(b.category?'<span class="q-tag">'+esc(b.category)+'</span>':'')+(b.language?'<span class="q-tag q-tag-genre">'+esc(b.language)+'</span>':'')+'</div>'+
+  '<p class="book-desc">'+esc(b.desc)+'</p>'+
+  (b.file?'<a class="q-src" href="'+esc(b.file)+'" target="_blank" rel="noopener nofollow">'+esc(T('افتح ملف الكتاب ↗'))+'</a>':'')+
+  '</div></article>';
 }
 function render(){
  var qs=posts.filter(function(q){return q.kind==='quote'}),
      is=posts.filter(function(q){return q.kind==='idea'}),
      ns=posts.filter(function(q){return q.kind==='novel'&&(!novelGenre||q.genre===novelGenre)});
- if(heading)heading.textContent='الاقتباسات والردود ('+qs.length+')';
+ if(heading)heading.textContent=TP('الاقتباسات والردود ({n})',{n:qs.length});
  wrap.innerHTML=qs.map(cardHtml).join('');
  var ih=document.getElementById('ideas-h');
- if(ih)ih.textContent='عن ماذا يتحدث الكتاب؟ ('+is.length+')';
+ if(ih)ih.textContent=TP('عن ماذا يتحدث الكتاب؟ ({n})',{n:is.length});
  document.getElementById('idea-list').innerHTML=is.map(cardHtml).join('');
  var nh=document.getElementById('novels-h');
- if(nh)nh.textContent='قسم الروايات ('+posts.filter(function(q){return q.kind==='novel'}).length+')';
- document.getElementById('novel-list').innerHTML=ns.map(cardHtml).join('')||'<p class="empty">لا توجد روايات في هذا التصنيف بعد.</p>';
+ if(nh)nh.textContent=TP('قسم الروايات ({n})',{n:posts.filter(function(q){return q.kind==='novel'}).length});
+ document.getElementById('novel-list').innerHTML=ns.map(cardHtml).join('')||'<p class="empty">'+esc(T('لا توجد روايات في هذا التصنيف بعد.'))+'</p>';
  paintGenres();
  paintTheme();
+ tr(document.body);
 }
 function bindList(el){
  if(!el)return;
@@ -512,12 +821,12 @@ wireForm(document.querySelector('.idea-form'),'idea');
   if(go.disabled)return;
   var o={title:titleIn.value.trim(),author:authIn.value.trim(),language:langSel.value,category:catSel.value,
    desc:descTa.value.trim(),cover:safeUrl(coverIn.value),fileUrl:safeUrl(fileIn.value),text:textTa.value.trim()};
-  go.disabled=true; say('جارٍ الإرسال…','loading');
+  go.disabled=true; say(T('جارٍ الإرسال…'),'loading');
   submitBook(o).then(function(){
-   say('تم استلام الكتاب. سيراجعه المشرف قبل النشر، ولا يُنشر تلقائيًا.','ok');
+   say(T('تم استلام الكتاب. سيراجعه المشرف قبل النشر، ولا يُنشر تلقائيًا.'),'ok');
    titleIn.value='';coverIn.value='';fileIn.value='';descTa.value='';textTa.value='';box.checked=false;chk();
   }).catch(function(){
-   say('تعذر الإرسال الآن. تحقق من الاتصال ثم حاول مرة أخرى.','err');
+   say(T('تعذر الإرسال الآن. تحقق من الاتصال ثم حاول مرة أخرى.'),'err');
    chk();
   });
  });
@@ -545,8 +854,10 @@ function buildShareCanvas(q){
  var cx=pad,cy=pad,cw=W-pad*2,ch=H-pad*2;
  roundRect(x,cx,cy,cw,ch,40);x.fillStyle='#ffffff';x.fill();x.strokeStyle='#e3e3de';x.lineWidth=2;x.stroke();
  roundRect(x,cx+40,cy+40,cw-80,6,3);x.fillStyle='#1f4fff';x.fill();
- x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';
- var right=W-pad-64;
+ x.direction=/[\u0600-\u06FF]/.test(q.text)?'rtl':'ltr';
+ x.textAlign=x.direction==='rtl'?'right':'left';
+ x.textBaseline='alphabetic';
+ var right=x.direction==='rtl'?W-pad-64:pad+64;
  x.fillStyle='#1f4fff';x.font='700 30px '+FONT;x.fillText(BOOK.site,right,cy+120);
  x.fillStyle='#12141a';x.font='800 46px '+FONT;x.fillText(title,right,cy+188);
  x.fillStyle='#4d525c';x.font='700 28px '+FONT;x.fillText(author,right,cy+232);
@@ -571,17 +882,19 @@ function buildShareCanvas(q){
  var startY=Math.max(top+size,Math.round(top+(maxBlockH-blockH)/2+size*0.9));
  x.fillStyle='#12141a';x.font='700 '+size+'px '+FONT;
  for(var i=0;i<lines.length;i++)x.fillText(lines[i],right,startY+i*lh);
- var chip='صفحة '+q.page;
+ var chip=TP('صفحة {n}',{n:q.page});
  x.font='700 32px '+FONT;
  var chipW=x.measureText(chip).width+56;
- roundRect(x,right-chipW,cy+ch-200,chipW,64,32);x.fillStyle='#eef1ff';x.fill();
- x.fillStyle='#123bd0';x.textBaseline='middle';x.fillText(chip,right-28,cy+ch-168);
+ var chipX=x.direction==='rtl'?right-chipW:right;
+ roundRect(x,chipX,cy+ch-200,chipW,64,32);x.fillStyle='#eef1ff';x.fill();
+ x.fillStyle='#123bd0';x.textBaseline='middle';x.fillText(chip,x.direction==='rtl'?right-28:right+28,cy+ch-168);
  x.textBaseline='alphabetic';
  var who=String(q.who||'').replace(/\s*\(تجريبي\)\s*/,'').trim()||'عضو';
- x.fillStyle='#4d525c';x.font='700 30px '+FONT;x.textAlign='right';
+ x.fillStyle='#4d525c';x.font='700 30px '+FONT;
+ x.textAlign=x.direction==='rtl'?'right':'left';
  x.fillText('— '+who,right,cy+ch-104);
- x.textAlign='left';x.fillStyle='#868c96';x.font='700 26px '+FONT;
- x.fillText(BOOK.site+' · عرض تجريبي',pad+64,cy+ch-104);
+ x.textAlign=x.direction==='rtl'?'left':'right';x.fillStyle='#868c96';x.font='700 26px '+FONT;
+ x.fillText(BOOK.site+' · '+T('عرض تجريبي'),x.direction==='rtl'?pad+64:W-pad-64,cy+ch-104);
  return c;
 }
 
@@ -589,7 +902,7 @@ var shEl=null;
 function ensureOverlay(){
  if(shEl)return shEl;
  shEl=document.createElement('div');shEl.className='sh-wrap';shEl.setAttribute('role','dialog');shEl.setAttribute('aria-modal','true');shEl.setAttribute('aria-label','صورة الاقتباس');
- shEl.innerHTML='<div class="sh-box"><img id="sh-img" alt="صورة الاقتباس جاهزة للمشاركة"/><div class="sh-actions"><button type="button" class="go" id="sh-share">مشاركة</button><a class="go sh-alt" id="sh-dl" download="quote.png">تنزيل الصورة</a><button type="button" class="sh-close" id="sh-close">إغلاق</button></div></div>';
+ shEl.innerHTML='<div class="sh-box"><img id="sh-img" alt="'+esc(T('صورة الاقتباس جاهزة للمشاركة'))+'"/><div class="sh-actions"><button type="button" class="go" id="sh-share">'+esc(T('مشاركة'))+'</button><a class="go sh-alt" id="sh-dl" download="quote.png">'+esc(T('تنزيل الصورة'))+'</a><button type="button" class="sh-close" id="sh-close">'+esc(T('إغلاق'))+'</button></div></div>';
  document.body.appendChild(shEl);
  shEl.addEventListener('click',function(e){if(e.target===shEl||e.target.id==='sh-close')closeShare()});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeShare()});
@@ -618,7 +931,8 @@ function openShare(q){
 }
 
 /* ---------- boot ---------- */
-loadLocal(); render(); paintStatus(); syncIn();
+loadLocal(); applyLang(); render(); paintStatus(); syncIn();
+if(fsOn()){fetchBooks().then(paintBooks).catch(function(){paintBooks([])})}else{paintBooks([])}
 window.__bfShare=function(id){var q=findPost(id);if(q)openShare(q)};
 })();
 
