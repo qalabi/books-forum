@@ -1,15 +1,5 @@
-/* Flat design system: white / #f4f6f8 cards / 1px #dde2e8 borders / 10px radius / single green accent; dark via prefers-color-scheme */
-body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
-button,input,select,textarea{font-family:inherit}
-h1{font-size:clamp(1.3rem,2.6vw,1.6rem)!important;line-height:1.4!important;letter-spacing:0!important}
-h2{letter-spacing:0}
-.card,.kpi,.callout,.note,.panel,.sidecard,.alert-card,.elig,.rail,.sheet{border-radius:10px!important;box-shadow:none!important}
-.card:hover,.card:focus-within{transform:none!important;box-shadow:none!important}
-input,select,textarea{border:1px solid var(--line,#dde2e8);border-radius:8px;min-height:42px;padding:8px 12px}
-.chip,.tab,#tabs button,.btn.chip,.t button{border-radius:999px}
+/* Old layout, current palette (7 Dec 2026): palette variables only.
+   The Dec 4 flat-design overrides (fonts, radii, shadows, hero image, widths) are removed
+   so the pre-redesign layout is back, with the current colours kept. */
+:root{--ink:#1a1d21;--ink-2:#5b6470;--ink-3:#5b6470;--canvas:#fff;--card:#f4f6f8;--line:#dde2e8;--line-2:#dde2e8;--accent:#0b6b4d;--accent-2:#0b6b4d;--soft:#e7f3ee;--warm:#8a5a12;--warm-soft:#f6efe2;--ok:#0b6b4d;--ok-soft:#e7f3ee;}
 [hidden]{display:none!important}
-.hero-img{display:block;height:clamp(150px,22vw,260px);border-radius:10px;border:1px solid var(--line,#dde2e8);background:url("restyle-hero.jpg") center/cover no-repeat;box-shadow:none;margin:0 0 22px}
-@media(max-width:600px){.hero-img{height:150px}}
-:root{--ink:#1a1d21;--ink-2:#5b6470;--ink-3:#5b6470;--canvas:#fff;--card:#f4f6f8;--line:#dde2e8;--line-2:#dde2e8;--accent:#0b6b4d;--accent-2:#0b6b4d;--soft:#e7f3ee;--warm:#8a5a12;--warm-soft:#f6efe2;--ok:#0b6b4d;--ok-soft:#e7f3ee;--r:10px;--display:system-ui,"Segoe UI",Tahoma,sans-serif}
-main.file-card{max-width:760px;margin-inline:auto;padding:16px}.bf-tabs{flex-wrap:wrap!important}.bf-nav{flex-wrap:wrap!important;overflow:visible!important}
-@media(prefers-color-scheme:dark){html{background:#fff;filter:invert(.92) hue-rotate(180deg)}html img,html video,html canvas,html picture,html iframe{filter:invert(1) hue-rotate(180deg)}}
