@@ -712,6 +712,33 @@ function loadLocal(){
 /* ---------- shared store (Firestore REST) ---------- */
 function fsBase(){return 'https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(FB.projectId)+'/databases/(default)/documents'}
 function fsOn(){return !!(FB&&FB.apiKey&&FB.projectId&&window.fetch)}
+/* ---------- جلسة مجهولة صامتة ----------
+   مفيش تسجيل دخول ومفيش حساب بيظهر للزائر: الصفحة بتفتح جلسة Firebase مجهولة
+   في الخلفية، وكل كتابة بتروح بالتوكن بتاعها. القواعد بترفض أي كتابة من غير توكن. */
+var AUTH_LS='bf-anon-session';
+function authStore(){try{return JSON.parse(localStorage.getItem(AUTH_LS)||'null')}catch(e){return null}}
+function authSave(v){try{if(v)localStorage.setItem(AUTH_LS,JSON.stringify(v));else localStorage.removeItem(AUTH_LS)}catch(e){}}
+function authMint(){
+ return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true}),cache:'no-store'})
+  .then(function(r){return r.json().then(function(j){
+   if(!r.ok||!j.idToken)throw new Error('auth');
+   var v={t:j.idToken,rt:j.refreshToken||'',exp:Date.now()+((+j.expiresIn||3600)*1000)-60000};
+   authSave(v);return v.t;});});
+}
+function authRefresh(v){
+ return fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(v.rt),cache:'no-store'})
+  .then(function(r){return r.json().then(function(j){
+   if(!r.ok||!j.id_token)throw new Error('auth');
+   var nv={t:j.id_token,rt:j.refresh_token||v.rt,exp:Date.now()+((+j.expires_in||3600)*1000)-60000};
+   authSave(nv);return nv.t;});});
+}
+function authToken(){
+ var v=authStore();
+ if(v&&v.t&&v.exp&&v.exp>Date.now())return Promise.resolve(v.t);
+ if(v&&v.rt)return authRefresh(v).catch(function(){authSave(null);return authMint()});
+ return authMint();
+}
+if(fsOn())authToken().catch(function(){});
 function toFields(q){
  var f={
   text:{stringValue:q.text},page:{integerValue:String(q.page||0)},who:{stringValue:q.who},
@@ -752,8 +779,9 @@ function fetchShared(){
 }
 function postShared(q){
  if(!fsOn())return Promise.reject(new Error('off'));
- return fetch(fsBase()+'/quotes?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:toFields(q)}),cache:'no-store'})
-  .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+ return authToken().then(function(tok){
+  return fetch(fsBase()+'/quotes?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({fields:toFields(q)}),cache:'no-store'});
+ }).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
   .then(function(doc){return String((doc&&doc.name||'').split('/').pop())});
 }
 function submitBook(o){
@@ -764,8 +792,9 @@ function submitBook(o){
  if(o.cover)f.cover={stringValue:o.cover};
  if(o.fileUrl)f.fileUrl={stringValue:o.fileUrl};
  if(o.text)f.text={stringValue:o.text};
- return fetch(fsBase()+'/submissions?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f}),cache:'no-store'})
-  .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()});
+ return authToken().then(function(tok){
+  return fetch(fsBase()+'/submissions?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({fields:f}),cache:'no-store'});
+ }).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()});
 }
 function fetchBooks(){
  if(!fsOn())return Promise.reject(new Error('off'));
