@@ -285,11 +285,9 @@ function renderMap(){
     }).join('')+'</div>':'')+
     '</div>';
   }).join('');
-  var total=list.length;
-  loadPostsTotal().then(function(n){
-   var el=document.getElementById('m-posts');
-   if(el)el.textContent=t((n==null?'…':n)+' رد',''+(n==null?'…':n)+' replies');
-  });
+  var subs=0;SECTIONS.forEach(function(x){subs+=x.subs.length});
+  var el2=document.getElementById('m-posts');
+  if(el2)el2.textContent=t(SECTIONS.length+' أقسام · '+subs+' قسم فرعي',SECTIONS.length+' sections · '+subs+' boards');
  }).catch(function(){
   grid.innerHTML='<div class="empty"><b>'+esc(t('مش قادرين نحمّل المواضيع دلوقتي','Cannot load threads right now'))+'</b>'+esc(t('جرّب تحديث الصفحة بعد شوية.','Try refreshing in a moment.'))+'</div>';
  });
