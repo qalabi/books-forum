@@ -117,6 +117,49 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
 .empty b{display:block;color:var(--ink);margin-bottom:4px}
 .note{font-size:12.5px;color:var(--ink-3);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:16px 0 0}
 footer{border-top:1px solid var(--line);margin-top:34px;padding:16px 0 0;font-size:12.5px;color:var(--ink-3);display:flex;gap:10px;flex-wrap:wrap}
+/* rail (discord-style room list) */
+.layout{display:grid;grid-template-columns:212px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.rail{display:none}}
+.rail{position:sticky;top:62px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 10px}
+.rail h4{margin:10px 6px 4px;font-size:11.5px;letter-spacing:.08em;color:var(--ink-3);font-weight:800;text-transform:uppercase}
+.rail a{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;font-size:13.5px;color:var(--ink-2);font-weight:700}
+.rail a:hover{background:var(--canvas);text-decoration:none}
+.rail a.on{background:var(--soft);color:var(--accent-2)}
+.rail a .c{margin-inline-start:auto;font-size:11px;color:var(--ink-3);font-weight:700}
+.rail .rail-sub{padding-inline-start:20px;font-weight:600;font-size:13px}
+.rail .rail-foot{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;display:flex;flex-direction:column;gap:2px}
+/* reactions */
+.rx{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.rx button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer;line-height:1.4}
+.rx button:hover{border-color:var(--ink)}
+.rx button.mine{border-color:var(--accent);background:var(--soft);color:var(--accent-2)}
+.rx button .n{font-weight:800}
+.rx .rx-note{font-size:11.5px;color:var(--ink-3);align-self:center}
+/* nested replies */
+.reply .kids{margin-top:10px;padding-inline-start:14px;border-inline-start:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.reply .to{font-size:11.5px;color:var(--accent-2);font-weight:700}
+.reply .ract{display:flex;gap:8px;margin-top:6px}
+.reply .ract button{border:0;background:transparent;color:var(--ink-3);font-size:12px;font-weight:700;cursor:pointer;padding:2px 0}
+.reply .ract button:hover{color:var(--accent-2)}
+.pinblock{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 15px;margin:12px 0 0}
+.pinblock .t{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);margin-bottom:6px}
+.pinblock a{display:block;font-size:14px;font-weight:700;color:var(--ink);padding:3px 0}
+/* members */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+@media(max-width:720px){.mgrid{grid-template-columns:1fr}}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;display:flex;gap:11px;align-items:flex-start}
+.mcard .who{font-weight:800}
+.mcard .sub{font-size:12px;color:var(--ink-3)}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.badge{font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;background:var(--canvas);color:var(--ink-2);border:1px solid var(--line)}
+.badge.team{background:var(--soft);color:var(--accent-2);border-color:#c9d4ff}
+.badge.writer{background:var(--ok-soft);color:var(--ok);border-color:#cbe9dc}
+/* live room */
+.livebox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0 0}
+.livebox .frame{position:relative;aspect-ratio:16/9;background:#0b0d12;border-radius:10px;overflow:hidden}
+.livebox iframe{width:100%;height:100%;border:0;display:block}
+.honest{background:var(--warm-soft);border:1px solid #ffd9cf;border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--ink-2);margin:12px 0 0}
+.honest b{color:#c23d22}
 [hidden]{display:none!important}
 </style>
 </head><body>
@@ -134,7 +177,16 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:16px 0 0;font-si
 (function(){
 'use strict';
 var FB={apiKey:'AIzaSyBBcWoFINgWYSSEMl_sHoZRvkum2X_nH4o',projectId:'booksforumquotes'};
-var LS_LANG='bf-lang', LS_NAME='bf-name', LS_AUTH='bf-anon-session';
+var LS_LANG='bf-lang', LS_NAME='bf-name', LS_AUTH='bf-anon-session', LS_RX='bf-rx';
+/* Live streams: empty means no channel is connected. Fill twitch:'name' or kick:'name'
+   only with a real channel that is actually streaming; the page embeds it as-is. */
+var LIVE={twitch:'',kick:''};
+var RX=[{id:'like',ch:'👍',ar:'أعجبني',en:'Like'},{id:'love',ch:'❤️',ar:'حبيته',en:'Love'},
+        {id:'laugh',ch:'😂',ar:'ضحكني',en:'Funny'},{id:'fire',ch:'🔥',ar:'قوي',en:'Fire'},
+        {id:'idea',ch:'💡',ar:'فكرة',en:'Idea'}];
+function rxMine(){try{return JSON.parse(localStorage.getItem(LS_RX)||'{}')}catch(e){return {}}}
+function rxSave(o){try{localStorage.setItem(LS_RX,JSON.stringify(o))}catch(e){}}
+function rxKey(target,emoji){return target+':'+emoji}
 var LANG=(function(){try{return localStorage.getItem(LS_LANG)==='en'?'en':'ar'}catch(e){return 'ar'}})();
 function t(ar,en){return LANG==='en'?en:ar}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -148,7 +200,8 @@ var SECTIONS=[
    {id:'gta',ar:'جي تي إيه',en:'GTA'},
    {id:'roblox',ar:'روبلوكس',en:'Roblox'},
    {id:'fc',ar:'إي إيه إف سي',en:'EA FC'},
-   {id:'cod',ar:'كول أوف ديوتي',en:'Call of Duty'}]},
+   {id:'cod',ar:'كول أوف ديوتي',en:'Call of Duty'},
+   {id:'streams',ar:'بث مباشر',en:'Live streams'}]},
  {id:'tech',ar:'تقنية',en:'Tech',ico:'💻',subs:[
    {id:'ai',ar:'ذكاء اصطناعي',en:'AI'},
    {id:'phones',ar:'جوالات',en:'Phones'},
@@ -221,6 +274,46 @@ function getPosts(id){
   .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var p=fromPost(x.document);if(p)out.push(p)});
    out.sort(function(a,b){return a.at-b.at});return out});
 }
+function getReactions(tid){
+ var body={structuredQuery:{from:[{collectionId:'reactions'}],where:{fieldFilter:{field:{fieldPath:'thread'},op:'EQUAL',value:{stringValue:tid}}},limit:500}};
+ return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var d=x.document;if(!d)return;var f=d.fields||{};out.push({id:docId(d.name),target:sv(f,'target'),emoji:sv(f,'emoji'),who:sv(f,'who')})});return out});
+}
+function putReaction(tid,target,emoji,who){
+ return post('reactions',{thread:fStr(tid),target:fStr(target),emoji:fStr(emoji),who:fStr(who),created:fTs(Date.now())});
+}
+function getPostsAll(){
+ var body={structuredQuery:{from:[{collectionId:'posts'}],limit:500,select:{fields:[{fieldPath:'who'},{fieldPath:'thread'},{fieldPath:'created'}]}}};
+ return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var d=x.document;if(!d)return;var f=d.fields||{};out.push({who:sv(f,'who')||'عضو',thread:sv(f,'thread'),at:Date.parse(sv(f,'created'))||0})});return out});
+}
+function rxBar(tid,target,all){
+ var mine=rxMine(),by={};
+ (all||[]).forEach(function(r){if(r.target!==target)return;by[r.emoji]=(by[r.emoji]||0)+1});
+ return '<div class="rx" data-rx="'+esc(target)+'">'+RX.map(function(e){
+  var on=mine[rxKey(target,e.id)]?' mine':'';
+  var n=by[e.id]||0;
+  return '<button type="button" class="'+on.trim()+'" data-emoji="'+e.id+'" title="'+esc(t(e.ar,e.en))+'"'+(on?' disabled':'')+'><span>'+e.ch+'</span>'+(n?'<span class="n">'+n+'</span>':'')+'</button>';
+ }).join('')+'</div>';
+}
+function wireReactions(tid,reload){
+ var bars=document.querySelectorAll('[data-rx]');
+ for(var i=0;i<bars.length;i++)(function(bar){
+  bar.addEventListener('click',function(ev){
+   var b=ev.target.closest('button[data-emoji]');if(!b||b.disabled)return;
+   var who=name()||prompt(t('اسمك قبل التفاعل:','Your name before reacting:'));
+   if(!who)return;setName(who);
+   var target=bar.getAttribute('data-rx'),emoji=b.getAttribute('data-emoji');
+   b.disabled=true;
+   putReaction(tid,target,emoji,who).then(function(){
+    var m=rxMine();m[rxKey(target,emoji)]=1;rxSave(m);reload();
+   }).catch(function(){b.disabled=false;alert(t('التفاعل ما اتحفظش. جرّب تاني.','The reaction did not save. Try again.'))});
+  });
+ })(bars[i]);
+}
+
 function post(collection,fields){
  return authToken().then(function(tok){
   return fetch(fsBase()+'/'+collection+'?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({fields:fields}),cache:'no-store'})
@@ -263,8 +356,10 @@ function renderMap(){
         'Every section holds smaller boards, and each board opens its threads. Posts take images, and a YouTube link plays inside the post.'))+
   '</p><div class="meta"><span id="m-threads">…</span><span id="m-posts">…</span><span>'+esc(t('مفيش تسجيل دخول: بتكتب باسمك','No sign-in: you post under a name you type'))+'</span></div></section>'+
   '<div class="sec-grid" id="sec-grid"></div>'+
-  '<div class="note">'+esc(t('المواضيع المثبتة في الأول مكتوبة بمعرفة فريق المنتدى، وكل موضوع مفتوح للرد. مفيش قسم سياسة، والاقتصاد جوه «فلوس وأعمال».',
-     'The starting threads are written by the forum team, and every thread is open for replies. There is no politics board; economy lives under Money & business.'))+'</div>'+
+  '<div class="pinblock"><div class="t">'+esc(t('زي ديسكورد: غرف، ردود متداخلة، وتفاعلات','Discord-style: rooms, threaded replies, reactions'))+'</div>'+
+   '<div class="body" style="font-size:14.5px">'+esc(t('كل قسم جواه غرف (#) زي قنوات ديسكورد، والرد على رد بيتداخل تحته، وكل موضوع وكل رد ليه تفاعلات محفوظة في قاعدة بيانات المنتدى.','Every section holds # rooms, a reply to a reply nests under it, and every thread and reply takes reactions saved in the forum database.'))+'</div>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn ghost" href="#/members">'+esc(t('الأعضاء','Members'))+'</a><a class="btn ghost" href="#/live">'+esc(t('غرفة البث','Stream room'))+'</a></div></div>'+
+  '<div class="honest"><b>'+esc(t('اللي لسه مش موجود، ومش هنزّقه','What is not here, and will not be faked'))+'</b><div style="margin-top:6px">'+esc(t('حسابات مشتركة، حضور مباشر (نقطة خضرا)، رسائل خاصة، وصوت — الأربعة دول محتاجين سيرفر مش استضافة ثابتة. مفيش ولا واحدة منهم ظاهرة على الصفحة بشكل مزيف.','Shared accounts, live presence (a green dot), direct messages and voice all need a server, not static hosting. None of them is shown here as if it worked.'))+'</div></div>'+
   '<footer><span>'+esc(t('منتدى الكتب','Books forum'))+'</span><span>·</span><a href="index.html">'+esc(t('صفحة القراءة والاقتباسات','Reading & quotes page'))+'</a></footer>';
 
  var grid=document.getElementById('sec-grid');
@@ -297,17 +392,25 @@ function renderSection(sid,subid){
  var s=sec(sid);
  if(!s){renderMap();return}
  var head='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/s/'+s.id+'">'+esc(secName(s))+'</a>'+(subid?' / <span>'+esc(subName(s,subid))+'</span>':'')+'</div>';
- app.innerHTML=head+'<div class="list-head"><h2>'+esc(subid?subName(s,subid):secName(s))+'</h2>'+
-  '<a class="btn" href="#/new/'+s.id+(subid?'/'+subid:'')+'">'+esc(t('موضوع جديد','New thread'))+'</a></div>'+
+ var body=head+'<div class="list-head"><h2>'+esc(subid?subName(s,subid):secName(s))+'</h2>'+
+  '<a class="btn" href="#/new/'+s.id+(subid?'/'+subid:'')+'">'+esc(t('موضوع جديد','New thread'))+'</a>'+
+  (s.id==='gaming'&&subid==='streams'?'<a class="btn ghost" href="#/live">'+esc(t('غرفة البث','Stream room'))+'</a>':'')+'</div>'+
   '<div class="sub-list" style="margin:6px 0 4px"><a href="#/s/'+s.id+'"'+(subid?'':' style="border-color:var(--ink)"')+'>'+esc(t('الكل','All'))+'</a>'+
   s.subs.map(function(x){return '<a href="#/s/'+s.id+'/'+x.id+'"'+(x.id===subid?' style="border-color:var(--ink)"':'')+'>'+esc(LANG==='en'?x.en:x.ar)+'</a>'}).join('')+'</div>'+
-  '<div class="threads" id="list"></div>';
+  '<div id="pins"></div><div class="threads" id="list"></div>';
+ app.innerHTML='<div class="layout">'+rail(sid,subid)+'<div>'+body+'</div></div>';
  loadThreads().then(function(list){
   var rows=list.filter(function(x){return x.section===sid&&(!subid||x.sub===subid)});
+  var team=rows.filter(function(x){return x.who==='فريق المنتدى'}).slice(0,4);
+  var pins=document.getElementById('pins');
+  if(pins&&team.length){
+   pins.innerHTML='<div class="pinblock"><div class="t">'+esc(t('مواضيع البداية — مكتوبة بمعرفة فريق المنتدى','Starting threads — written by the forum team'))+'</div>'+
+    team.map(function(x){return '<a href="#/t/'+x.id+'">'+esc(x.title)+'</a>'}).join('')+'</div>';
+  }
   var el=document.getElementById('list');
   if(!rows.length){
-   el.innerHTML='<div class="empty"><b>'+esc(t('القسم ده لسه فاضي','This board is empty'))+'</b>'+
-    esc(t('ابدأ أول موضوع فيه، وسيب سؤال واضح يرد عليه اللي بعده.','Start the first thread and leave a clear question for the next reader.'))+
+   el.innerHTML='<div class="empty"><b>'+esc(t('الغرفة دي لسه فاضية','This room is empty'))+'</b>'+
+    esc(t('ابدأ أول موضوع فيها، وسيب سؤال واضح يرد عليه اللي بعده.','Start the first thread and leave a clear question for the next reader.'))+
     '<div style="margin-top:12px"><a class="btn" href="#/new/'+s.id+(subid?'/'+subid:'')+'">'+esc(t('اكتب أول موضوع','Write the first thread'))+'</a></div></div>';
    return;
   }
@@ -320,34 +423,32 @@ function renderSection(sid,subid){
 }
 
 function renderThread(id){
- app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / …</div><div class="thread" id="th"><p class="hint">'+esc(t('بيتحمّل…','Loading…'))+'</p></div>';
- Promise.all([getThread(id),getPosts(id)]).then(function(res){
-  var th=res[0],ps=res[1];
+ app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / …</div><div class="thread"><p class="hint">'+esc(t('بيتحمّل…','Loading…'))+'</p></div>';
+ Promise.all([getThread(id),getPosts(id),getReactions(id).catch(function(){return []}),loadThreads().catch(function(){return []})]).then(function(res){
+  var th=res[0],ps=res[1],rxs=res[2];
   if(!th){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty">'+esc(t('الموضوع مش موجود.','Thread not found.'))+'</div>';return}
   var s=sec(th.section);
   var vid=ytId(th.vid);
-  var html='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/s/'+th.section+'">'+esc(s?secName(s):th.section)+'</a>'+(th.sub?' / <a href="#/s/'+th.section+'/'+th.sub+'">'+esc(subName(s,th.sub))+'</a>':'')+'</div>'+
+  var roots=ps.filter(function(p){return !p.parent||!ps.filter(function(q){return q.id===p.parent}).length});
+  var body='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/s/'+th.section+'">'+esc(s?secName(s):th.section)+'</a>'+(th.sub?' / <a href="#/s/'+th.section+'/'+th.sub+'">'+esc(subName(s,th.sub))+'</a>':'')+'</div>'+
    '<article class="thread"><h1>'+esc(th.title)+'</h1>'+
-   '<div class="meta"><span class="av" style="width:22px;height:22px;font-size:11px;background:'+avColor(th.who)+'">'+esc(initials(th.who))+'</span><b style="color:var(--ink-2)">'+esc(th.who)+'</b><span>'+esc(when(th.at))+'</span><span>·</span><span>'+esc(t(ps.length+' رد',''+ps.length+' replies'))+'</span></div>'+
+   '<div class="meta"><span class="av" style="width:22px;height:22px;font-size:11px;background:'+avColor(th.who)+'">'+esc(initials(th.who))+'</span><a href="#/m/'+encodeURIComponent(th.who)+'" style="color:var(--ink-2);font-weight:700">'+esc(th.who)+'</a><span>'+esc(when(th.at))+'</span><span>·</span><span>'+esc(t(ps.length+' رد',''+ps.length+' replies'))+'</span></div>'+
    '<div class="body">'+esc(th.body)+'</div>'+
    (th.img?'<figure class="timg"><img src="'+esc(th.img)+'" alt="'+esc(t('صورة في الموضوع','Image in the thread'))+'" loading="lazy"></figure>':'')+
-   (vid?'<div class="vid-card" id="vidbox"><button type="button" class="vid-poster" id="playbtn" aria-label="'+esc(t('شغّل الفيديو','Play video'))+'"><img src="https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg" alt=""><span class="play"></span></button></div><div class="vid-note">'+esc(t('الفيديو من يوتيوب وبيتشغّل هنا. لو مش ظاهر، افتحه على يوتيوب.','The video is from YouTube and plays here. If it does not load, open it on YouTube.'))+' <a href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">YouTube</a></div>':'')+
+   (vid?'<div class="vid-card" id="vidbox"><button type="button" class="vid-poster" id="playbtn" aria-label="'+esc(t('شغّل الفيديو','Play video'))+'"><img src="https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg" alt=""><span class="play"></span></button></div><div class="vid-note">'+esc(t('الفيديو من يوتيوب وبيتشغّل هنا.','The video is from YouTube and plays here.'))+' <a href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">YouTube</a></div>':'')+
+   rxBar(id,id,rxs)+
    '</article>'+
-   '<div class="replies" id="replies">'+ps.map(function(p){
-     return '<div class="reply"><div class="av" style="background:'+avColor(p.who)+'">'+esc(initials(p.who))+'</div><div style="min-width:0;flex:1"><div class="who">'+esc(p.who)+' <span class="when">'+esc(when(p.at))+'</span></div><div class="body">'+esc(p.body)+'</div>'+
-      (p.img?'<figure class="timg"><img src="'+esc(p.img)+'" alt="" loading="lazy"></figure>':'')+
-      (ytId(p.vid)?'<div class="vid-note"><a href="https://www.youtube.com/watch?v='+ytId(p.vid)+'" target="_blank" rel="noopener">'+esc(t('فيديو في الرد','Video in reply'))+'</a></div>':'')+
-      '</div></div>'
-   }).join('')+'</div>'+
+   '<div class="replies" id="replies">'+(roots.length?roots.map(function(p){return replyNode(p,ps,rxs,0)}).join(''):'<div class="empty"><b>'+esc(t('مفيش ردود لسه','No replies yet'))+'</b>'+esc(t('كون أول واحد يرد، وسؤالك أو ملاحظتك بتفتح النقاش.','Be the first to reply; a question or a note opens the discussion.'))+'</div>')+'</div>'+
    replyForm(id,ps.length);
-  app.innerHTML=html;
+  app.innerHTML='<div class="layout">'+rail(th.section,th.sub)+'<div>'+body+'</div></div>';
   var pb=document.getElementById('playbtn');
   if(pb)pb.addEventListener('click',function(){
    var box=document.getElementById('vidbox');
    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0" title="YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
   });
   wireReply(id);
- }).catch(function(e){
+  wireReactions(id,function(){renderThread(id)});
+ }).catch(function(){
   app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty">'+esc(t('مش قادرين نفتح الموضوع دلوقتي.','Cannot open the thread right now.'))+'</div>';
  });
 }
@@ -355,6 +456,7 @@ function renderThread(id){
 function replyForm(tid,n){
  return '<form class="form" id="rform" novalidate><h2>'+esc(t('ردّك','Your reply'))+'</h2>'+
   '<p class="hint">'+esc(t('الرد بيظهر لكل الزوار بعد ما تنشره. مفيش تسجيل دخول.','Your reply shows to every visitor once posted. No sign-in.'))+'</p>'+
+  '<div id="r-parent" hidden></div>'+
   '<label class="field"><span>'+esc(t('اسمك','Your name'))+'</span><input id="r-name" maxlength="40" value="'+esc(name())+'" placeholder="'+esc(t('مثلًا: سارة','e.g. Sara'))+'"></label>'+
   '<label class="field"><span>'+esc(t('الرد','Reply'))+'</span><textarea id="r-body" maxlength="3000" placeholder="'+esc(t('اكتب ردك هنا','Write your reply here'))+'"></textarea></label>'+
   '<div class="row2"><label class="field"><span>'+esc(t('صورة (اختياري)','Image (optional)'))+'</span><input id="r-img" type="file" accept="image/*"></label>'+
@@ -366,8 +468,20 @@ function replyForm(tid,n){
 
 function wireReply(tid){
  var form=document.getElementById('rform');if(!form)return;
- var imgData='';
+ var imgData='',parentId='';
  hookImage(document.getElementById('r-img'),document.getElementById('r-prev'),function(d){imgData=d});
+ form.addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-reply]');
+  if(b){
+   parentId=b.getAttribute('data-reply');
+   var who=b.getAttribute('data-reply-who');
+   var box=document.getElementById('r-parent');
+   box.hidden=false;
+   box.innerHTML='<span class="to" style="font-size:12.5px">'+esc(t('بترد على','Replying to'))+' <b>'+esc(who)+'</b> <button type="button" id="r-parent-x" style="border:0;background:transparent;color:var(--ink-3);cursor:pointer">×</button></span>';
+   document.getElementById('r-parent-x').addEventListener('click',function(){parentId='';box.hidden=true;box.innerHTML=''});
+   document.getElementById('r-body').focus();
+  }
+ });
  form.addEventListener('submit',function(e){
   e.preventDefault();
   var who=(document.getElementById('r-name').value||'').trim();
@@ -382,6 +496,7 @@ function wireReply(tid){
   var fields={thread:fStr(tid),body:fStr(body||' '),who:fStr(who),created:fTs(Date.now())};
   if(imgData)fields.img=fStr(imgData);
   if(vid)fields.vid=fStr(vid);
+  if(parentId)fields.parent=fStr(parentId);
   post('posts',fields).then(function(){setName(who);location.reload()}).catch(function(err){
    btn.disabled=false;btn.textContent=t('انشر الرد','Post reply');
    bad(t('النشر ما نجحش: ','Posting failed: ')+err.message);
@@ -415,6 +530,89 @@ function shrink(im,max,q){
  var c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);
  c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  return c.toDataURL('image/jpeg',q);
+}
+
+function badgesFor(m,minAt){
+ var out=[];
+ if(m.who==='فريق المنتدى')out.push('<span class="badge team">'+esc(t('فريق المنتدى','Forum team'))+'</span>');
+ if(m.threads>0)out.push('<span class="badge writer">'+esc(t('كاتب','Writes'))+'</span>');
+ if(m.replies>=5)out.push('<span class="badge">'+esc(t('متفاعل','Active'))+'</span>');
+ if(m.first&&m.first<=minAt)out.push('<span class="badge">'+esc(t('من أول يوم','Here from day one'))+'</span>');
+ return out.join('');
+}
+function membersData(){
+ return Promise.all([loadThreads(),getPostsAll().catch(function(){return []})]).then(function(res){
+  var threads=res[0],posts=res[1],map={};
+  function get(n){n=n||'عضو';if(!map[n])map[n]={who:n,threads:0,replies:0,first:0,last:0};return map[n]}
+  threads.forEach(function(x){var m=get(x.who);m.threads++;m.first=m.first?Math.min(m.first,x.at):x.at;m.last=Math.max(m.last,x.at)});
+  posts.forEach(function(p){var m=get(p.who);m.replies++;m.first=m.first?Math.min(m.first,p.at):p.at;m.last=Math.max(m.last,p.at)});
+  var list=Object.keys(map).map(function(k){return map[k]});
+  list.sort(function(a,b){return (b.threads+b.replies)-(a.threads+a.replies)});
+  var minAt=list.reduce(function(a,m){return m.first&&m.first<a?m.first:a},Date.now());
+  return {list:list,minAt:minAt,threads:threads,posts:posts};
+ });
+}
+function renderMembers(){
+ app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / '+esc(t('الأعضاء','Members'))+'</div>'+
+  '<div class="list-head"><h2>'+esc(t('الأعضاء','Members'))+'</h2></div>'+
+  '<p class="hint">'+esc(t('الأسماء دي مبنية من المواضيع والردود اللي منشورة فعلاً على المنتدى. مفيش حسابات ومفيش أرقام مخترعة.','These names come from threads and replies actually posted here. There are no accounts and no invented numbers.'))+'</p>'+
+  '<div class="mgrid" id="mgrid"><div class="empty">'+esc(t('بيتحمّل…','Loading…'))+'</div></div>';
+ membersData().then(function(d){
+  var g=document.getElementById('mgrid');
+  if(!d.list.length){g.innerHTML='<div class="empty"><b>'+esc(t('مفيش أعضاء لسه','No members yet'))+'</b>'+esc(t('أول موضوع أو رد بيظهر اسم صاحبه هنا.','The first thread or reply puts a name here.'))+'</div>';return}
+  g.innerHTML=d.list.map(function(m){
+   return '<a class="mcard" href="#/m/'+encodeURIComponent(m.who)+'" style="color:var(--ink)"><div class="av" style="background:'+avColor(m.who)+'">'+esc(initials(m.who))+'</div>'+
+    '<div style="min-width:0"><div class="who">'+esc(m.who)+'</div>'+
+    '<div class="sub">'+esc(t(m.threads+' موضوع · '+m.replies+' رد',''+m.threads+' threads · '+m.replies+' replies'))+'</div>'+
+    '<div class="sub">'+esc(t('آخر نشاط ','Last active ')+when(m.last))+'</div>'+
+    '<div class="badges">'+badgesFor(m,d.minAt)+'</div></div></a>';
+  }).join('');
+ }).catch(function(){document.getElementById('mgrid').innerHTML='<div class="empty">'+esc(t('مش قادرين نحمّل الأعضاء','Cannot load members'))+'</div>'});
+}
+function renderMember(who){
+ var name=decodeURIComponent(who);
+ app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/members">'+esc(t('الأعضاء','Members'))+'</a> / '+esc(name)+'</div><div class="empty">'+esc(t('بيتحمّل…','Loading…'))+'</div>';
+ membersData().then(function(d){
+  var m=d.list.filter(function(x){return x.who===name})[0];
+  if(!m){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/members">'+esc(t('الأعضاء','Members'))+'</a></div><div class="empty">'+esc(t('مفيش عضو بالاسم ده.','No member by that name.'))+'</div>';return}
+  var mine=d.threads.filter(function(x){return x.who===name});
+  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/members">'+esc(t('الأعضاء','Members'))+'</a> / '+esc(name)+'</div>'+
+   '<article class="thread"><div style="display:flex;gap:12px;align-items:center"><div class="av" style="width:52px;height:52px;font-size:20px;background:'+avColor(name)+'">'+esc(initials(name))+'</div>'+
+   '<div><h1 style="margin:0">'+esc(name)+'</h1><div class="meta" style="margin:4px 0 0">'+esc(t(m.threads+' موضوع · '+m.replies+' رد',''+m.threads+' threads · '+m.replies+' replies'))+' · '+esc(t('آخر نشاط ','last active ')+when(m.last))+'</div></div></div>'+
+   '<div class="badges">'+badgesFor(m,d.minAt)+'</div>'+
+   '<div class="honest" style="background:var(--canvas);border-color:var(--line);color:var(--ink-2)">'+esc(t('الملف ده مبني من المشاركات المنشورة بالاسم ده، مش من حساب. أي حد بيكتب نفس الاسم بيظهر هنا.','This page is built from posts published under this name, not from an account. Anyone typing the same name appears here.'))+'</div>'+
+   (mine.length?'<div style="margin-top:14px"><div class="t">'+esc(t('مواضيعه','Their threads'))+'</div>'+mine.map(function(x){return '<div style="padding:6px 0;border-bottom:1px solid var(--line)"><a href="#/t/'+x.id+'" style="font-weight:700;color:var(--ink)">'+esc(x.title)+'</a> <span class="when">'+esc(when(x.at))+'</span></div>'}).join('')+'</div>':'')+
+   '</article>';
+ });
+}
+function renderLive(){
+ var has=!!(LIVE.twitch||LIVE.kick);
+ app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / '+esc(t('البث المباشر','Live'))+'</div>'+
+  '<div class="list-head"><h2>'+esc(t('غرفة البث','The stream room'))+'</h2></div>'+
+  '<div class="livebox" id="livebox"></div>'+
+  '<div class="honest" id="livehonest"></div>'+
+  '<div class="list-head" style="margin-top:18px"><h2 style="font-size:18px">'+esc(t('كلام عن البث','Talk about streams'))+'</h2><a class="btn ghost" href="#/s/gaming/streams">'+esc(t('افتح غرفة البث','Open the room'))+'</a></div>'+
+  '<div class="threads" id="livethreads"></div>';
+ var box=document.getElementById('livebox'),hon=document.getElementById('livehonest');
+ if(LIVE.twitch){
+  box.innerHTML='<div class="frame"><iframe src="https://player.twitch.tv/?channel='+encodeURIComponent(LIVE.twitch)+'&parent='+location.hostname+'&autoplay=false" allowfullscreen title="Twitch"></iframe></div>'+
+   '<p class="hint" style="margin:8px 0 0">'+esc(t('قناة تويتش: ','Twitch channel: '))+esc(LIVE.twitch)+' · <a href="https://twitch.tv/'+encodeURIComponent(LIVE.twitch)+'" target="_blank" rel="noopener">Twitch</a></p>';
+  hon.innerHTML='<b>'+esc(t('ده بث حقيقي','This is a real stream'))+'</b> — '+esc(t('المشغّل ده بيوريك حالة القناة زي ما هي على تويتش. لو القناة مش لايف، المشغّل بيقول كده.','The player shows the channel exactly as Twitch reports it. If the channel is offline, the player says so.'));
+ } else if(LIVE.kick){
+  box.innerHTML='<div class="frame"><iframe src="https://player.kick.com/'+encodeURIComponent(LIVE.kick)+'" allowfullscreen title="Kick"></iframe></div>'+
+   '<p class="hint" style="margin:8px 0 0">'+esc(t('قناة كيك: ','Kick channel: '))+esc(LIVE.kick)+' · <a href="https://kick.com/'+encodeURIComponent(LIVE.kick)+'" target="_blank" rel="noopener">Kick</a></p>';
+  hon.innerHTML='<b>'+esc(t('ده بث حقيقي','This is a real stream'))+'</b> — '+esc(t('المشغّل بيوريك القناة زي ما هي على كيك.','The player shows the channel as Kick reports it.'));
+ } else {
+  box.innerHTML='<div class="empty" style="border-style:solid"><b>'+esc(t('مفيش قناة متصلة','No channel is connected'))+'</b>'+
+   esc(t('الغرفة دي بتعرض بث حقيقي بس. مفيش قناة متصلة، فمفيش مشغّل ومفيش شارة «لايف» — عشان مفيش حاجة حقيقية تتعرض.','This room shows a real stream only. No channel is connected, so there is no player and no live badge, because there is nothing real to show.'))+'</div>';
+  hon.innerHTML='<b>'+esc(t('إيه اللي محتاجينه','What it needs'))+'</b> — '+esc(t('اسم قناة تويتش أو كيك بتاعتك. أول ما يتحدد، نفس الصفحة بتعرض مشغّل القناة الحقيقي، وشارة «لايف» بتظهر بس لما القناة تكون لايف فعلاً.','Your Twitch or Kick channel name. Once it is set, this page shows that channel\'s real player, and a live badge appears only while the channel is actually live.'));
+ }
+ loadThreads().then(function(list){
+  var rows=list.filter(function(x){return x.section==='gaming'&&x.sub==='streams'}).slice(0,6);
+  var el=document.getElementById('livethreads');
+  el.innerHTML=rows.length?rows.map(function(x){return '<div class="trow"><div class="txt"><h3><a href="#/t/'+x.id+'">'+esc(x.title)+'</a></h3><div class="m"><b>'+esc(x.who)+'</b><span>·</span><span>'+esc(when(x.at))+'</span></div></div></div>'}).join(''):
+   '<div class="empty">'+esc(t('مفيش مواضيع في غرفة البث لسه.','No threads in the stream room yet.'))+'</div>';
+ }).catch(function(){});
 }
 
 function renderNew(sid,subid){
@@ -463,6 +661,9 @@ function route(){
  if(p[0]==='s'&&p[1])renderSection(p[1],p[2]||'');
  else if(p[0]==='t'&&p[1])renderThread(p[1]);
  else if(p[0]==='new'&&p[1])renderNew(p[1],p[2]||'');
+ else if(p[0]==='members')renderMembers();
+ else if(p[0]==='m'&&p[1])renderMember(p[1]);
+ else if(p[0]==='live')renderLive();
  else renderMap();
 }
 function applyLang(){
