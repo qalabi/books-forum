@@ -242,7 +242,7 @@ function fromThread(d){var f=(d&&d.fields)||{};var ti=sv(f,'title');if(!ti)retur
  return {id:docId(d.name),section:sv(f,'section'),sub:sv(f,'sub'),title:ti,body:sv(f,'body'),who:sv(f,'who')||'عضو',
   at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid')}}
 function fromPost(d){var f=(d&&d.fields)||{};var b=sv(f,'body');if(!b&&!sv(f,'img'))return null;
- return {id:docId(d.name),thread:sv(f,'thread'),body:b,who:sv(f,'who')||'عضو',at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid')}}
+ return {id:docId(d.name),thread:sv(f,'thread'),body:b,who:sv(f,'who')||'عضو',at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid'),parent:sv(f,'parent')}}
 
 var THREADS=null, THREADS_AT=0, POSTS_TOTAL=null;
 function loadThreads(force){
