@@ -388,6 +388,34 @@ function renderMap(){
  });
 }
 
+function rail(activeSec,activeSub){
+ var counts={};
+ (THREADS||[]).forEach(function(x){var k=x.section+'/'+x.sub;counts[k]=(counts[k]||0)+1});
+ return '<aside class="rail" aria-label="'+esc(t('غرف المنتدى','Forum rooms'))+'">'+
+  '<h4>'+esc(t('الغرف','Rooms'))+'</h4>'+
+  SECTIONS.map(function(s){
+   return '<a class="'+(s.id===activeSec?'on':'')+'" href="#/s/'+s.id+'">'+s.ico+' '+esc(secName(s))+'</a>'+
+    s.subs.map(function(sub){
+     return '<a class="rail-sub '+(s.id===activeSec&&sub.id===activeSub?'on':'')+'" href="#/s/'+s.id+'/'+sub.id+'"># '+esc(LANG==='en'?sub.en:sub.ar)+'<span class="c">'+(counts[s.id+'/'+sub.id]||0)+'</span></a>';
+    }).join('');
+  }).join('')+
+  '<div class="rail-foot"><a href="#/live">🔴 '+esc(t('البث المباشر','Live'))+'</a><a href="#/members">👥 '+esc(t('الأعضاء','Members'))+'</a></div></aside>';
+}
+function replyNode(p,ps,rxs,depth){
+ var kids=ps.filter(function(q){return q.parent===p.id});
+ var par=p.parent?ps.filter(function(q){return q.id===p.parent})[0]:null;
+ var h='<div class="reply" id="p-'+esc(p.id)+'"><div class="av" style="background:'+avColor(p.who)+'">'+esc(initials(p.who))+'</div>'+
+  '<div style="min-width:0;flex:1"><div class="who"><a href="#/m/'+encodeURIComponent(p.who)+'" style="color:var(--ink)">'+esc(p.who)+'</a> <span class="when">'+esc(when(p.at))+'</span>'+
+  (par?'<span class="to"> · '+esc(t('رد على','reply to'))+' '+esc(par.who)+'</span>':'')+'</div>'+
+  '<div class="body">'+esc(p.body)+'</div>'+
+  (p.img?'<figure class="timg"><img src="'+esc(p.img)+'" alt="" loading="lazy"></figure>':'')+
+  (ytId(p.vid)?'<div class="vid-note"><a href="https://www.youtube.com/watch?v='+ytId(p.vid)+'" target="_blank" rel="noopener">'+esc(t('فيديو في الرد','Video in reply'))+'</a></div>':'')+
+  rxBar(p.thread,p.id,rxs)+
+  '<div class="ract"><button type="button" data-reply="'+esc(p.id)+'" data-reply-who="'+esc(p.who)+'">'+esc(t('رد','Reply'))+'</button></div>'+
+  (kids.length?'<div class="kids">'+kids.map(function(k){return replyNode(k,ps,rxs,depth+1)}).join('')+'</div>':'')+
+  '</div></div>';
+ return h;
+}
 function renderSection(sid,subid){
  var s=sec(sid);
  if(!s){renderMap();return}
