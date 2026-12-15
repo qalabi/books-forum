@@ -584,7 +584,8 @@ function renderMembers(){
  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / '+esc(t('الأعضاء','Members'))+'</div>'+
   '<div class="list-head"><h2>'+esc(t('الأعضاء','Members'))+'</h2></div>'+
   '<p class="hint">'+esc(t('الأسماء دي مبنية من المواضيع والردود اللي منشورة فعلاً على المنتدى. مفيش حسابات ومفيش أرقام مخترعة.','These names come from threads and replies actually posted here. There are no accounts and no invented numbers.'))+'</p>'+
-  '<div class="mgrid" id="mgrid"><div class="empty">'+esc(t('بيتحمّل…','Loading…'))+'</div></div>';
+  '<div class="mgrid" id="mgrid"><div class="empty">'+esc(t('بيتحمّل…','Loading…'))+'</div></div>'+
+  '<p class="hint" style="margin-top:14px">'+esc(t('كل واحد يكتب موضوع أو رد هنا بيظهر في الصفحة دي لوحده، بأرقامه الحقيقية — مش محتاج تسجيل ولا موافقة. عشان كده الصفحة بتتملي مع المشاركات، ومش هنحط أسماء أو أرقام مش حقيقية عشان تبان مليانة.','Everyone who posts a thread or a reply appears here on their own, with their real counts. No sign-up and no approval needed, so the page fills as people post. We will not add names or numbers that are not real to make it look busy.'))+'</p>';
  membersData().then(function(d){
   var g=document.getElementById('mgrid');
   if(!d.list.length){g.innerHTML='<div class="empty"><b>'+esc(t('مفيش أعضاء لسه','No members yet'))+'</b>'+esc(t('أول موضوع أو رد بيظهر اسم صاحبه هنا.','The first thread or reply puts a name here.'))+'</div>';return}
