@@ -396,7 +396,7 @@ function rail(activeSec,activeSub){
   SECTIONS.map(function(s){
    return '<a class="'+(s.id===activeSec?'on':'')+'" href="#/s/'+s.id+'">'+s.ico+' '+esc(secName(s))+'</a>'+
     s.subs.map(function(sub){
-     return '<a class="rail-sub '+(s.id===activeSec&&sub.id===activeSub?'on':'')+'" href="#/s/'+s.id+'/'+sub.id+'"># '+esc(LANG==='en'?sub.en:sub.ar)+'<span class="c">'+(counts[s.id+'/'+sub.id]||0)+'</span></a>';
+     return '<a class="rail-sub '+(s.id===activeSec&&sub.id===activeSub?'on':'')+'" href="#/s/'+s.id+'/'+sub.id+'"># '+esc(LANG==='en'?sub.en:sub.ar)+'</a>';
     }).join('');
   }).join('')+
   '<div class="rail-foot"><a href="#/live">🔴 '+esc(t('البث المباشر','Live'))+'</a><a href="#/members">👥 '+esc(t('الأعضاء','Members'))+'</a></div></aside>';
