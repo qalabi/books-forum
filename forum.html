@@ -1,0 +1,486 @@
+<!doctype html><html lang="ar" dir="rtl" data-site="books"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أقسام المنتدى · منتدى الكتب</title>
+<meta name="theme-color" content="#12141a"><meta name="description" content="أقسام منتدى الكتب: جيمنج، تقنية، فلوس وأعمال، قصص. مواضيع مفتوحة للنقاش، صور، ولينكات فيديو تتعرض جوه الموضوع.">
+<link rel="stylesheet" href="restyle.css"><link rel="stylesheet" href="brand/identity.css"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>:root{
+  --ink:#12141a;--ink-2:#4d525c;--ink-3:#868c96;--canvas:#f6f6f3;--card:#fff;
+  --line:#e3e3de;--line-2:#d3d3cd;--accent:#1f4fff;--accent-2:#123bd0;--soft:#eef1ff;
+  --warm:#ff5a3c;--warm-soft:#fff0ec;--ok:#0f8a5f;--ok-soft:#e8f6f0;--r:12px;
+  --display:"Noto Sans Arabic","Segoe UI",Tahoma,-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font-family:var(--display);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:var(--accent-2);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+button,input,textarea,select{font-family:inherit;font-size:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 70px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,246,243,.92);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:920px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:800;font-size:18px}
+.brand img{width:30px;height:30px;border-radius:8px}
+.brand:hover{text-decoration:none}
+.chip{font-size:11.5px;font-weight:700;color:var(--accent-2);background:var(--soft);border-radius:999px;padding:3px 9px}
+.top-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border:1px solid var(--line-2);border-radius:999px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700}
+.pill:hover{border-color:var(--ink);text-decoration:none}
+.lang-sw{display:flex;gap:4px;background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:3px}
+.lang-sw button{border:0;background:transparent;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;color:var(--ink-3);cursor:pointer}
+.lang-sw button.is-on{background:var(--ink);color:#fff}
+/* hero */
+.hero{padding:34px 0 6px}
+.hero h1{font-size:clamp(26px,4.4vw,38px);line-height:1.25;letter-spacing:-.6px;margin:0 0 10px}
+.hero p{margin:0;color:var(--ink-2);max-width:62ch}
+.hero .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--ink-3)}
+.hero .meta span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+/* sections */
+.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 0}
+@media(max-width:720px){.sec-grid{grid-template-columns:1fr}}
+.sec-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 12px;display:flex;flex-direction:column;gap:10px}
+.sec-head{display:flex;align-items:center;gap:9px}
+.sec-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);font-size:18px}
+.sec-name{font-weight:800;font-size:17px}
+.sec-name a{color:var(--ink)}
+.sec-count{margin-inline-start:auto;font-size:12px;color:var(--ink-3);background:var(--canvas);border-radius:999px;padding:2px 9px}
+.sub-list{display:flex;flex-wrap:wrap;gap:6px}
+.sub-list a{font-size:12.5px;font-weight:700;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--canvas)}
+.sub-list a:hover{border-color:var(--accent);color:var(--accent-2);text-decoration:none}
+.sub-list a .n{color:var(--ink-3);font-weight:600}
+.sec-latest{border-top:1px solid var(--line);padding-top:9px;display:flex;flex-direction:column;gap:5px}
+.sec-latest a{font-size:13.5px;color:var(--ink);font-weight:600}
+.sec-latest .when{font-size:11.5px;color:var(--ink-3)}
+/* thread list */
+.crumbs{font-size:12.5px;color:var(--ink-3);padding:22px 0 0;display:flex;gap:6px;flex-wrap:wrap}
+.crumbs a{color:var(--ink-2)}
+.list-head{display:flex;align-items:center;gap:10px;padding:14px 0 8px;flex-wrap:wrap}
+.list-head h2{margin:0;font-size:22px;letter-spacing:-.3px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid transparent;background:var(--accent);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--accent-2);text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line-2)}
+.btn.ghost:hover{border-color:var(--ink);background:var(--card)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.threads{display:flex;flex-direction:column;gap:10px;margin:12px 0 0}
+.trow{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;display:flex;gap:12px;align-items:flex-start}
+.trow:hover{border-color:var(--line-2)}
+.trow .txt{min-width:0;flex:1}
+.trow h3{margin:0 0 3px;font-size:16px;line-height:1.45;font-weight:800}
+.trow h3 a{color:var(--ink)}
+.trow .m{font-size:12px;color:var(--ink-3);display:flex;gap:8px;flex-wrap:wrap}
+.trow .m b{color:var(--ink-2);font-weight:700}
+.tag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--soft);color:var(--accent-2)}
+.tag.vid{background:var(--warm-soft);color:#c23d22}
+.tag.img{background:var(--ok-soft);color:var(--ok)}
+.tthumb{width:64px;height:48px;border-radius:8px;object-fit:cover;background:var(--canvas);border:1px solid var(--line);flex:0 0 auto}
+/* thread */
+.thread{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;margin:14px 0 0}
+.thread h1{margin:0 0 6px;font-size:clamp(21px,3.4vw,28px);line-height:1.35;letter-spacing:-.4px}
+.thread .meta{font-size:12.5px;color:var(--ink-3);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16.5px;line-height:1.85}
+.body p{margin:0 0 10px}
+.timg{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0 4px;background:var(--canvas)}
+.timg img{width:100%;height:auto}
+.timg figcaption{font-size:11.5px;color:var(--ink-3);padding:6px 10px;border-top:1px solid var(--line)}
+.vid-card{position:relative;margin:14px 0 4px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.vid-card iframe{width:100%;height:100%;border:0;display:block}
+.vid-poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#000;cursor:pointer;display:grid;place-items:center}
+.vid-poster img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.vid-poster .play{position:absolute;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.vid-poster .play:after{content:"";display:block;width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #12141a;margin-inline-start:5px}
+.vid-note{font-size:11.5px;color:var(--ink-3);margin-top:6px}
+/* replies */
+.replies{margin:18px 0 0;display:flex;flex-direction:column;gap:10px}
+.reply{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;gap:11px}
+.av{width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.reply .who{font-weight:800;font-size:13.5px}
+.reply .when{font-size:11.5px;color:var(--ink-3)}
+.reply .body{font-size:15.5px;margin-top:4px}
+/* forms */
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0 0}
+.form h2{margin:0 0 4px;font-size:18px}
+.form .hint{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
+.field{display:block;margin:0 0 12px}
+.field span{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.field textarea{resize:vertical;min-height:110px;line-height:1.7}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);outline:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.msg{font-size:13px;border-radius:10px;padding:9px 12px;margin:10px 0 0;display:none}
+.msg.err{display:block;background:var(--warm-soft);color:#c23d22;border:1px solid #ffd9cf}
+.msg.ok{display:block;background:var(--ok-soft);color:var(--ok);border:1px solid #cbe9dc}
+.preview{max-width:220px;border:1px solid var(--line);border-radius:8px;margin-top:8px;display:none}
+.empty{background:var(--card);border:1px dashed var(--line-2);border-radius:var(--r);padding:22px;text-align:center;color:var(--ink-2)}
+.empty b{display:block;color:var(--ink);margin-bottom:4px}
+.note{font-size:12.5px;color:var(--ink-3);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:16px 0 0}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:16px 0 0;font-size:12.5px;color:var(--ink-3);display:flex;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style>
+</head><body>
+<div class="top"><div class="top-in">
+  <a class="brand" href="index.html"><img src="brand/mark-96.png" alt=""><span data-i18n="brand">منتدى</span><span class="chip" data-i18n="sitechip">منتدى الكتب</span></a>
+  <div class="top-actions">
+    <a class="pill" href="index.html" data-i18n="home">الرئيسية</a>
+    <span class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">English</button></span>
+  </div>
+</div></div>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<script>
+(function(){
+'use strict';
+var FB={apiKey:'AIzaSyBBcWoFINgWYSSEMl_sHoZRvkum2X_nH4o',projectId:'booksforumquotes'};
+var LS_LANG='bf-lang', LS_NAME='bf-name', LS_AUTH='bf-anon-session';
+var LANG=(function(){try{return localStorage.getItem(LS_LANG)==='en'?'en':'ar'}catch(e){return 'ar'}})();
+function t(ar,en){return LANG==='en'?en:ar}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* ---------- sections ---------- */
+var SECTIONS=[
+ {id:'gaming',ar:'جيمنج',en:'Gaming',ico:'🎮',subs:[
+   {id:'minecraft',ar:'ماينكرافت',en:'Minecraft'},
+   {id:'fortnite',ar:'فورتنايت',en:'Fortnite'},
+   {id:'pubg',ar:'ببجي موبايل',en:'PUBG Mobile'},
+   {id:'gta',ar:'جي تي إيه',en:'GTA'},
+   {id:'roblox',ar:'روبلوكس',en:'Roblox'},
+   {id:'fc',ar:'إي إيه إف سي',en:'EA FC'},
+   {id:'cod',ar:'كول أوف ديوتي',en:'Call of Duty'}]},
+ {id:'tech',ar:'تقنية',en:'Tech',ico:'💻',subs:[
+   {id:'ai',ar:'ذكاء اصطناعي',en:'AI'},
+   {id:'phones',ar:'جوالات',en:'Phones'},
+   {id:'computers',ar:'كمبيوتر',en:'Computers'},
+   {id:'code',ar:'برمجة',en:'Programming'},
+   {id:'security',ar:'أمن وحماية',en:'Security'}]},
+ {id:'money',ar:'فلوس وأعمال',en:'Money & business',ico:'📈',subs:[
+   {id:'start',ar:'بدء مشروع',en:'Starting up'},
+   {id:'marketing',ar:'تسويق',en:'Marketing'},
+   {id:'invest',ar:'استثمار وادخار',en:'Investing & saving'},
+   {id:'skills',ar:'مهارات ووظائف',en:'Skills & jobs'}]},
+ {id:'stories',ar:'قصص',en:'Stories',ico:'📖',subs:[
+   {id:'novels',ar:'روايات',en:'Novels'},
+   {id:'romance',ar:'رومانسية',en:'Romance'},
+   {id:'short',ar:'قصص قصيرة',en:'Short stories'},
+   {id:'books',ar:'كتب واقتباسات',en:'Books & quotes'}]}
+];
+function sec(id){for(var i=0;i<SECTIONS.length;i++)if(SECTIONS[i].id===id)return SECTIONS[i];return null}
+function subName(s,sub){if(!s)return sub||'';for(var i=0;i<s.subs.length;i++)if(s.subs[i].id===sub)return LANG==='en'?s.subs[i].en:s.subs[i].ar;return sub||''}
+function secName(s){return LANG==='en'?s.en:s.ar}
+
+/* ---------- firestore ---------- */
+function fsBase(){return 'https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(FB.projectId)+'/databases/(default)/documents'}
+function authStore(){try{return JSON.parse(localStorage.getItem(LS_AUTH)||'null')}catch(e){return null}}
+function authSave(v){try{if(v)localStorage.setItem(LS_AUTH,JSON.stringify(v));else localStorage.removeItem(LS_AUTH)}catch(e){}}
+function authMint(){
+ return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true}),cache:'no-store'})
+  .then(function(r){return r.json().then(function(j){if(!r.ok||!j.idToken)throw new Error('auth');var v={t:j.idToken,rt:j.refreshToken||'',exp:Date.now()+((+j.expiresIn||3600)*1000)-60000};authSave(v);return v.t})})}
+function authRefresh(v){
+ return fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(v.rt),cache:'no-store'})
+  .then(function(r){return r.json().then(function(j){if(!r.ok||!j.id_token)throw new Error('auth');var nv={t:j.id_token,rt:j.refresh_token||v.rt,exp:Date.now()+((+j.expires_in||3600)*1000)-60000};authSave(nv);return nv.t})})}
+function authToken(){var v=authStore();if(v&&v.t&&v.exp&&v.exp>Date.now())return Promise.resolve(v.t);if(v&&v.rt)return authRefresh(v).catch(function(){authSave(null);return authMint()});return authMint()}
+authToken().catch(function(){});
+
+function sv(f,k){var x=f&&f[k];if(!x)return '';if(x.stringValue!==undefined)return x.stringValue;if(x.integerValue!==undefined)return +x.integerValue;if(x.timestampValue!==undefined)return x.timestampValue;if(x.booleanValue!==undefined)return x.booleanValue;return ''}
+function docId(name){return String(name||'').split('/').pop()}
+function fromThread(d){var f=(d&&d.fields)||{};var ti=sv(f,'title');if(!ti)return null;
+ return {id:docId(d.name),section:sv(f,'section'),sub:sv(f,'sub'),title:ti,body:sv(f,'body'),who:sv(f,'who')||'عضو',
+  at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid')}}
+function fromPost(d){var f=(d&&d.fields)||{};var b=sv(f,'body');if(!b&&!sv(f,'img'))return null;
+ return {id:docId(d.name),thread:sv(f,'thread'),body:b,who:sv(f,'who')||'عضو',at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid')}}
+
+var THREADS=null, THREADS_AT=0, POSTS_TOTAL=null;
+function loadThreads(force){
+ if(THREADS&&!force&&Date.now()-THREADS_AT<60000)return Promise.resolve(THREADS);
+ var body={structuredQuery:{from:[{collectionId:'threads'}],limit:300,
+   select:{fields:[{fieldPath:'section'},{fieldPath:'sub'},{fieldPath:'title'},{fieldPath:'who'},{fieldPath:'created'},{fieldPath:'vid'}]}}};
+ return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var th=fromThread(x.document);if(th)out.push(th)});
+   out.sort(function(a,b){return b.at-a.at});THREADS=out;THREADS_AT=Date.now();return out});
+}
+function loadPostsTotal(){
+ if(POSTS_TOTAL!=null)return Promise.resolve(POSTS_TOTAL);
+ var body={structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'posts'}]},aggregations:[{alias:'c',count:{upTo:'10000'}}]}};
+ return fetch(fsBase()+':runAggregationQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
+  .then(function(r){return r.ok?r.json():null})
+  .then(function(rows){var n=0;try{n=+(rows[0].result.aggregateFields.c.integerValue||0)}catch(e){n=0}POSTS_TOTAL=n;return n})
+  .catch(function(){POSTS_TOTAL=null;return null});
+}
+function getThread(id){
+ return fetch(fsBase()+'/threads/'+encodeURIComponent(id)+'?key='+encodeURIComponent(FB.apiKey),{cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+  .then(function(d){return fromThread(d)});
+}
+function getPosts(id){
+ var body={structuredQuery:{from:[{collectionId:'posts'}],where:{fieldFilter:{field:{fieldPath:'thread'},op:'EQUAL',value:{stringValue:id}}},limit:200}};
+ return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var p=fromPost(x.document);if(p)out.push(p)});
+   out.sort(function(a,b){return a.at-b.at});return out});
+}
+function post(collection,fields){
+ return authToken().then(function(tok){
+  return fetch(fsBase()+'/'+collection+'?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({fields:fields}),cache:'no-store'})
+ }).then(function(r){if(!r.ok)return r.json().then(function(j){throw new Error((j.error&&j.error.message)||('http '+r.status))});return r.json()});
+}
+function fStr(v){return {stringValue:String(v)}}
+function fTs(ms){return {timestampValue:new Date(ms).toISOString()}}
+
+/* ---------- helpers ---------- */
+function when(ms){
+ if(!ms)return '';
+ var d=new Date(ms),now=Date.now(),diff=Math.round((now-ms)/60000);
+ if(diff<1)return t('الآن','just now');
+ if(diff<60)return t('قبل '+diff+' دقيقة',''+diff+' min ago');
+ if(diff<1440){var h=Math.round(diff/60);return t('قبل '+h+' ساعة',''+h+'h ago')}
+ if(diff<43200){var dd=Math.round(diff/1440);return t('قبل '+dd+' يوم',''+dd+'d ago')}
+ try{return d.toLocaleDateString(LANG==='en'?'en-GB':'ar-EG',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d.toISOString().slice(0,10)}
+}
+function initials(n){n=String(n||'').trim();return n?n.slice(0,1):'•'}
+var AV=['#1f4fff','#0f8a5f','#c23d22','#6b4bd6','#0b7285','#a3560b'];
+function avColor(n){var s=0;for(var i=0;i<String(n).length;i++)s+=String(n).charCodeAt(i);return AV[s%AV.length]}
+function ytId(u){
+ if(!u)return '';
+ u=String(u).trim();
+ var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+ if(m)return m[1];
+ if(/^[A-Za-z0-9_-]{11}$/.test(u))return u;
+ return '';
+}
+function name(){try{return localStorage.getItem(LS_NAME)||''}catch(e){return ''}}
+function setName(v){try{localStorage.setItem(LS_NAME,String(v).slice(0,40))}catch(e){}}
+
+/* ---------- views ---------- */
+var app=document.getElementById('app');
+function go(hash){location.hash=hash}
+
+function renderMap(){
+ app.innerHTML='<section class="hero"><h1>'+esc(t('أقسام المنتدى','Forum sections'))+'</h1><p>'+
+  esc(t('كل قسم جواه أقسام أصغر، وكل قسم بيفتح على مواضيعه. الصور تترفع جوه الموضوع، والفيديو لينك يوتيوب بيتعرض مكانه.',
+        'Every section holds smaller boards, and each board opens its threads. Posts take images, and a YouTube link plays inside the post.'))+
+  '</p><div class="meta"><span id="m-threads">…</span><span id="m-posts">…</span><span>'+esc(t('مفيش تسجيل دخول: بتكتب باسمك','No sign-in: you post under a name you type'))+'</span></div></section>'+
+  '<div class="sec-grid" id="sec-grid"></div>'+
+  '<div class="note">'+esc(t('المواضيع المثبتة في الأول مكتوبة بمعرفة فريق المنتدى، وكل موضوع مفتوح للرد. مفيش قسم سياسة، والاقتصاد جوه «فلوس وأعمال».',
+     'The starting threads are written by the forum team, and every thread is open for replies. There is no politics board; economy lives under Money & business.'))+'</div>'+
+  '<footer><span>'+esc(t('منتدى الكتب','Books forum'))+'</span><span>·</span><a href="index.html">'+esc(t('صفحة القراءة والاقتباسات','Reading & quotes page'))+'</a></footer>';
+
+ var grid=document.getElementById('sec-grid');
+ loadThreads().then(function(list){
+  var counts={},perSub={};
+  list.forEach(function(x){counts[x.section]=(counts[x.section]||0)+1;var k=x.section+'/'+x.sub;perSub[k]=(perSub[k]||0)+1});
+  document.getElementById('m-threads').textContent=t(list.length+' موضوع',''+list.length+' threads');
+  grid.innerHTML=SECTIONS.map(function(s){
+   var latest=list.filter(function(x){return x.section===s.id}).slice(0,2);
+   return '<div class="sec-card"><div class="sec-head"><div class="sec-ico">'+s.ico+'</div>'+
+    '<div class="sec-name"><a href="#/s/'+s.id+'">'+esc(secName(s))+'</a></div>'+
+    '<div class="sec-count">'+esc(t((counts[s.id]||0)+' موضوع',''+(counts[s.id]||0)+' threads'))+'</div></div>'+
+    '<div class="sub-list">'+s.subs.map(function(sub){
+      return '<a href="#/s/'+s.id+'/'+sub.id+'">'+esc(LANG==='en'?sub.en:sub.ar)+' <span class="n">'+(perSub[s.id+'/'+sub.id]||0)+'</span></a>'
+    }).join('')+'</div>'+
+    (latest.length?'<div class="sec-latest">'+latest.map(function(x){
+      return '<a href="#/t/'+x.id+'">'+esc(x.title)+'</a><div class="when">'+esc(when(x.at))+'</div>'
+    }).join('')+'</div>':'')+
+    '</div>';
+  }).join('');
+  var total=list.length;
+  loadPostsTotal().then(function(n){
+   var el=document.getElementById('m-posts');
+   if(el)el.textContent=t((n==null?'…':n)+' رد',''+(n==null?'…':n)+' replies');
+  });
+ }).catch(function(){
+  grid.innerHTML='<div class="empty"><b>'+esc(t('مش قادرين نحمّل المواضيع دلوقتي','Cannot load threads right now'))+'</b>'+esc(t('جرّب تحديث الصفحة بعد شوية.','Try refreshing in a moment.'))+'</div>';
+ });
+}
+
+function renderSection(sid,subid){
+ var s=sec(sid);
+ if(!s){renderMap();return}
+ var head='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/s/'+s.id+'">'+esc(secName(s))+'</a>'+(subid?' / <span>'+esc(subName(s,subid))+'</span>':'')+'</div>';
+ app.innerHTML=head+'<div class="list-head"><h2>'+esc(subid?subName(s,subid):secName(s))+'</h2>'+
+  '<a class="btn" href="#/new/'+s.id+(subid?'/'+subid:'')+'">'+esc(t('موضوع جديد','New thread'))+'</a></div>'+
+  '<div class="sub-list" style="margin:6px 0 4px"><a href="#/s/'+s.id+'"'+(subid?'':' style="border-color:var(--ink)"')+'>'+esc(t('الكل','All'))+'</a>'+
+  s.subs.map(function(x){return '<a href="#/s/'+s.id+'/'+x.id+'"'+(x.id===subid?' style="border-color:var(--ink)"':'')+'>'+esc(LANG==='en'?x.en:x.ar)+'</a>'}).join('')+'</div>'+
+  '<div class="threads" id="list"></div>';
+ loadThreads().then(function(list){
+  var rows=list.filter(function(x){return x.section===sid&&(!subid||x.sub===subid)});
+  var el=document.getElementById('list');
+  if(!rows.length){
+   el.innerHTML='<div class="empty"><b>'+esc(t('القسم ده لسه فاضي','This board is empty'))+'</b>'+
+    esc(t('ابدأ أول موضوع فيه، وسيب سؤال واضح يرد عليه اللي بعده.','Start the first thread and leave a clear question for the next reader.'))+
+    '<div style="margin-top:12px"><a class="btn" href="#/new/'+s.id+(subid?'/'+subid:'')+'">'+esc(t('اكتب أول موضوع','Write the first thread'))+'</a></div></div>';
+   return;
+  }
+  el.innerHTML=rows.map(function(x){
+   return '<div class="trow"><div class="txt"><h3><a href="#/t/'+x.id+'">'+esc(x.title)+'</a></h3>'+
+    '<div class="m"><span>'+esc(subName(s,x.sub))+'</span><span>·</span><b>'+esc(x.who)+'</b><span>·</span><span>'+esc(when(x.at))+'</span>'+
+    (x.vid?'<span class="tag vid">▶ '+esc(t('فيديو','video'))+'</span>':'')+'</div></div></div>';
+  }).join('');
+ }).catch(function(){document.getElementById('list').innerHTML='<div class="empty">'+esc(t('مش قادرين نحمّل المواضيع','Cannot load threads'))+'</div>'});
+}
+
+function renderThread(id){
+ app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / …</div><div class="thread" id="th"><p class="hint">'+esc(t('بيتحمّل…','Loading…'))+'</p></div>';
+ Promise.all([getThread(id),getPosts(id)]).then(function(res){
+  var th=res[0],ps=res[1];
+  if(!th){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty">'+esc(t('الموضوع مش موجود.','Thread not found.'))+'</div>';return}
+  var s=sec(th.section);
+  var vid=ytId(th.vid);
+  var html='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/s/'+th.section+'">'+esc(s?secName(s):th.section)+'</a>'+(th.sub?' / <a href="#/s/'+th.section+'/'+th.sub+'">'+esc(subName(s,th.sub))+'</a>':'')+'</div>'+
+   '<article class="thread"><h1>'+esc(th.title)+'</h1>'+
+   '<div class="meta"><span class="av" style="width:22px;height:22px;font-size:11px;background:'+avColor(th.who)+'">'+esc(initials(th.who))+'</span><b style="color:var(--ink-2)">'+esc(th.who)+'</b><span>'+esc(when(th.at))+'</span><span>·</span><span>'+esc(t(ps.length+' رد',''+ps.length+' replies'))+'</span></div>'+
+   '<div class="body">'+esc(th.body)+'</div>'+
+   (th.img?'<figure class="timg"><img src="'+esc(th.img)+'" alt="'+esc(t('صورة في الموضوع','Image in the thread'))+'" loading="lazy"></figure>':'')+
+   (vid?'<div class="vid-card" id="vidbox"><button type="button" class="vid-poster" id="playbtn" aria-label="'+esc(t('شغّل الفيديو','Play video'))+'"><img src="https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg" alt=""><span class="play"></span></button></div><div class="vid-note">'+esc(t('الفيديو من يوتيوب وبيتشغّل هنا. لو مش ظاهر، افتحه على يوتيوب.','The video is from YouTube and plays here. If it does not load, open it on YouTube.'))+' <a href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">YouTube</a></div>':'')+
+   '</article>'+
+   '<div class="replies" id="replies">'+ps.map(function(p){
+     return '<div class="reply"><div class="av" style="background:'+avColor(p.who)+'">'+esc(initials(p.who))+'</div><div style="min-width:0;flex:1"><div class="who">'+esc(p.who)+' <span class="when">'+esc(when(p.at))+'</span></div><div class="body">'+esc(p.body)+'</div>'+
+      (p.img?'<figure class="timg"><img src="'+esc(p.img)+'" alt="" loading="lazy"></figure>':'')+
+      (ytId(p.vid)?'<div class="vid-note"><a href="https://www.youtube.com/watch?v='+ytId(p.vid)+'" target="_blank" rel="noopener">'+esc(t('فيديو في الرد','Video in reply'))+'</a></div>':'')+
+      '</div></div>'
+   }).join('')+'</div>'+
+   replyForm(id,ps.length);
+  app.innerHTML=html;
+  var pb=document.getElementById('playbtn');
+  if(pb)pb.addEventListener('click',function(){
+   var box=document.getElementById('vidbox');
+   box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0" title="YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  });
+  wireReply(id);
+ }).catch(function(e){
+  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty">'+esc(t('مش قادرين نفتح الموضوع دلوقتي.','Cannot open the thread right now.'))+'</div>';
+ });
+}
+
+function replyForm(tid,n){
+ return '<form class="form" id="rform" novalidate><h2>'+esc(t('ردّك','Your reply'))+'</h2>'+
+  '<p class="hint">'+esc(t('الرد بيظهر لكل الزوار بعد ما تنشره. مفيش تسجيل دخول.','Your reply shows to every visitor once posted. No sign-in.'))+'</p>'+
+  '<label class="field"><span>'+esc(t('اسمك','Your name'))+'</span><input id="r-name" maxlength="40" value="'+esc(name())+'" placeholder="'+esc(t('مثلًا: سارة','e.g. Sara'))+'"></label>'+
+  '<label class="field"><span>'+esc(t('الرد','Reply'))+'</span><textarea id="r-body" maxlength="3000" placeholder="'+esc(t('اكتب ردك هنا','Write your reply here'))+'"></textarea></label>'+
+  '<div class="row2"><label class="field"><span>'+esc(t('صورة (اختياري)','Image (optional)'))+'</span><input id="r-img" type="file" accept="image/*"></label>'+
+  '<label class="field"><span>'+esc(t('لينك يوتيوب (اختياري)','YouTube link (optional)'))+'</span><input id="r-vid" placeholder="https://youtu.be/…"></label></div>'+
+  '<img class="preview" id="r-prev" alt="">'+
+  '<button class="btn" type="submit" id="r-go">'+esc(t('انشر الرد','Post reply'))+'</button>'+
+  '<div class="msg" id="r-msg"></div></form>';
+}
+
+function wireReply(tid){
+ var form=document.getElementById('rform');if(!form)return;
+ var imgData='';
+ hookImage(document.getElementById('r-img'),document.getElementById('r-prev'),function(d){imgData=d});
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var who=(document.getElementById('r-name').value||'').trim();
+  var body=(document.getElementById('r-body').value||'').trim();
+  var vid=ytId(document.getElementById('r-vid').value);
+  var msg=document.getElementById('r-msg');
+  function bad(m){msg.className='msg err';msg.textContent=m}
+  if(!who)return bad(t('اكتب اسمك.','Type your name.'));
+  if(!body&&!imgData)return bad(t('اكتب الرد أو حط صورة.','Write a reply or add an image.'));
+  if(document.getElementById('r-vid').value&&!vid)return bad(t('لينك اليوتيوب مش مفهوم.','That YouTube link is not recognised.'));
+  var btn=document.getElementById('r-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Posting…');
+  var fields={thread:fStr(tid),body:fStr(body||' '),who:fStr(who),created:fTs(Date.now())};
+  if(imgData)fields.img=fStr(imgData);
+  if(vid)fields.vid=fStr(vid);
+  post('posts',fields).then(function(){setName(who);location.reload()}).catch(function(err){
+   btn.disabled=false;btn.textContent=t('انشر الرد','Post reply');
+   bad(t('النشر ما نجحش: ','Posting failed: ')+err.message);
+  });
+ });
+}
+
+function hookImage(input,prev,cb){
+ if(!input)return;
+ input.addEventListener('change',function(){
+  var f=input.files&&input.files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){alert(t('اختار صورة.','Choose an image.'));input.value='';return}
+  var rd=new FileReader();
+  rd.onload=function(){
+   var im=new Image();
+   im.onload=function(){
+    var out=shrink(im,1280,0.72);
+    if(out.length>380000)out=shrink(im,900,0.55);
+    if(out.length>380000){alert(t('الصورة كبيرة. جرّب صورة أصغر.','Image too large. Try a smaller one.'));input.value='';return}
+    if(prev){prev.src=out;prev.style.display='block'}
+    cb(out);
+   };
+   im.onerror=function(){alert(t('الصورة مش مقروءة.','Cannot read that image.'))};
+   im.src=rd.result;
+  };
+  rd.readAsDataURL(f);
+ });
+}
+function shrink(im,max,q){
+ var w=im.width,h=im.height,sc=Math.min(1,max/Math.max(w,h));
+ var c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);
+ c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ return c.toDataURL('image/jpeg',q);
+}
+
+function renderNew(sid,subid){
+ var s=sec(sid);if(!s){renderMap();return}
+ var imgData='';
+ app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/s/'+s.id+'">'+esc(secName(s))+'</a></div>'+
+  '<form class="form" id="nform" novalidate><h2>'+esc(t('موضوع جديد','New thread'))+'</h2>'+
+  '<p class="hint">'+esc(t('اكتب عنوان واضح وسؤال محدد، وده اللي بيخلي الناس ترد.','A clear title and one specific question is what gets replies.'))+'</p>'+
+  '<label class="field"><span>'+esc(t('القسم','Board'))+'</span><select id="n-sub">'+s.subs.map(function(x){
+    return '<option value="'+x.id+'"'+(x.id===subid?' selected':'')+'>'+esc(LANG==='en'?x.en:x.ar)+'</option>'}).join('')+'</select></label>'+
+  '<label class="field"><span>'+esc(t('اسمك','Your name'))+'</span><input id="n-name" maxlength="40" value="'+esc(name())+'"></label>'+
+  '<label class="field"><span>'+esc(t('العنوان','Title'))+'</span><input id="n-title" maxlength="140" placeholder="'+esc(t('مثلًا: إزاي أبدأ في ماينكرافت؟','e.g. How do I start in Minecraft?'))+'"></label>'+
+  '<label class="field"><span>'+esc(t('الموضوع','Body'))+'</span><textarea id="n-body" maxlength="4000"></textarea></label>'+
+  '<div class="row2"><label class="field"><span>'+esc(t('صورة (اختياري)','Image (optional)'))+'</span><input id="n-img" type="file" accept="image/*"></label>'+
+  '<label class="field"><span>'+esc(t('لينك يوتيوب (اختياري)','YouTube link (optional)'))+'</span><input id="n-vid" placeholder="https://youtu.be/…"></label></div>'+
+  '<img class="preview" id="n-prev" alt="">'+
+  '<button class="btn" type="submit" id="n-go">'+esc(t('انشر الموضوع','Publish thread'))+'</button><div class="msg" id="n-msg"></div></form>';
+ hookImage(document.getElementById('n-img'),document.getElementById('n-prev'),function(d){imgData=d});
+ document.getElementById('nform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var who=(document.getElementById('n-name').value||'').trim();
+  var title=(document.getElementById('n-title').value||'').trim();
+  var body=(document.getElementById('n-body').value||'').trim();
+  var vid=ytId(document.getElementById('n-vid').value);
+  var msg=document.getElementById('n-msg');
+  function bad(m){msg.className='msg err';msg.textContent=m}
+  if(!who)return bad(t('اكتب اسمك.','Type your name.'));
+  if(title.length<4)return bad(t('العنوان قصير.','Title is too short.'));
+  if(body.length<10)return bad(t('اكتب سطرين على الأقل في الموضوع.','Write at least a couple of lines.'));
+  if(document.getElementById('n-vid').value&&!vid)return bad(t('لينك اليوتيوب مش مفهوم.','That YouTube link is not recognised.'));
+  var btn=document.getElementById('n-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Publishing…');
+  var fields={section:fStr(s.id),sub:fStr(document.getElementById('n-sub').value),title:fStr(title),body:fStr(body),who:fStr(who),created:fTs(Date.now())};
+  if(imgData)fields.img=fStr(imgData);
+  if(vid)fields.vid=fStr(vid);
+  post('threads',fields).then(function(){setName(who);THREADS=null;go('#/s/'+s.id+'/'+document.getElementById('n-sub').value)}).catch(function(err){
+   btn.disabled=false;btn.textContent=t('انشر الموضوع','Publish thread');
+   bad(t('النشر ما نجحش: ','Publishing failed: ')+err.message);
+  });
+ });
+}
+
+/* ---------- router + lang ---------- */
+function route(){
+ var h=location.hash.replace(/^#\/?/,''),p=h.split('/').filter(Boolean);
+ window.scrollTo(0,0);
+ if(p[0]==='s'&&p[1])renderSection(p[1],p[2]||'');
+ else if(p[0]==='t'&&p[1])renderThread(p[1]);
+ else if(p[0]==='new'&&p[1])renderNew(p[1],p[2]||'');
+ else renderMap();
+}
+function applyLang(){
+ document.documentElement.lang=LANG;document.documentElement.dir=LANG==='en'?'ltr':'rtl';
+ var sw=document.querySelectorAll('[data-lang]');
+ for(var i=0;i<sw.length;i++)sw[i].className=(sw[i].getAttribute('data-lang')===LANG)?'is-on':'';
+ document.querySelector('[data-i18n="home"]').textContent=t('الرئيسية','Home');
+ document.querySelector('[data-i18n="sitechip"]').textContent=t('منتدى الكتب','Books forum');
+ document.querySelector('[data-i18n="brand"]').textContent=t('منتدى','Muntada');
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-lang]');
+ if(b){var l=b.getAttribute('data-lang');if(l!==LANG){LANG=l;try{localStorage.setItem(LS_LANG,LANG)}catch(x){}applyLang();route()}}
+});
+window.addEventListener('hashchange',route);
+applyLang();route();
+})();
+</script>
+</body></html>
