@@ -26,7 +26,20 @@
 /* ------------------------------------------------------------------ identity
    حزمة الهوية ١ — الصفحة ٧ (١٥ ديسمبر ٢٠٢٦). اللون من الحزمة، والخطوط
    مستضافة مع الموقع نفسه، والأيقونات كلها من brand/. */
-body{font-family:'Sora','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
-h1,h2,h3,.brand,.wordmark,.site-name{font-family:'Sora','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
+body{font-family:'IBM Plex Sans Arabic','Sora',system-ui,-apple-system,'Segoe UI',sans-serif}
+h1,h2,h3,.brand,.wordmark,.site-name{font-family:'IBM Plex Sans Arabic','Sora',system-ui,-apple-system,'Segoe UI',sans-serif}
 header img[src$="brand/mark.svg"],.topbar img[src$="mark.svg"]{height:34px;width:34px}
 
+/* ---- component layer: one look for header, buttons, cards, chips, footer ---- */
+body .v4-appbar{border-bottom:1px solid rgba(198,161,91,.55);padding:4px 0 12px;margin-bottom:16px}
+body .v4-appname{font-weight:700;letter-spacing:-.2px;color:var(--id-ink)}
+body .v4-appchip{background:var(--soft);color:var(--accent-2);border:0;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+body .go,body .q-form .go{border:0;border-radius:999px;background:var(--accent);color:#fff}
+body .go:hover:not(:disabled),body .q-form .go:hover:not(:disabled){background:var(--accent-2);opacity:1}
+body .go:disabled,body .q-form .go:disabled{opacity:.45;cursor:default}
+body .q-actions button{border-radius:999px;color:var(--ink-2)}
+body .q-actions button:hover{border-color:var(--accent);color:var(--accent)}
+body .fm-card,body .q-card{box-shadow:0 1px 2px rgba(16,21,40,.04)}
+body .fm-card:hover{box-shadow:0 6px 18px rgba(31,79,255,.10)}
+body .q-form input:focus,body .q-form textarea:focus,body .q-form select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft);outline:0}
+body .file-closing{border-top:1px solid var(--line);padding-top:16px;color:var(--ink-2);font-size:13px}
