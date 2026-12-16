@@ -43,3 +43,20 @@ body .fm-card,body .q-card{box-shadow:0 1px 2px rgba(16,21,40,.04)}
 body .fm-card:hover{box-shadow:0 6px 18px rgba(31,79,255,.10)}
 body .q-form input:focus,body .q-form textarea:focus,body .q-form select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft);outline:0}
 body .file-closing{border-top:1px solid var(--line);padding-top:16px;color:var(--ink-2);font-size:13px}
+
+/* --- ١٦ ديسمبر ٢٠٢٦: تصميم أوضح — عناوين أكبر، مسافات أوسع، كروت واضحة.
+   تنسيق بس: مفيش تغيير في المحتوى ولا الروابط ولا الأرقام. --- */
+:root{--fm-sh:0 1px 2px rgba(18,20,26,.05),0 18px 40px -32px rgba(18,20,26,.55)}
+body section.v4-sec{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--fm-sh);padding:24px 26px;margin:18px 0}
+body section.v4-sec>h2,body .file-group-heading{letter-spacing:-.6px}
+body .v4-grid{gap:14px}
+body .v4-grid>*{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(18,20,26,.05);transition:transform .15s ease,box-shadow .15s ease}
+body .v4-grid>*:hover{transform:translateY(-2px);box-shadow:var(--fm-sh)}
+body .v4-btn{border-radius:999px;min-height:42px;padding:0 18px;font-size:14px}
+body .v4-stat{font-size:14px;gap:10px}
+body .v4-stat b{font-size:20px;letter-spacing:-.4px}
+body .q-text{font-size:15px;line-height:1.8}
+body .file-group{padding:40px 0 0}
+body .sec-note{font-size:15px;line-height:1.8}
+body .wrap,body main{--fm-w:1080px}
+@media(max-width:700px){body section.v4-sec{padding:18px}.v4-grid>*{padding:14px}}
