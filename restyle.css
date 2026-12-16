@@ -3,3 +3,18 @@
    so the pre-redesign layout is back, with the current colours kept. */
 :root{--ink:#1a1d21;--ink-2:#5b6470;--ink-3:#5b6470;--canvas:#fff;--card:#f4f6f8;--line:#dde2e8;--line-2:#dde2e8;--accent:#0b6b4d;--accent-2:#0b6b4d;--soft:#e7f3ee;--warm:#8a5a12;--warm-soft:#f6efe2;--ok:#0b6b4d;--ok-soft:#e7f3ee;}
 [hidden]{display:none!important}
+
+/* ===== خط واحد لكل المواقع: IBM Plex Sans Arabic ===== */
+:root,html[dir],body{
+  --sf:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --font:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --sans:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --serif:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --display:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --ff-d:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --ff-t:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+}
+html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,li,td,th,a,span,div{
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+}
+code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
