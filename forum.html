@@ -82,7 +82,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
 .body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16.5px;line-height:1.85}
 .body p{margin:0 0 10px}
 .timg{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0 4px;background:var(--canvas)}
-.timg img{width:100%;height:auto}
+.timg img,.timg video{width:100%;height:auto;display:block}
 .timg figcaption{font-size:11.5px;color:var(--ink-3);padding:6px 10px;border-top:1px solid var(--line)}
 .vlogo{font:700 15px/1 system-ui;color:#fff;letter-spacing:.5px;background:#1ab7ea;padding:10px 14px;border-radius:8px}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:6px 0 20px}
@@ -265,15 +265,15 @@ function sv(f,k){var x=f&&f[k];if(!x)return '';if(x.stringValue!==undefined)retu
 function docId(name){return String(name||'').split('/').pop()}
 function fromThread(d){var f=(d&&d.fields)||{};var ti=sv(f,'title');if(!ti)return null;
  return {id:docId(d.name),section:sv(f,'section'),sub:sv(f,'sub'),title:ti,body:sv(f,'body'),who:sv(f,'who')||'عضو',
-  at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid')}}
+  at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid'),vfile:sv(f,'vfile')}}
 function fromPost(d){var f=(d&&d.fields)||{};var b=sv(f,'body');if(!b&&!sv(f,'img'))return null;
- return {id:docId(d.name),thread:sv(f,'thread'),body:b,who:sv(f,'who')||'عضو',at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid'),parent:sv(f,'parent')}}
+ return {id:docId(d.name),thread:sv(f,'thread'),body:b,who:sv(f,'who')||'عضو',at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid'),vfile:sv(f,'vfile'),parent:sv(f,'parent')}}
 
 var THREADS=null, THREADS_AT=0, POSTS_TOTAL=null;
 function loadThreads(force){
  if(THREADS&&!force&&Date.now()-THREADS_AT<60000)return Promise.resolve(THREADS);
  var body={structuredQuery:{from:[{collectionId:'threads'}],limit:300,
-   select:{fields:[{fieldPath:'section'},{fieldPath:'sub'},{fieldPath:'title'},{fieldPath:'who'},{fieldPath:'created'},{fieldPath:'vid'}]}}};
+   select:{fields:[{fieldPath:'section'},{fieldPath:'sub'},{fieldPath:'title'},{fieldPath:'who'},{fieldPath:'created'},{fieldPath:'vid'},{fieldPath:'vfile'}]}}};
  return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
   .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var th=fromThread(x.document);if(th)out.push(th)});
@@ -411,7 +411,7 @@ function renderMap(){
  app.innerHTML='<section class="hero"><h1>'+esc(t('أقسام المنتدى','Forum sections'))+'</h1><p>'+
   esc(t('كل قسم جواه أقسام أصغر، وكل قسم بيفتح على مواضيعه. الصور تترفع جوه الموضوع، والفيديو لينك يوتيوب بيتعرض مكانه.',
         'Every section holds smaller boards, and each board opens its threads. Posts take images, and a YouTube link plays inside the post.'))+
-  '</p><div class="meta"><span id="m-threads">…</span><span id="m-posts">…</span><span>'+esc(t('مفيش تسجيل دخول: بتكتب باسمك','No sign-in: you post under a name you type'))+'</span></div></section>'+
+  '</p><div class="meta"><span id="m-threads">…</span><span id="m-posts">…</span><span>'+esc(t('القراية للكل، والكتابة والتفاعل بحساب','Reading is open to all; posting and reacting need an account'))+'</span></div></section>'+
   '<div class="sec-grid" id="sec-grid"></div>'+
   '<div class="pinblock"><div class="t">'+esc(t('زي ديسكورد: غرف، ردود متداخلة، وتفاعلات','Discord-style: rooms, threaded replies, reactions'))+'</div>'+
    '<div class="body" style="font-size:14.5px">'+esc(t('كل قسم جواه غرف (#) زي قنوات ديسكورد، والرد على رد بيتداخل تحته، وكل موضوع وكل رد ليه تفاعلات محفوظة في قاعدة بيانات المنتدى.','Every section holds # rooms, a reply to a reply nests under it, and every thread and reply takes reactions saved in the forum database.'))+'</div>'+
@@ -466,6 +466,7 @@ function replyNode(p,ps,rxs,depth){
   (par?'<span class="to"> · '+esc(t('رد على','reply to'))+' '+esc(par.who)+'</span>':'')+'</div>'+
   '<div class="body">'+esc(p.body)+'</div>'+
   (p.img?'<figure class="timg"><img src="'+esc(p.img)+'" alt="" loading="lazy"></figure>':'')+
+  (p.vfile?'<figure class="timg"><video src="'+esc(p.vfile)+'" controls preload="metadata" playsinline></video></figure>':'')+
   (p.vid?vidCard(p.vid):'')+
   rxBar(p.thread,p.id,rxs)+
   '<div class="ract"><button type="button" data-reply="'+esc(p.id)+'" data-reply-who="'+esc(p.who)+'">'+esc(t('رد','Reply'))+'</button></div>'+
@@ -523,6 +524,7 @@ function renderThread(id){
    '<div style="margin:10px 0 4px"><a class="btn ghost" href="#/chat/'+th.section+'/'+esc(id)+'">💬 '+esc(t('نقاش حي عن الموضوع','Live chat about this thread'))+'</a></div>'+
    '<div class="body">'+esc(th.body)+'</div>'+
    (th.img?'<figure class="timg"><img src="'+esc(th.img)+'" alt="'+esc(t('صورة في الموضوع','Image in the thread'))+'" loading="lazy"></figure>':'')+
+   (th.vfile?'<figure class="timg"><video src="'+esc(th.vfile)+'" controls preload="metadata" playsinline></video></figure>':'')+
    (th.vid?vidCard(th.vid):'')+
    rxBar(id,id,rxs)+
    '</article>'+
@@ -538,21 +540,24 @@ function renderThread(id){
 
 function replyForm(tid,n){
  return '<form class="form" id="rform" novalidate><h2>'+esc(t('ردّك','Your reply'))+'</h2>'+
-  '<p class="hint">'+esc(t('الرد بيظهر لكل الزوار بعد ما تنشره. مفيش تسجيل دخول.','Your reply shows to every visitor once posted. No sign-in.'))+'</p>'+
+  '<p class="hint">'+esc(t('الرد بيظهر لكل الزوار بعد ما تنشره. الكتابة بحساب.','Your reply shows to every visitor once posted. Posting needs an account.'))+'</p>'+
   '<div id="r-parent" hidden></div>'+
-  '<label class="field"><span>'+esc(t('اسمك','Your name'))+'</span><input id="r-name" maxlength="40" value="'+esc(name())+'" placeholder="'+esc(t('مثلًا: سارة','e.g. Sara'))+'"></label>'+
+  '<div class="hint" id="r-who">'+esc(whoLine())+'</div>'+signInBtn('r-signin')+
   '<label class="field"><span>'+esc(t('الرد','Reply'))+'</span><textarea id="r-body" maxlength="3000" placeholder="'+esc(t('اكتب ردك هنا','Write your reply here'))+'"></textarea></label>'+
-  '<div class="row2"><label class="field"><span>'+esc(t('صورة (اختياري)','Image (optional)'))+'</span><input id="r-img" type="file" accept="image/*"></label>'+
-  '<label class="field"><span>'+esc(t('لينك يوتيوب (اختياري)','YouTube link (optional)'))+'</span><input id="r-vid" placeholder="https://youtu.be/…"></label></div>'+
-  '<img class="preview" id="r-prev" alt="">'+
+  '<div class="row2"><label class="field"><span>'+esc(t('صورة أو GIF (اختياري)','Image or GIF (optional)'))+'</span><input id="r-img" type="file" accept="image/*"></label>'+
+  '<label class="field"><span>'+esc(t('لينك يوتيوب أو فيميو (اختياري)','YouTube or Vimeo link (optional)'))+'</span><input id="r-vid" placeholder="https://youtu.be/…"></label></div>'+
+  '<label class="field"><span>'+esc(t('فيديو قصير من جهازك (اختياري، لحد ٥٠ ميجا)','Short video from your device (optional, up to 50 MB)'))+'</span><input id="r-vfile" type="file" accept="video/mp4,video/webm,video/quicktime"></label>'+
+  '<img class="preview" id="r-prev" alt=""><div id="r-vprev"></div>'+
   '<button class="btn" type="submit" id="r-go">'+esc(t('انشر الرد','Post reply'))+'</button>'+
   '<div class="msg" id="r-msg"></div></form>';
 }
 
 function wireReply(tid){
  var form=document.getElementById('rform');if(!form)return;
- var imgData='',parentId='';
- hookImage(document.getElementById('r-img'),document.getElementById('r-prev'),function(d){imgData=d});
+ var imgData='',parentId='',vidFile='';
+ hookMedia(document.getElementById('r-img'),'image','r-prev','r-vprev',function(u){imgData=u});
+ hookMedia(document.getElementById('r-vfile'),'video','r-prev','r-vprev',function(u){vidFile=u});
+ wireSignIn('r-signin');
  form.addEventListener('click',function(ev){
   var b=ev.target.closest('[data-reply]');
   if(b){
@@ -567,18 +572,19 @@ function wireReply(tid){
  });
  form.addEventListener('submit',function(e){
   e.preventDefault();
-  var who=(document.getElementById('r-name').value||'').trim();
+  var who=khaytName();
   var body=(document.getElementById('r-body').value||'').trim();
   var embR=vidEmbed(document.getElementById('r-vid').value);
   var vid=embR?(embR.k==='yt'?embR.id:document.getElementById('r-vid').value.trim()):'';
   var msg=document.getElementById('r-msg');
   function bad(m){msg.className='msg err';msg.textContent=m}
-  if(!who)return bad(t('اكتب اسمك.','Type your name.'));
-  if(!body&&!imgData)return bad(t('اكتب الرد أو حط صورة.','Write a reply or add an image.'));
+  if(!who){var a=khaytAuth();if(a)a.open('in');return bad(t('سجّل دخولك الأول عشان ترد.','Sign in first to reply.'));}
+  if(!body&&!imgData&&!vidFile&&!embR)return bad(t('اكتب الرد أو حط صورة أو فيديو.','Write a reply, or add an image or video.'));
   if(document.getElementById('r-vid').value&&!embR)return bad(t('لينك الفيديو مش مفهوم. حط لينك يوتيوب أو فيميو.','That video link is not recognised. Use a YouTube or Vimeo link.'));
   var btn=document.getElementById('r-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Posting…');
   var fields={thread:fStr(tid),body:fStr(body||' '),who:fStr(who),created:fTs(Date.now())};
   if(imgData)fields.img=fStr(imgData);
+  if(vidFile)fields.vfile=fStr(vidFile);
   if(vid)fields.vid=fStr(vid);
   if(parentId)fields.parent=fStr(parentId);
   post('posts',fields).then(function(){setName(who);location.reload()}).catch(function(err){
@@ -588,32 +594,102 @@ function wireReply(tid){
  });
 }
 
-function hookImage(input,prev,cb){
+var SB={url:'https://bwsjwluapsvwlrpvdiex.supabase.co',key:'sb_publishable_uO8NzkAgx_l5BPnpuIHIlw_iplUiGKM'};
+function khaytAuth(){return window.KhaytAuth||null}
+function khaytUser(){var a=khaytAuth();return a&&a.user?a.user:null}
+function khaytName(){var a=khaytAuth();if(!a)return '';return a.displayName||(a.user&&a.user.email?a.user.email.split('@')[0]:'')}
+function whoLine(){
+ var n=khaytName();
+ return n?t('بتكتب باسم '+n+'.','Posting as '+n+'.'):t('القراية مفتوحة للكل. عشان تنشر، سجّل دخولك بحساب.','Reading is open to all. Sign in with an account to post.');
+}
+function signInBtn(id){
+ return '<button type="button" class="btn ghost" id="'+id+'">'+esc(t('سجّل دخولك','Sign in'))+'</button>';
+}
+function wireSignIn(id){
+ var b=document.getElementById(id);
+ if(b)b.addEventListener('click',function(){var a=khaytAuth();if(a)a.open('in')});
+}
+/* نوع الملف الحقيقي من أول بايتات — مش من الامتداد */
+function magicOk(buf){
+ var b=new Uint8Array(buf);
+ return {
+  jpg:b[0]===0xFF&&b[1]===0xD8&&b[2]===0xFF,
+  png:b[0]===0x89&&b[1]===0x50&&b[2]===0x4E&&b[3]===0x47,
+  gif:b[0]===0x47&&b[1]===0x49&&b[2]===0x46,
+  webp:b[0]===0x52&&b[1]===0x49&&b[2]===0x46&&b[3]===0x46&&b[8]===0x57&&b[9]===0x45&&b[10]===0x42&&b[11]===0x50,
+  mp4:b[4]===0x66&&b[5]===0x74&&b[6]===0x79&&b[7]===0x70,
+  webm:b[0]===0x1A&&b[1]===0x45&&b[2]===0xDF&&b[3]===0xA3
+ };
+}
+var MAX_IMG=8*1024*1024, MAX_VID=50*1024*1024, MIN_MSGS_FOR_VIDEO=3;
+function myMsgCount(){
+ var a=khaytAuth(),u=khaytUser();
+ if(!u)return Promise.resolve(0);
+ return fetch(SB.url+'/rest/v1/khayt_messages?select=id&user_id=eq.'+u.id+'&limit='+MIN_MSGS_FOR_VIDEO,{headers:{apikey:SB.key,Authorization:'Bearer '+a.session.access_token},cache:'no-store'})
+  .then(function(r){return r.json()}).then(function(rows){return Array.isArray(rows)?rows.length:0}).catch(function(){return 0});
+}
+function uploadMedia(file,onProg){
+ return new Promise(function(res,rej){
+  var a=khaytAuth(),u=khaytUser();
+  if(!u)return rej({msg:t('سجّل دخولك الأول عشان ترفع ملف.','Sign in first to upload a file.')});
+  var isVid=/^video\//.test(file.type||'')||/\.(mp4|webm|mov)$/i.test(file.name||'');
+  if(isVid&&file.size>MAX_VID)return rej({msg:t('الفيديو أكبر من ٥٠ ميجا. ارفعه على يوتيوب وحط اللينك هنا.','That video is over 50 MB. Upload it to YouTube and put the link here.')});
+  if(!isVid&&file.size>MAX_IMG)return rej({msg:t('الصورة أكبر من ٨ ميجا. جرّب صورة أصغر.','That image is over 8 MB. Try a smaller one.')});
+  var fr=new FileReader();
+  fr.onload=function(){
+   var m=magicOk(fr.result);
+   if(isVid&&!(m.mp4||m.webm))return rej({msg:t('ده مش فيديو mp4 أو webm حقيقي.','That is not a real mp4 or webm video.')});
+   if(!isVid&&!(m.jpg||m.png||m.gif||m.webp))return rej({msg:t('ده مش صورة أو GIF حقيقي.','That is not a real image or GIF.')});
+   var ext=m.mp4?'mp4':m.webm?'webm':m.gif?'gif':m.png?'png':m.webp?'webp':'jpg';
+   var path=u.id+'/'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+   var xhr=new XMLHttpRequest();
+   xhr.open('POST',SB.url+'/storage/v1/object/forum-media/'+path);
+   xhr.setRequestHeader('Authorization','Bearer '+a.session.access_token);
+   xhr.setRequestHeader('apikey',SB.key);
+   xhr.setRequestHeader('Content-Type',file.type||'application/octet-stream');
+   xhr.setRequestHeader('x-upsert','false');
+   if(onProg)xhr.upload.onprogress=function(e){if(e.lengthComputable)onProg(Math.round(e.loaded/e.total*100))};
+   xhr.onload=function(){
+    if(xhr.status>=200&&xhr.status<300)res({url:SB.url+'/storage/v1/object/public/forum-media/'+path,kind:isVid?'video':'image'});
+    else rej({msg:t('الرفع ما نجحش: ','Upload failed: ')+xhr.status});
+   };
+   xhr.onerror=function(){rej({msg:t('مش قادرين نرفع الملف دلوقتي.','Cannot upload the file right now.')})};
+   xhr.send(file);
+  };
+  fr.readAsArrayBuffer(file.slice(0,16));
+ });
+}
+function hookMedia(input,kind,prevId,vprevId,cb){
  if(!input)return;
  input.addEventListener('change',function(){
   var f=input.files&&input.files[0];if(!f)return;
-  if(!/^image\//.test(f.type)){alert(t('اختار صورة.','Choose an image.'));input.value='';return}
-  var rd=new FileReader();
-  rd.onload=function(){
-   var im=new Image();
-   im.onload=function(){
-    var out=shrink(im,1280,0.72);
-    if(out.length>380000)out=shrink(im,900,0.55);
-    if(out.length>380000){alert(t('الصورة كبيرة. جرّب صورة أصغر.','Image too large. Try a smaller one.'));input.value='';return}
-    if(prev){prev.src=out;prev.style.display='block'}
-    cb(out);
-   };
-   im.onerror=function(){alert(t('الصورة مش مقروءة.','Cannot read that image.'))};
-   im.src=rd.result;
-  };
-  rd.readAsDataURL(f);
+  var box=document.createElement('div');box.className='msg';
+  input.parentNode.appendChild(box);
+  function go(){
+   box.textContent=t('بيرفع… 0%','Uploading… 0%');
+   uploadMedia(f,function(pc){box.textContent=t('بيرفع… '+pc+'%','Uploading… '+pc+'%')}).then(function(r){
+    box.className='msg ok';
+    box.textContent=r.kind==='video'?t('الفيديو اترفع.','Video uploaded.'):t('الصورة اترفعت.','Image uploaded.');
+    var pv=document.getElementById(prevId);
+    if(r.kind==='video'){
+     var vp=document.getElementById(vprevId);
+     if(vp)vp.innerHTML='<video class="preview" style="display:block;max-width:320px" src="'+esc(r.url)+'" controls preload="metadata" playsinline></video>';
+    } else if(pv){pv.src=r.url;pv.style.display='block'}
+    cb(r.url,r.kind);
+   }).catch(function(e){box.className='msg err';box.textContent=e.msg||t('الرفع ما نجحش.','Upload failed.');input.value=''});
+  }
+  if(kind==='video'){
+   myMsgCount().then(function(n){
+    if(n<MIN_MSGS_FOR_VIDEO){
+     box.className='msg err';
+     box.textContent=t('رفع الفيديو لسه مقفول على حسابك. شارك ٣ رسايل في المنتدى الأول، أو حط لينك يوتيوب من دلوقتي.','Video upload is locked on your account for now. Post 3 messages in the forum first, or use a YouTube link right away.');
+     input.value='';
+     return;
+    }
+    go();
+   });
+  } else go();
  });
-}
-function shrink(im,max,q){
- var w=im.width,h=im.height,sc=Math.min(1,max/Math.max(w,h));
- var c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);
- c.getContext('2d').drawImage(im,0,0,c.width,c.height);
- return c.toDataURL('image/jpeg',q);
 }
 
 function badgesFor(m,minAt){
@@ -702,36 +778,41 @@ function renderLive(){
 
 function renderNew(sid,subid){
  var s=sec(sid);if(!s){renderMap();return}
- var imgData='';
+ var imgData='',vidFile='';
  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/s/'+s.id+'">'+esc(secName(s))+'</a></div>'+
   '<form class="form" id="nform" novalidate><h2>'+esc(t('موضوع جديد','New thread'))+'</h2>'+
   '<p class="hint">'+esc(t('اكتب عنوان واضح وسؤال محدد، وده اللي بيخلي الناس ترد.','A clear title and one specific question is what gets replies.'))+'</p>'+
   '<label class="field"><span>'+esc(t('القسم','Board'))+'</span><select id="n-sub">'+s.subs.map(function(x){
     return '<option value="'+x.id+'"'+(x.id===subid?' selected':'')+'>'+esc(LANG==='en'?x.en:x.ar)+'</option>'}).join('')+'</select></label>'+
-  '<label class="field"><span>'+esc(t('اسمك','Your name'))+'</span><input id="n-name" maxlength="40" value="'+esc(name())+'"></label>'+
+  '<div class="hint" id="n-who">'+esc(whoLine())+'</div>'+signInBtn('n-signin')+
   '<label class="field"><span>'+esc(t('العنوان','Title'))+'</span><input id="n-title" maxlength="140" placeholder="'+esc(t('مثلًا: إزاي أبدأ في ماينكرافت؟','e.g. How do I start in Minecraft?'))+'"></label>'+
   '<label class="field"><span>'+esc(t('الموضوع','Body'))+'</span><textarea id="n-body" maxlength="4000"></textarea></label>'+
-  '<div class="row2"><label class="field"><span>'+esc(t('صورة (اختياري)','Image (optional)'))+'</span><input id="n-img" type="file" accept="image/*"></label>'+
-  '<label class="field"><span>'+esc(t('لينك يوتيوب (اختياري)','YouTube link (optional)'))+'</span><input id="n-vid" placeholder="https://youtu.be/…"></label></div>'+
-  '<img class="preview" id="n-prev" alt="">'+
+  '<div class="row2"><label class="field"><span>'+esc(t('صورة أو GIF (اختياري)','Image or GIF (optional)'))+'</span><input id="n-img" type="file" accept="image/*"></label>'+
+  '<label class="field"><span>'+esc(t('لينك يوتيوب أو فيميو (اختياري)','YouTube or Vimeo link (optional)'))+'</span><input id="n-vid" placeholder="https://youtu.be/…"></label></div>'+
+  '<label class="field"><span>'+esc(t('فيديو قصير من جهازك (اختياري، لحد ٥٠ ميجا)','Short video from your device (optional, up to 50 MB)'))+'</span><input id="n-vfile" type="file" accept="video/mp4,video/webm,video/quicktime"></label>'+
+  '<p class="hint">'+esc(t('مقاطع طويلة مش بنستضيفها: ارفعها على يوتيوب وحط اللينك.','We do not host long videos: upload them to YouTube and put the link.'))+'</p>'+
+  '<img class="preview" id="n-prev" alt=""><div id="n-vprev"></div>'+
   '<button class="btn" type="submit" id="n-go">'+esc(t('انشر الموضوع','Publish thread'))+'</button><div class="msg" id="n-msg"></div></form>';
- hookImage(document.getElementById('n-img'),document.getElementById('n-prev'),function(d){imgData=d});
+ hookMedia(document.getElementById('n-img'),'image','n-prev','n-vprev',function(u){imgData=u});
+ hookMedia(document.getElementById('n-vfile'),'video','n-prev','n-vprev',function(u){vidFile=u});
+ wireSignIn('n-signin');
  document.getElementById('nform').addEventListener('submit',function(e){
   e.preventDefault();
-  var who=(document.getElementById('n-name').value||'').trim();
+  var who=khaytName();
   var title=(document.getElementById('n-title').value||'').trim();
   var body=(document.getElementById('n-body').value||'').trim();
   var emb=vidEmbed(document.getElementById('n-vid').value);
   var vid=emb?(emb.k==='yt'?emb.id:document.getElementById('n-vid').value.trim()):'';
   var msg=document.getElementById('n-msg');
   function bad(m){msg.className='msg err';msg.textContent=m}
-  if(!who)return bad(t('اكتب اسمك.','Type your name.'));
+  if(!who){var a=khaytAuth();if(a)a.open('in');return bad(t('سجّل دخولك الأول عشان تنشر.','Sign in first to post.'));}
   if(title.length<4)return bad(t('العنوان قصير.','Title is too short.'));
   if(body.length<10)return bad(t('اكتب سطرين على الأقل في الموضوع.','Write at least a couple of lines.'));
   if(document.getElementById('n-vid').value&&!emb)return bad(t('لينك الفيديو مش مفهوم. حط لينك يوتيوب أو فيميو.','That video link is not recognised. Use a YouTube or Vimeo link.'));
   var btn=document.getElementById('n-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Publishing…');
   var fields={section:fStr(s.id),sub:fStr(document.getElementById('n-sub').value),title:fStr(title),body:fStr(body),who:fStr(who),created:fTs(Date.now())};
   if(imgData)fields.img=fStr(imgData);
+  if(vidFile)fields.vfile=fStr(vidFile);
   if(vid)fields.vid=fStr(vid);
   post('threads',fields).then(function(){setName(who);THREADS=null;go('#/s/'+s.id+'/'+document.getElementById('n-sub').value)}).catch(function(err){
    btn.disabled=false;btn.textContent=t('انشر الموضوع','Publish thread');
@@ -750,13 +831,13 @@ function renderVideos(sid){
   SECTIONS.map(function(x){return '<a href="#/video/'+x.id+'"'+(x.id===sid?' style="border-color:var(--ink)"':'')+'>'+esc(secName(x))+'</a>'}).join('')+'</div>'+
   '<div id="vlist"><div class="empty">'+esc(t('بيتحمّل…','Loading…'))+'</div></div>';
  loadThreads().then(function(list){
-  var rows=list.filter(function(x){return x.vid&&(!sid||x.section===sid)});
+  var rows=list.filter(function(x){return (x.vid||x.vfile)&&(!sid||x.section===sid)});
   var el=document.getElementById('vlist');
   if(!el)return;
   if(!rows.length){el.innerHTML='<div class="empty"><b>'+esc(t('مفيش فيديوهات هنا لسه','No videos here yet'))+'</b>'+esc(t('أول موضوع فيه لينك يوتيوب أو فيميو بيظهر في التبويب ده.','The first thread with a YouTube or Vimeo link shows up in this tab.'))+'</div>';return}
   el.innerHTML='<div class="vgrid">'+rows.map(function(x){
    var sx=sec(x.section);
-   return '<article class="vitem">'+vidCard(x.vid)+
+   return '<article class="vitem">'+(x.vfile?'<div class="vid-card"><video src="'+esc(x.vfile)+'" controls preload="metadata" playsinline style="width:100%;height:100%"></video></div>':vidCard(x.vid))+
     '<h3><a href="#/t/'+x.id+'">'+esc(x.title)+'</a></h3>'+
     '<div class="m"><span>'+esc(sx?secName(sx):x.section)+'</span><span>·</span><b>'+esc(x.who)+'</b><span>·</span><span>'+esc(when(x.at))+'</span></div></article>';
   }).join('')+'</div>';
