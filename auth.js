@@ -121,7 +121,7 @@
         return;
       }
       say(L('تمام.', 'Done.'), true);
-      setTimeout(close, 400);
+      setTimeout(function () { close(); maybePromptLink(); }, 400);
     }).catch(function (e) { btn.disabled = false; say(errText(e)); });
   }
 
