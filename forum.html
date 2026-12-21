@@ -206,7 +206,7 @@ small,.note,.muted{font-size:13px}
   <div class="top-actions">
     <a class="pill" href="index.html" data-i18n="home">الرئيسية</a>
     <span class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">English</button></span>
-    <span class="nt-wrap"><button class="pill" id="nt-bell" type="button" hidden aria-label="الإشعارات"><span aria-hidden="true">🔔</span><span id="nt-count" hidden>0</span></button><div id="nt-panel" hidden></div></span>
+    <span class="nt-wrap"><button class="pill" id="nt-bell" type="button" hidden aria-label="الإشعارات"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="nt-count" hidden>0</span></button><div id="nt-panel" hidden></div></span>
   </div>
 </div></div>
 
@@ -990,7 +990,7 @@ function ntRender(rows){
  panel.innerHTML='<div class="nt-h">'+esc(t('ردود عليك','Replies to you'))+'</div>'+
   ((rows&&rows.length)?rows.slice(0,12).map(function(r){
     return '<a class="nt-i" href="#/t/'+encodeURIComponent(r.thread_id)+'" data-nt="'+esc(r.created_at)+'">'+
-     '<div class="nt-t">'+esc(t('رد من ','Reply from ')+r.from_name)+'</div>'+
+     '<div class="nt-t">'+esc(r.from_name+t(' رد عليك',' replied to you'))+'</div>'+
      '<div class="nt-x">'+esc(r.thread_title||'')+(r.excerpt?' — '+esc(r.excerpt):'')+'</div></a>';
   }).join(''):'<div class="nt-e">'+esc(t('مفيش ردود عليك لسه.','No replies to you yet.'))+'</div>');
 }
