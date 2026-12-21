@@ -180,6 +180,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:16px 0 0;font-si
 #nt-panel .nt-t{font-size:13px;font-weight:700;line-height:1.5}
 #nt-panel .nt-x{font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.5}
 #nt-panel .nt-e{padding:14px 10px;font-size:13px;color:var(--ink-3)}
+.delnote{font-size:11.5px;color:var(--ink-3);margin-inline-start:8px}
 </style>
 <style id="plexFont">/* خط واحد لكل المواقع */
 html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,li,td,th,a,span,div,strong,b,small,label{
@@ -499,7 +500,7 @@ function replyNode(p,ps,rxs,depth){
   mediaHtml(p)+
   rxBar(p.thread,p.id,rxs)+
   '<div class="ract"><button type="button" data-reply="'+esc(p.id)+'" data-reply-who="'+esc(p.who)+'">'+esc(t('رد','Reply'))+'</button>'+
-   (MINE.indexOf(String(p.id))>=0?'<button type="button" data-del="'+esc(p.id)+'" data-del-what="'+esc(t('الرد ده','this reply'))+'">'+esc(t('امسح','Delete'))+'</button>':'')+'</div>'+
+   (MINE.indexOf(String(p.id))>=0?'<button type="button" data-del="'+esc(p.id)+'" data-del-what="'+esc(t('الرد ده','this reply'))+'">'+esc(t('شيل من المنتدى','Remove from forum'))+'</button><span class="delnote">'+esc(t('بيختفي من كل الصفحات، ونسخة منه بتفضل في التخزين','Hides everywhere; a copy stays in storage'))+'</span>':'')+'</div>'+
   (kids.length?'<div class="kids">'+kids.map(function(k){return replyNode(k,ps,rxs,depth+1)}).join('')+'</div>':'')+
   '</div></div>';
  return h;
@@ -546,7 +547,7 @@ function renderThread(id){
  Promise.all([getThread(id),getPosts(id),getReactions(id).catch(function(){return []}),loadThreads().catch(function(){return []}),myOwnedIds().catch(function(){return []}),loadDeletedAll().catch(function(){return []})]).then(function(res){
   var th=res[0],ps=(res[1]||[]).filter(function(p){return !isDel(p.id)}),rxs=res[2];
   if(!th){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty">'+esc(t('الموضوع مش موجود.','Thread not found.'))+'</div>';return}
-  if(isDel('thread:'+id)){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty"><b>'+esc(t('الموضوع ده اتمسح.','This thread was deleted.'))+'</b>'+esc(t('صاحبه مسحه، ومش بيظهر تاني.','Its author deleted it, so it no longer shows.'))+'</div>';return}
+  if(isDel('thread:'+id)){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty"><b>'+esc(t('الموضوع ده اتشال من المنتدى.','This thread was removed from the forum.'))+'</b>'+esc(t('صاحبه شاله، ومش بيظهر تاني.','Its author removed it, so it no longer shows.'))+'</div>';return}
   var s=sec(th.section);
   var vid=ytId(th.vid);
   var roots=ps.filter(function(p){return !p.parent||!ps.filter(function(q){return q.id===p.parent}).length});
@@ -557,7 +558,7 @@ function renderThread(id){
    '<div class="body">'+esc(th.body)+'</div>'+
    mediaHtml(th)+
    rxBar(id,id,rxs)+
-   (MINE.indexOf('thread:'+id)>=0?'<div style="margin-top:10px"><button type="button" class="btn ghost" data-del="thread:'+esc(id)+'" data-del-what="'+esc(t('الموضوع ده','this thread'))+'">'+esc(t('امسح الموضوع','Delete thread'))+'</button></div>':'')+
+   (MINE.indexOf('thread:'+id)>=0?'<div style="margin-top:10px"><button type="button" class="btn ghost" data-del="thread:'+esc(id)+'" data-del-what="'+esc(t('الموضوع ده','this thread'))+'">'+esc(t('شيل الموضوع من المنتدى','Remove thread from forum'))+'</button> <span class="delnote">'+esc(t('بيختفي من كل الصفحات، ونسخة منه بتفضل في التخزين','Hides everywhere; a copy stays in storage'))+'</span></div>':'')+
    '</article>'+
    '<div class="replies" id="replies">'+(roots.length?roots.map(function(p){return replyNode(p,ps,rxs,0)}).join(''):'<div class="empty"><b>'+esc(t('مفيش ردود لسه','No replies yet'))+'</b>'+esc(t('كون أول واحد يرد، وسؤالك أو ملاحظتك بتفتح النقاش.','Be the first to reply; a question or a note opens the discussion.'))+'</div>')+'</div>'+
    replyForm(id,ps.length);
@@ -998,7 +999,7 @@ function loadDeletedAll(){
 function isDel(id){return !!(DELETED&&DELETED.indexOf(String(id))>=0)}
 function deleteMine(key,what){
  if(!ntAuth())return Promise.resolve(false);
- var q=t('تمسح '+what+'؟ مش هيرجع.','Delete '+what+'? This cannot be undone.');
+ var q=t('هيتشال '+what+' من كل صفحات المنتدى، ومش هيظهر تاني. بس خد بالك: نسخة من النص بتفضل في قاعدة التخزين. نكمّل؟','We will remove '+what+' from every forum page so it stops showing. Note: a copy of the text stays in the storage database. Continue?');
  if(!window.confirm(q))return Promise.resolve(false);
  return ntRest('khayt_deleted?on_conflict=post_id',JSON.stringify([{post_id:String(key),user_id:ntUid()}]),{'Prefer':'resolution=ignore-duplicates,return=minimal'})
   .then(function(r){
