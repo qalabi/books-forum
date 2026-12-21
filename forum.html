@@ -557,7 +557,7 @@ function wireReply(tid){
  var imgData='',parentId='',vidFile='';
  hookMedia(document.getElementById('r-img'),'image','r-prev','r-vprev',function(u){imgData=u});
  hookMedia(document.getElementById('r-vfile'),'video','r-prev','r-vprev',function(u){vidFile=u});
- wireSignIn('r-signin');
+ wireSignIn('r-signin');wireWho('r-who','r-signin');
  form.addEventListener('click',function(ev){
   var b=ev.target.closest('[data-reply]');
   if(b){
@@ -608,6 +608,16 @@ function signInBtn(id){
 function wireSignIn(id){
  var b=document.getElementById(id);
  if(b)b.addEventListener('click',function(){var a=khaytAuth();if(a)a.open('in')});
+}
+/* الجلسة بتوصل بعد رسم الفورم، فبنحدّث سطر «بتكتب باسم» أول ما توصل */
+function wireWho(whoId,signId){
+ function upd(){
+  var el=document.getElementById(whoId);if(el)el.textContent=whoLine();
+  var b=document.getElementById(signId);if(b)b.style.display=khaytName()?'none':'';
+ }
+ upd();
+ var a=khaytAuth();
+ if(a){ if(a.init)a.init().then(upd).catch(function(){}); if(a.onChange)a.onChange(upd); }
 }
 /* نوع الملف الحقيقي من أول بايتات — مش من الامتداد */
 function magicOk(buf){
@@ -795,7 +805,7 @@ function renderNew(sid,subid){
   '<button class="btn" type="submit" id="n-go">'+esc(t('انشر الموضوع','Publish thread'))+'</button><div class="msg" id="n-msg"></div></form>';
  hookMedia(document.getElementById('n-img'),'image','n-prev','n-vprev',function(u){imgData=u});
  hookMedia(document.getElementById('n-vfile'),'video','n-prev','n-vprev',function(u){vidFile=u});
- wireSignIn('n-signin');
+ wireSignIn('n-signin');wireWho('n-who','n-signin');
  document.getElementById('nform').addEventListener('submit',function(e){
   e.preventDefault();
   var who=khaytName();
