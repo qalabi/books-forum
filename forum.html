@@ -616,11 +616,15 @@ function wireReply(tid,th){
   else if(vid)fields.img=fStr(document.getElementById('r-vid').value.trim());
   else if(imgData)fields.img=fStr(imgData);
   if(parentId)fields.parent=fStr(parentId);
-  post('posts',fields).then(function(){
+  post('posts',fields).then(function(res){
    setName(who);
+   var pid=docId(res&&res.name);
+   var parentKey=parentId||('thread:'+tid);
    var toName=parentId?parentWho:((th&&th.who)||'');
-   notifyReply({threadId:tid,threadTitle:(th&&th.title)||'',parentId:parentId||'',toName:toName,excerpt:body||''}).then(function(){location.reload()});
-   setTimeout(function(){location.reload()},1500);
+   ownerAdd([{post_id:pid,thread_id:tid}])
+    .then(function(){return notifyReply({threadId:tid,threadTitle:(th&&th.title)||'',parentKey:parentKey,toName:toName,excerpt:body||''})})
+    .then(function(){location.reload()});
+   setTimeout(function(){location.reload()},1800);
   }).catch(function(err){
    btn.disabled=false;btn.textContent=t('انشر الرد','Post reply');
    bad(t('النشر ما نجحش: ','Posting failed: ')+err.message);
@@ -858,7 +862,12 @@ function renderNew(sid,subid){
   if(vidFile)fields.img=fStr(vidFile);
   else if(vid)fields.img=fStr(document.getElementById('n-vid').value.trim());
   else if(imgData)fields.img=fStr(imgData);
-  post('threads',fields).then(function(){setName(who);THREADS=null;go('#/s/'+s.id+'/'+document.getElementById('n-sub').value)}).catch(function(err){
+  post('threads',fields).then(function(res){
+   setName(who);THREADS=null;
+   var tid2=docId(res&&res.name);
+   if(tid2)ownerAdd([{post_id:'thread:'+tid2,thread_id:tid2}]);
+   go('#/s/'+s.id+'/'+document.getElementById('n-sub').value)
+  }).catch(function(err){
    btn.disabled=false;btn.textContent=t('انشر الموضوع','Publish thread');
    bad(t('النشر ما نجحش: ','Publishing failed: ')+err.message);
   });
@@ -921,22 +930,54 @@ function renderVideos(sid){
  }).catch(function(){var el=document.getElementById('vlist');if(el)el.innerHTML='<div class="empty">'+esc(t('مش قادرين نحمّل الفيديوهات','Cannot load videos'))+'</div>'});
 }
 
-/* ---------- إشعارات الردود ---------- */
-var LS_SEEN='bf-notices-seen';
+/* ---------- إشعارات الردود (بهوية الحساب مش بالاسم) ---------- */
+var LS_SEEN='bf-notices-seen', LS_CLAIM='bf-claim-v1';
 function ntSeen(){try{return localStorage.getItem(LS_SEEN)||''}catch(e){return ''}}
 function ntSetSeen(v){try{localStorage.setItem(LS_SEEN,v)}catch(e){}}
 function ntAuth(){var a=khaytAuth();return (a&&a.session&&a.session.access_token)?a:null}
-function ntRest(path,body){
+function ntUid(){var a=ntAuth();return a?a.session.user.id:''}
+function ntRest(path,body,extra){
  var a=ntAuth(); if(!a)return Promise.reject(new Error('no-session'));
  var h={'apikey':SB.key,'Authorization':'Bearer '+a.session.access_token};
  if(body)h['Content-Type']='application/json';
+ if(extra)for(var k in extra)h[k]=extra[k];
  return fetch(SB.url+'/rest/v1/'+path,{method:body?'POST':'GET',headers:h,body:body||undefined,cache:'no-store'});
 }
-/* بنسجّل إشعار لصاحب الموضوع أو صاحب الرد اللي اترد عليه — بالإيميل بتاع الجلسة، مفيش بيانات زيادة */
+/* سجل ملكية كل منشور بحساب صاحبه — الاسم الظاهر للعرض بس */
+function ownerAdd(rows){
+ var a=ntAuth(); if(!a||!rows||!rows.length)return Promise.resolve(false);
+ var uid=a.session.user.id,nm=khaytName()||'';
+ var payload=rows.filter(function(r){return r&&r.post_id}).map(function(r){
+  return {post_id:String(r.post_id),thread_id:String(r.thread_id||''),user_id:uid,display_name:nm};
+ });
+ if(!payload.length)return Promise.resolve(false);
+ return ntRest('khayt_post_owners?on_conflict=post_id',JSON.stringify(payload),{'Prefer':'resolution=ignore-duplicates,return=minimal'})
+  .then(function(r){return r.ok}).catch(function(){return false});
+}
+/* ترحيل مرة واحدة: المنشورات القديمة اللي ملهاش سجل ملكية بتتربط بالاسم وقت أول زيارة */
+function claimMyOldPosts(){
+ var a=ntAuth();if(!a)return Promise.resolve(false);
+ var nm=khaytName();if(!nm)return Promise.resolve(false);
+ var key=LS_CLAIM+':'+a.session.user.id+':'+nm;
+ try{if(localStorage.getItem(key))return Promise.resolve(false)}catch(e){}
+ function run(q){
+  return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q),cache:'no-store'})
+   .then(function(r){return r.ok?r.json():[]}).catch(function(){return []});
+ }
+ var qT={structuredQuery:{from:[{collectionId:'threads'}],where:{fieldFilter:{field:{fieldPath:'who'},op:'EQUAL',value:{stringValue:nm}}},limit:200}};
+ var qP={structuredQuery:{from:[{collectionId:'posts'}],where:{fieldFilter:{field:{fieldPath:'who'},op:'EQUAL',value:{stringValue:nm}}},limit:300}};
+ return Promise.all([run(qT),run(qP)]).then(function(res){
+  var rows=[];
+  (res[0]||[]).forEach(function(x){var d=x.document;if(!d)return;var id=docId(d.name);rows.push({post_id:'thread:'+id,thread_id:id})});
+  (res[1]||[]).forEach(function(x){var d=x.document;if(!d)return;rows.push({post_id:docId(d.name),thread_id:sv((d.fields||{}),'thread')})});
+  return ownerAdd(rows).then(function(ok){if(ok){try{localStorage.setItem(key,'1')}catch(e){}}return ok});
+ });
+}
+/* إشعار لصاحب المنشور اللي اترد عليه — parentKey = معرّف المنشور أو 'thread:<id>' */
 function notifyReply(o){
- var me=khaytName();
- if(!o||!o.toName||!me||o.toName===me)return Promise.resolve(false);
- return ntRest('khayt_notices',JSON.stringify([{thread_id:String(o.threadId||''),thread_title:String(o.threadTitle||'').slice(0,140),parent_id:String(o.parentId||''),to_name:String(o.toName),from_name:me,excerpt:String(o.excerpt||'').slice(0,160)}]))
+ var a=ntAuth();
+ if(!a||!o||!o.parentKey)return Promise.resolve(false);
+ return ntRest('khayt_notices',JSON.stringify([{thread_id:String(o.threadId||''),thread_title:String(o.threadTitle||'').slice(0,140),parent_id:String(o.parentKey),to_name:String(o.toName||''),from_name:khaytName()||'',from_uid:a.session.user.id,excerpt:String(o.excerpt||'').slice(0,160)}]))
   .then(function(r){return r.ok}).catch(function(){return false});
 }
 function ntRender(rows){
@@ -946,23 +987,24 @@ function ntRender(rows){
  var seen=ntSeen(),unread=0;
  (rows||[]).forEach(function(r){if(!seen||r.created_at>seen)unread++});
  if(cnt){cnt.hidden=!unread;cnt.textContent=unread>9?'9+':String(unread)}
- if(!panel.innerHTML){
-  panel.innerHTML='<div class="nt-h">'+esc(t('ردود عليك','Replies to you'))+'</div>'+
-   ((rows&&rows.length)?rows.slice(0,12).map(function(r){
-     return '<a class="nt-i" href="#/t/'+encodeURIComponent(r.thread_id)+'" data-nt="'+esc(r.created_at)+'">'+
-      '<div class="nt-t">'+esc(t(r.from_name+' رد عليك','Reply from '+r.from_name))+'</div>'+
-      '<div class="nt-x">'+esc(r.thread_title||'')+(r.excerpt?' — '+esc(r.excerpt):'')+'</div></a>';
-   }).join(''):'<div class="nt-e">'+esc(t('مفيش ردود عليك لسه.','No replies to you yet.'))+'</div>');
- }
+ panel.innerHTML='<div class="nt-h">'+esc(t('ردود عليك','Replies to you'))+'</div>'+
+  ((rows&&rows.length)?rows.slice(0,12).map(function(r){
+    return '<a class="nt-i" href="#/t/'+encodeURIComponent(r.thread_id)+'" data-nt="'+esc(r.created_at)+'">'+
+     '<div class="nt-t">'+esc(t('رد من ','Reply from ')+r.from_name)+'</div>'+
+     '<div class="nt-x">'+esc(r.thread_title||'')+(r.excerpt?' — '+esc(r.excerpt):'')+'</div></a>';
+  }).join(''):'<div class="nt-e">'+esc(t('مفيش ردود عليك لسه.','No replies to you yet.'))+'</div>');
 }
 function ntLoad(){
  var bell=document.getElementById('nt-bell');
- if(!ntAuth()||!khaytName()){if(bell)bell.hidden=true;return}
- ntRest('khayt_notices?select=thread_id,thread_title,from_name,excerpt,created_at&to_name=eq.'+encodeURIComponent(khaytName())+'&order=created_at.desc&limit=12')
-  .then(function(r){return r.ok?r.json():[]}).then(function(rows){
-   var panel=document.getElementById('nt-panel');
-   if(panel)panel.innerHTML='';
-   ntRender(rows||[]);
+ if(!ntAuth()||!ntUid()){if(bell)bell.hidden=true;return}
+ ntRest('khayt_post_owners?select=post_id&user_id=eq.'+encodeURIComponent(ntUid())+'&limit=300')
+  .then(function(r){return r.ok?r.json():[]})
+  .then(function(own){
+   var ids=(own||[]).map(function(o){return String(o.post_id)}).filter(Boolean);
+   if(!ids.length){ntRender([]);return}
+   var list=ids.map(function(i){return '"'+i.replace(/"/g,'')+'"'}).join(',');
+   return ntRest('khayt_notices?select=thread_id,thread_title,from_name,excerpt,created_at,parent_id&parent_id=in.('+list+')&order=created_at.desc&limit=12')
+    .then(function(r){return r.ok?r.json():[]}).then(function(rows){ntRender(rows||[])});
   }).catch(function(){});
 }
 function ntStart(){
@@ -982,8 +1024,8 @@ function ntStart(){
   document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&!bell.contains(e.target))panel.hidden=true});
   panel.addEventListener('click',function(e){var it=e.target.closest&&e.target.closest('[data-nt]');if(it){ntSetSeen(it.getAttribute('data-nt'));panel.hidden=true}});
  }
- if(a.init)a.init().then(ntLoad).catch(function(){});
- if(a.onChange)a.onChange(function(){ntLoad()});
+ if(a.init)a.init().then(function(){return claimMyOldPosts()}).then(ntLoad).catch(function(){});
+ if(a.onChange)a.onChange(function(){claimMyOldPosts().then(ntLoad)});
  ntLoad();
 }
 
