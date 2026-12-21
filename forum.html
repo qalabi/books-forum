@@ -84,6 +84,12 @@ button,input,textarea,select{font-family:inherit;font-size:inherit}
 .timg{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0 4px;background:var(--canvas)}
 .timg img{width:100%;height:auto}
 .timg figcaption{font-size:11.5px;color:var(--ink-3);padding:6px 10px;border-top:1px solid var(--line)}
+.vlogo{font:700 15px/1 system-ui;color:#fff;letter-spacing:.5px;background:#1ab7ea;padding:10px 14px;border-radius:8px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:6px 0 20px}
+.vitem{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card,#fff)}
+.vitem .vid-card{margin:0 0 8px}
+.vitem h3{font-size:14.5px;line-height:1.45;margin:2px 0 6px}
+.vitem .m{font-size:11.5px;color:var(--ink-3);display:flex;gap:6px;flex-wrap:wrap}
 .vid-card{position:relative;margin:14px 0 4px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .vid-card iframe{width:100%;height:100%;border:0;display:block}
 .vid-poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#000;cursor:pointer;display:grid;place-items:center}
@@ -362,6 +368,38 @@ function ytId(u){
  if(/^[A-Za-z0-9_-]{11}$/.test(u))return u;
  return '';
 }
+function vmId(u){
+ if(!u)return '';
+ var m=String(u).trim().match(/vimeo\.com\/(?:video\/)?(\d{6,})/);
+ return m?m[1]:'';
+}
+function vidEmbed(v){
+ var y=ytId(v); if(y)return {k:'yt',id:y};
+ var m=vmId(v); if(m)return {k:'vm',id:m};
+ return null;
+}
+/* كارت فيديو: صورة مصغرة بس لحد ما الزائر يدوس، وساعتها بس بنحمّل المشغّل. */
+function vidCard(v,extra){
+ var e=vidEmbed(v); if(!e)return '';
+ var poster = e.k==='yt'
+  ? '<img src="https://i.ytimg.com/vi/'+e.id+'/hqdefault.jpg" alt="" loading="lazy" decoding="async">'
+  : '<span class="vlogo">Vimeo</span>';
+ return '<div class="vid-card '+(extra||'')+'" data-embed="'+e.k+':'+e.id+'">'+
+  '<button type="button" class="vid-poster" aria-label="'+esc(t('شغّل الفيديو','Play video'))+'">'+poster+'<span class="play"></span></button></div>';
+}
+function playEmbed(box){
+ var q=String(box.getAttribute('data-embed')||'').split(':');
+ if(q.length!==2)return;
+ var src = q[0]==='yt'
+  ? 'https://www.youtube-nocookie.com/embed/'+q[1]+'?autoplay=1&rel=0'
+  : 'https://player.vimeo.com/video/'+q[1]+'?autoplay=1';
+ box.innerHTML='<iframe src="'+src+'" title="video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+ box.removeAttribute('data-embed');
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('.vid-card[data-embed] .vid-poster'):null;
+ if(b&&b.parentNode)playEmbed(b.parentNode);
+});
 function name(){try{return localStorage.getItem(LS_NAME)||''}catch(e){return ''}}
 function setName(v){try{localStorage.setItem(LS_NAME,String(v).slice(0,40))}catch(e){}}
 
@@ -428,7 +466,7 @@ function replyNode(p,ps,rxs,depth){
   (par?'<span class="to"> · '+esc(t('رد على','reply to'))+' '+esc(par.who)+'</span>':'')+'</div>'+
   '<div class="body">'+esc(p.body)+'</div>'+
   (p.img?'<figure class="timg"><img src="'+esc(p.img)+'" alt="" loading="lazy"></figure>':'')+
-  (ytId(p.vid)?'<div class="vid-note"><a href="https://www.youtube.com/watch?v='+ytId(p.vid)+'" target="_blank" rel="noopener">'+esc(t('فيديو في الرد','Video in reply'))+'</a></div>':'')+
+  (p.vid?vidCard(p.vid):'')+
   rxBar(p.thread,p.id,rxs)+
   '<div class="ract"><button type="button" data-reply="'+esc(p.id)+'" data-reply-who="'+esc(p.who)+'">'+esc(t('رد','Reply'))+'</button></div>'+
   (kids.length?'<div class="kids">'+kids.map(function(k){return replyNode(k,ps,rxs,depth+1)}).join('')+'</div>':'')+
@@ -442,6 +480,7 @@ function renderSection(sid,subid){
  var body=head+'<div class="list-head"><h2>'+esc(subid?subName(s,subid):secName(s))+'</h2>'+
   '<a class="btn" href="#/new/'+s.id+(subid?'/'+subid:'')+'">'+esc(t('موضوع جديد','New thread'))+'</a>'+
   '<a class="btn ghost" href="#/chat/'+s.id+'">💬 '+esc(t('الدردشة الحية','Live chat'))+'</a>'+
+  '<a class="btn ghost" href="#/video/'+s.id+'">▶ '+esc(t('فيديو','Video'))+'</a>'+
   (s.id==='gaming'&&subid==='streams'?'<a class="btn ghost" href="#/live">'+esc(t('غرفة البث','Stream room'))+'</a>':'')+'</div>'+
   '<div class="sub-list" style="margin:6px 0 4px"><a href="#/s/'+s.id+'"'+(subid?'':' style="border-color:var(--ink)"')+'>'+esc(t('الكل','All'))+'</a>'+
   s.subs.map(function(x){return '<a href="#/s/'+s.id+'/'+x.id+'"'+(x.id===subid?' style="border-color:var(--ink)"':'')+'>'+esc(LANG==='en'?x.en:x.ar)+'</a>'}).join('')+'</div>'+
@@ -484,17 +523,12 @@ function renderThread(id){
    '<div style="margin:10px 0 4px"><a class="btn ghost" href="#/chat/'+th.section+'/'+esc(id)+'">💬 '+esc(t('نقاش حي عن الموضوع','Live chat about this thread'))+'</a></div>'+
    '<div class="body">'+esc(th.body)+'</div>'+
    (th.img?'<figure class="timg"><img src="'+esc(th.img)+'" alt="'+esc(t('صورة في الموضوع','Image in the thread'))+'" loading="lazy"></figure>':'')+
-   (vid?'<div class="vid-card" id="vidbox"><button type="button" class="vid-poster" id="playbtn" aria-label="'+esc(t('شغّل الفيديو','Play video'))+'"><img src="https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg" alt=""><span class="play"></span></button></div><div class="vid-note">'+esc(t('الفيديو من يوتيوب وبيتشغّل هنا.','The video is from YouTube and plays here.'))+' <a href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">YouTube</a></div>':'')+
+   (th.vid?vidCard(th.vid):'')+
    rxBar(id,id,rxs)+
    '</article>'+
    '<div class="replies" id="replies">'+(roots.length?roots.map(function(p){return replyNode(p,ps,rxs,0)}).join(''):'<div class="empty"><b>'+esc(t('مفيش ردود لسه','No replies yet'))+'</b>'+esc(t('كون أول واحد يرد، وسؤالك أو ملاحظتك بتفتح النقاش.','Be the first to reply; a question or a note opens the discussion.'))+'</div>')+'</div>'+
    replyForm(id,ps.length);
   app.innerHTML='<div class="layout">'+rail(th.section,th.sub)+'<div>'+body+'</div></div>';
-  var pb=document.getElementById('playbtn');
-  if(pb)pb.addEventListener('click',function(){
-   var box=document.getElementById('vidbox');
-   box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0" title="YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-  });
   wireReply(id);
   wireReactions(id,function(){renderThread(id)});
  }).catch(function(){
@@ -535,12 +569,13 @@ function wireReply(tid){
   e.preventDefault();
   var who=(document.getElementById('r-name').value||'').trim();
   var body=(document.getElementById('r-body').value||'').trim();
-  var vid=ytId(document.getElementById('r-vid').value);
+  var embR=vidEmbed(document.getElementById('r-vid').value);
+  var vid=embR?(embR.k==='yt'?embR.id:document.getElementById('r-vid').value.trim()):'';
   var msg=document.getElementById('r-msg');
   function bad(m){msg.className='msg err';msg.textContent=m}
   if(!who)return bad(t('اكتب اسمك.','Type your name.'));
   if(!body&&!imgData)return bad(t('اكتب الرد أو حط صورة.','Write a reply or add an image.'));
-  if(document.getElementById('r-vid').value&&!vid)return bad(t('لينك اليوتيوب مش مفهوم.','That YouTube link is not recognised.'));
+  if(document.getElementById('r-vid').value&&!embR)return bad(t('لينك الفيديو مش مفهوم. حط لينك يوتيوب أو فيميو.','That video link is not recognised. Use a YouTube or Vimeo link.'));
   var btn=document.getElementById('r-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Posting…');
   var fields={thread:fStr(tid),body:fStr(body||' '),who:fStr(who),created:fTs(Date.now())};
   if(imgData)fields.img=fStr(imgData);
@@ -686,13 +721,14 @@ function renderNew(sid,subid){
   var who=(document.getElementById('n-name').value||'').trim();
   var title=(document.getElementById('n-title').value||'').trim();
   var body=(document.getElementById('n-body').value||'').trim();
-  var vid=ytId(document.getElementById('n-vid').value);
+  var emb=vidEmbed(document.getElementById('n-vid').value);
+  var vid=emb?(emb.k==='yt'?emb.id:document.getElementById('n-vid').value.trim()):'';
   var msg=document.getElementById('n-msg');
   function bad(m){msg.className='msg err';msg.textContent=m}
   if(!who)return bad(t('اكتب اسمك.','Type your name.'));
   if(title.length<4)return bad(t('العنوان قصير.','Title is too short.'));
   if(body.length<10)return bad(t('اكتب سطرين على الأقل في الموضوع.','Write at least a couple of lines.'));
-  if(document.getElementById('n-vid').value&&!vid)return bad(t('لينك اليوتيوب مش مفهوم.','That YouTube link is not recognised.'));
+  if(document.getElementById('n-vid').value&&!emb)return bad(t('لينك الفيديو مش مفهوم. حط لينك يوتيوب أو فيميو.','That video link is not recognised. Use a YouTube or Vimeo link.'));
   var btn=document.getElementById('n-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Publishing…');
   var fields={section:fStr(s.id),sub:fStr(document.getElementById('n-sub').value),title:fStr(title),body:fStr(body),who:fStr(who),created:fTs(Date.now())};
   if(imgData)fields.img=fStr(imgData);
@@ -704,6 +740,29 @@ function renderNew(sid,subid){
  });
 }
 
+function renderVideos(sid){
+ var s=sid?sec(sid):null;
+ app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <span>'+esc(t('فيديو','Video'))+'</span></div>'+
+  '<div class="list-head"><h2>▶ '+esc(t('الفيديو','Video'))+'</h2>'+
+  '<a class="btn ghost" href="#/new/gaming/streams">'+esc(t('موضوع جديد','New thread'))+'</a></div>'+
+  '<p class="hint">'+esc(t('كل موضوع فيه لينك يوتيوب أو فيميو بيظهر هنا، مقسّم على الأقسام. الفيديو مش بيتحمّل غير لما تدوس عليه.','Every thread with a YouTube or Vimeo link shows up here, split by section. Nothing loads until you press play.'))+'</p>'+
+  '<div class="sub-list" style="margin:6px 0 14px"><a href="#/video"'+(sid?'':' style="border-color:var(--ink)"')+'>'+esc(t('الكل','All'))+'</a>'+
+  SECTIONS.map(function(x){return '<a href="#/video/'+x.id+'"'+(x.id===sid?' style="border-color:var(--ink)"':'')+'>'+esc(secName(x))+'</a>'}).join('')+'</div>'+
+  '<div id="vlist"><div class="empty">'+esc(t('بيتحمّل…','Loading…'))+'</div></div>';
+ loadThreads().then(function(list){
+  var rows=list.filter(function(x){return x.vid&&(!sid||x.section===sid)});
+  var el=document.getElementById('vlist');
+  if(!el)return;
+  if(!rows.length){el.innerHTML='<div class="empty"><b>'+esc(t('مفيش فيديوهات هنا لسه','No videos here yet'))+'</b>'+esc(t('أول موضوع فيه لينك يوتيوب أو فيميو بيظهر في التبويب ده.','The first thread with a YouTube or Vimeo link shows up in this tab.'))+'</div>';return}
+  el.innerHTML='<div class="vgrid">'+rows.map(function(x){
+   var sx=sec(x.section);
+   return '<article class="vitem">'+vidCard(x.vid)+
+    '<h3><a href="#/t/'+x.id+'">'+esc(x.title)+'</a></h3>'+
+    '<div class="m"><span>'+esc(sx?secName(sx):x.section)+'</span><span>·</span><b>'+esc(x.who)+'</b><span>·</span><span>'+esc(when(x.at))+'</span></div></article>';
+  }).join('')+'</div>';
+ }).catch(function(){var el=document.getElementById('vlist');if(el)el.innerHTML='<div class="empty">'+esc(t('مش قادرين نحمّل الفيديوهات','Cannot load videos'))+'</div>'});
+}
+
 /* ---------- router + lang ---------- */
 function withChat(fn){if(window.ForumChat)return fn();var n=0;var iv=setInterval(function(){if(window.ForumChat){clearInterval(iv);fn()}else if(++n>60)clearInterval(iv)},50)}
 function route(){
@@ -712,13 +771,14 @@ function route(){
  if(p[0]==='s'&&p[1])renderSection(p[1],p[2]||'');
  else if(p[0]==='t'&&p[1])renderThread(p[1]);
  else if(p[0]==='new'&&p[1])renderNew(p[1],p[2]||'');
+ else if(p[0]==='video')renderVideos(p[1]||'');
  else if(p[0]==='members')renderMembers();
  else if(p[0]==='m'&&p[1])renderMember(p[1]);
  else if(p[0]==='live')renderLive();
  else if(p[0]==='chat'){
   var cs=sec(p[1])?p[1]:'general', ct=p[2]||'';
   if(sec(cs))renderSection(cs,''); else renderMap();
-  var rid='forum-'+cs;
+  var rid=cs;
   var openChat=function(topic){withChat(function(){ForumChat.open(rid,topic)})};
   if(ct)getThread(ct).then(function(th){openChat(th?{id:th.id,title:th.title}:null)}).catch(function(){openChat(null)});
   else openChat(null);
