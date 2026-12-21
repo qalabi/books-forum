@@ -4,6 +4,11 @@
 (function () {
   'use strict';
   var SB = { url: 'https://bwsjwluapsvwlrpvdiex.supabase.co', key: 'sb_publishable_uO8NzkAgx_l5BPnpuIHIlw_iplUiGKM' };
+  /* حساب مجموعة مسار الموحّد (مشروع الهوية). المنتدى بيفضل على مشروعه،
+     والربط بيعمل حساب بنفس الإيميل على المشروع الأساسي بكلمة سر يختارها المستخدم مرة واحدة. */
+  var UNI = { url: 'https://looepytttvyowhtenmnp.supabase.co', key: 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df' };
+  var LINK_KEY = 'masar.link.state';   /* linked | skipped — بعد كده مفيش طلب تلقائي تاني */
+
   var L = function (ar, en) { return (document.documentElement.lang === 'en') ? en : ar; };
   var S = { client: null, session: null, profile: null, cbs: [] };
 
@@ -139,6 +144,78 @@
   }
 
   function fire() { S.cbs.forEach(function (f) { try { f(S.session, S.profile); } catch (e) {} }); }
+  /* الربط: طلب واحد بس في العمر، وبعده زرار في الإعدادات. أي فشل مش بيقفل حاجة. */
+  function linkState() { try { return localStorage.getItem(LINK_KEY) || ''; } catch (e) { return ''; } }
+  function setLinkState(v) { try { localStorage.setItem(LINK_KEY, v); } catch (e) {} }
+
+  function maybePromptLink() {
+    if (!S.session || !S.session.user || !S.session.user.email) return;
+    if (linkState()) return;
+    if (document.getElementById('ka-link-wrap')) return;
+    setTimeout(function () { linkCard(false); }, 800);
+  }
+
+  function linkCard(fromSettings) {
+    css();
+    var b = back(); b.hidden = false;
+    var card = document.getElementById('ka-card');
+    var email = (S.session && S.session.user && S.session.user.email) || '';
+    card.innerHTML = '<div class="ka-hd"><b>' + esc(L('اربط حسابك بمجموعة مسار', 'Link your Masar account')) + '</b><button class="ka-x" type="button" aria-label="×">✕</button></div>'
+      + '<div class="ka-bd" id="ka-link-wrap">'
+      + '<p style="font-size:13px;margin:0 0 10px">' + esc(L('حسابك هنا شغال زي ما هو. لو ربطته، نفس الإيميل يبقى شغال على مدقّق ونطاق وحِصن ووظائف — بكلمة سر تختارها أنت.',
+        'Your account here keeps working. If you link it, the same email works on Mudaqqiq, Nitaq, Hisn and Jobs, with a password you choose.')) + '</p>'
+      + '<label class="ka-f">' + esc(L('كلمة سر الحساب الموحّد', 'Masar account password')) + '<input id="ka-lpass" type="password" dir="ltr" autocomplete="new-password"></label>'
+      + '<button class="ka-go" type="button" id="ka-ldo">' + esc(L('اربط الحساب', 'Link account')) + '</button>'
+      + '<button class="ka-gg" type="button" id="ka-lskip">' + esc(L('مش دلوقتي', 'Not now')) + '</button>'
+      + '<div class="ka-msg" id="ka-lmsg"></div></div>';
+    card.querySelector('.ka-x').onclick = close;
+    card.querySelector('#ka-lskip').onclick = function () { if (!fromSettings) setLinkState('skipped'); close(); };
+    card.querySelector('#ka-ldo').onclick = function () {
+      var v = document.getElementById('ka-lpass').value || '';
+      var m = document.getElementById('ka-lmsg');
+      if (v.length < 6) { m.className = 'ka-msg'; m.textContent = L('٦ حروف على الأقل.', 'At least 6 characters.'); return; }
+      var btn = this; btn.disabled = true; m.className = 'ka-msg'; m.textContent = L('بنربط…', 'Linking…');
+      uniSignUp(email, v).then(function (r) {
+        if (r && r.ok) {
+          setLinkState('linked');
+          uniJoin(r.at, r.user).then(function () {
+            btn.disabled = false;
+            m.className = 'ka-msg ok'; m.textContent = L('اتربط. نفس الإيميل شغال على كل مواقع المجموعة.', 'Linked. The same email now works across the group.');
+            setTimeout(close, 1400);
+          });
+        } else if (r && r.exists) {
+          uniSignIn(email, v).then(function (ok2) {
+            btn.disabled = false;
+            if (ok2) { setLinkState('linked'); m.className = 'ka-msg ok'; m.textContent = L('اتربط.', 'Linked.'); setTimeout(close, 1200); }
+            else { setLinkState('skipped'); m.className = 'ka-msg'; m.textContent = L('الإيميل ده عنده حساب موحّد بكلمة سر تانية. تقدر تغيّرها من بوابة مسار، وحسابك هنا شغال عادي.', 'This email already has a Masar account with a different password. You can change it from the Masar portal; your account here keeps working.'); }
+          });
+        } else {
+          btn.disabled = false;
+          m.className = 'ka-msg'; m.textContent = L('مش قادر أربط دلوقتي. حسابك هنا شغال عادي، وتقدر تجرب تاني من الإعدادات.', 'Could not link right now. Your account here keeps working; you can retry from settings.');
+        }
+      });
+    };
+    setTimeout(function () { var i = document.getElementById('ka-lpass'); if (i) i.focus(); }, 30);
+  }
+
+  function uniSignUp(email, pass) {
+    return fetch(UNI.url + '/auth/v1/signup', { method: 'POST', headers: { apikey: UNI.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: pass }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, exists: !r.ok && /already|registered|exists/i.test((j && (j.msg || j.error_description || j.error)) || ''), at: j && j.access_token, user: j && j.user }; }); })
+      .catch(function () { return { ok: false }; });
+  }
+  function uniSignIn(email, pass) {
+    return fetch(UNI.url + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: UNI.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: pass }) })
+      .then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+  function uniJoin(at, user) {
+    if (!at || !user) return Promise.resolve();
+    return fetch(UNI.url + '/rest/v1/masar_members?on_conflict=user_id,site', {
+      method: 'POST',
+      headers: { apikey: UNI.key, Authorization: 'Bearer ' + at, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' },
+      body: JSON.stringify([{ user_id: user.id, site: 'forum', email: user.email, opt_in: true, confirmed: !!user.email_confirmed_at }])
+    }).catch(function () {});
+  }
+
 
   function init(existingClient) {
     css();
@@ -155,6 +232,7 @@
         loadProfile().then(fire);
       });
       fire();
+      maybePromptLink();
       return S;
     });
   }
@@ -179,9 +257,11 @@
       + '<button class="ka-go" type="button" id="ka-psave">' + esc(L('حفظ الاسم', 'Save name')) + '</button>'
       + '<div class="ka-msg" id="ka-msg"></div>'
       + '<div style="margin-top:14px;font-size:12.5px;color:#6B7280">' + esc(L('رسايلي', 'My messages')) + '</div><div class="ka-mine" id="ka-mine">…</div>'
+      + '<button class="ka-gg" type="button" id="ka-linkbtn">' + esc(L('اربط حسابك الموحّد', 'Link your Masar account')) + '</button>'
       + '<button class="ka-gg" type="button" id="ka-out">' + esc(L('تسجيل الخروج', 'Sign out')) + '</button></div>';
     card.querySelector('.ka-x').onclick = close;
     card.querySelector('#ka-out').onclick = function () { S.client.auth.signOut().then(function () { close(); }); };
+    card.querySelector('#ka-linkbtn').onclick = function () { linkCard(true); };
     card.querySelector('#ka-psave').onclick = function () {
       var v = (document.getElementById('ka-pname').value || '').trim().slice(0, 40);
       if (!v) return;
@@ -212,6 +292,7 @@
     get session() { return S.session; },
     get user() { return S.session ? S.session.user : null; },
     get displayName() { return (S.profile && S.profile.display_name) || ''; },
-    get client() { return S.client; }
+    get client() { return S.client; },
+    link: function () { linkCard(true); }
   };
 })();
