@@ -1,4 +1,4 @@
-const CACHE='forum-v15';
+const CACHE='forum-v16';
 const SHELL=["./", "index.html", "forum.html", "chat.css?v=2", "chat.js?v=2", "auth.js?v=1", "library.html", "manifest.webmanifest", "brand/icon-192.png", "brand/apple-touch-icon.png", "brand/icon-512.png", "brand/icon-maskable-512.png", "brand/favicon.ico", "brand/mark.svg", "brand/fonts/plex-ar-400.woff2", "brand/fonts/plex-ar-700.woff2", "brand/fonts/plex-lat-400.woff2", "images/cf49fb8411.jpg", "assets/fonts/melange-grotesk-500.woff2", "assets/fonts/melange-grotesk-350.woff2", "assets/fonts/melange-grotesk-400.woff2", "assets/fonts/melange-grotesk-600.woff2", "assets/fonts/aime-700.woff2", "assets/fonts/aime-400.woff2", "assets/fonts/aime-300.woff2", "assets/fonts/aime-800.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
