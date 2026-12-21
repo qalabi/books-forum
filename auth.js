@@ -57,6 +57,7 @@
   }
 
   function close() { var b = document.getElementById('ka-back'); if (b) b.hidden = true; }
+  function closeLink() { var b = document.getElementById('ka-link-back'); if (b) b.hidden = true; }
 
   function authCard(mode, msg) {
     var card = document.getElementById('ka-card');
@@ -75,7 +76,7 @@
       + '<div class="ka-note">' + esc(L('القراية مفتوحة للجميع. الكتابة والتفاعل بحساب.', 'Reading is open to everyone. Writing and reactions need an account.')) + '</div>'
       + '</div>';
 
-    card.querySelector('.ka-x').onclick = close;
+    card.querySelector('.ka-x').onclick = closeLink;
     card.querySelectorAll('[data-mode]').forEach(function (b) {
       b.onclick = function () { authCard(b.getAttribute('data-mode')); };
     });
@@ -157,7 +158,15 @@
 
   function linkCard(fromSettings) {
     css();
-    var b = back(); b.hidden = false;
+    /* بطاقة مستقلة: مش بتستخدم نافذة الدخول، فمفيش حاجة تقدر تمسحها من تحتها */
+    var b = document.getElementById('ka-link-back');
+    if (!b) {
+      b = document.createElement('div'); b.className = 'ka-back'; b.id = 'ka-link-back';
+      b.innerHTML = '<div class="ka-card" role="dialog" aria-modal="true" id="ka-card"></div>';
+      b.addEventListener('click', function (e) { if (e.target === b) b.hidden = true; });
+      document.body.appendChild(b);
+    }
+    b.hidden = false;
     var card = document.getElementById('ka-card');
     var email = (S.session && S.session.user && S.session.user.email) || '';
     card.innerHTML = '<div class="ka-hd"><b>' + esc(L('اربط حسابك بمجموعة مسار', 'Link your Masar account')) + '</b><button class="ka-x" type="button" aria-label="×">✕</button></div>'
@@ -169,7 +178,7 @@
       + '<button class="ka-gg" type="button" id="ka-lskip">' + esc(L('مش دلوقتي', 'Not now')) + '</button>'
       + '<div class="ka-msg" id="ka-lmsg"></div></div>';
     card.querySelector('.ka-x').onclick = close;
-    card.querySelector('#ka-lskip').onclick = function () { if (!fromSettings) setLinkState('skipped'); close(); };
+    card.querySelector('#ka-lskip').onclick = function () { if (!fromSettings) setLinkState('skipped'); closeLink(); };
     card.querySelector('#ka-ldo').onclick = function () {
       var v = document.getElementById('ka-lpass').value || '';
       var m = document.getElementById('ka-lmsg');
@@ -181,12 +190,12 @@
           uniJoin(r.at, r.user).then(function () {
             btn.disabled = false;
             m.className = 'ka-msg ok'; m.textContent = L('اتربط. نفس الإيميل شغال على كل مواقع المجموعة.', 'Linked. The same email now works across the group.');
-            setTimeout(close, 1400);
+            setTimeout(closeLink, 1400);
           });
         } else if (r && r.exists) {
           uniSignIn(email, v).then(function (ok2) {
             btn.disabled = false;
-            if (ok2) { setLinkState('linked'); m.className = 'ka-msg ok'; m.textContent = L('اتربط.', 'Linked.'); setTimeout(close, 1200); }
+            if (ok2) { setLinkState('linked'); m.className = 'ka-msg ok'; m.textContent = L('اتربط.', 'Linked.'); setTimeout(closeLink, 1200); }
             else { setLinkState('skipped'); m.className = 'ka-msg'; m.textContent = L('الإيميل ده عنده حساب موحّد بكلمة سر تانية. تقدر تغيّرها من بوابة مسار، وحسابك هنا شغال عادي.', 'This email already has a Masar account with a different password. You can change it from the Masar portal; your account here keeps working.'); }
           });
         } else {
