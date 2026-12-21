@@ -373,6 +373,7 @@ function vmId(u){
  var m=String(u).trim().match(/vimeo\.com\/(?:video\/)?(\d{6,})/);
  return m?m[1]:'';
 }
+function isOwnVideo(u){return /\/storage\/v1\/object\/public\/forum-media\/[^?]+\.(mp4|webm)$/i.test(String(u||''))}
 function vidEmbed(v){
  var y=ytId(v); if(y)return {k:'yt',id:y};
  var m=vmId(v); if(m)return {k:'vm',id:m};
@@ -466,8 +467,8 @@ function replyNode(p,ps,rxs,depth){
   (par?'<span class="to"> · '+esc(t('رد على','reply to'))+' '+esc(par.who)+'</span>':'')+'</div>'+
   '<div class="body">'+esc(p.body)+'</div>'+
   (p.img?'<figure class="timg"><img src="'+esc(p.img)+'" alt="" loading="lazy"></figure>':'')+
-  (p.vfile?'<figure class="timg"><video src="'+esc(p.vfile)+'" controls preload="metadata" playsinline></video></figure>':'')+
-  (p.vid?vidCard(p.vid):'')+
+  ((p.vfile||isOwnVideo(p.vid))?'<figure class="timg"><video src="'+esc(p.vfile||p.vid)+'" controls preload="metadata" playsinline></video></figure>':'')+
+  ((!p.vfile&&!isOwnVideo(p.vid)&&p.vid)?vidCard(p.vid):'')+
   rxBar(p.thread,p.id,rxs)+
   '<div class="ract"><button type="button" data-reply="'+esc(p.id)+'" data-reply-who="'+esc(p.who)+'">'+esc(t('رد','Reply'))+'</button></div>'+
   (kids.length?'<div class="kids">'+kids.map(function(k){return replyNode(k,ps,rxs,depth+1)}).join('')+'</div>':'')+
@@ -524,8 +525,8 @@ function renderThread(id){
    '<div style="margin:10px 0 4px"><a class="btn ghost" href="#/chat/'+th.section+'/'+esc(id)+'">💬 '+esc(t('نقاش حي عن الموضوع','Live chat about this thread'))+'</a></div>'+
    '<div class="body">'+esc(th.body)+'</div>'+
    (th.img?'<figure class="timg"><img src="'+esc(th.img)+'" alt="'+esc(t('صورة في الموضوع','Image in the thread'))+'" loading="lazy"></figure>':'')+
-   (th.vfile?'<figure class="timg"><video src="'+esc(th.vfile)+'" controls preload="metadata" playsinline></video></figure>':'')+
-   (th.vid?vidCard(th.vid):'')+
+   ((th.vfile||isOwnVideo(th.vid))?'<figure class="timg"><video src="'+esc(th.vfile||th.vid)+'" controls preload="metadata" playsinline></video></figure>':'')+
+   ((!th.vfile&&!isOwnVideo(th.vid)&&th.vid)?vidCard(th.vid):'')+
    rxBar(id,id,rxs)+
    '</article>'+
    '<div class="replies" id="replies">'+(roots.length?roots.map(function(p){return replyNode(p,ps,rxs,0)}).join(''):'<div class="empty"><b>'+esc(t('مفيش ردود لسه','No replies yet'))+'</b>'+esc(t('كون أول واحد يرد، وسؤالك أو ملاحظتك بتفتح النقاش.','Be the first to reply; a question or a note opens the discussion.'))+'</div>')+'</div>'+
@@ -584,8 +585,7 @@ function wireReply(tid){
   var btn=document.getElementById('r-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Posting…');
   var fields={thread:fStr(tid),body:fStr(body||' '),who:fStr(who),created:fTs(Date.now())};
   if(imgData)fields.img=fStr(imgData);
-  if(vidFile)fields.vfile=fStr(vidFile);
-  if(vid)fields.vid=fStr(vid);
+  if(vidFile)fields.vid=fStr(vidFile); else if(vid)fields.vid=fStr(vid);
   if(parentId)fields.parent=fStr(parentId);
   post('posts',fields).then(function(){setName(who);location.reload()}).catch(function(err){
    btn.disabled=false;btn.textContent=t('انشر الرد','Post reply');
@@ -822,8 +822,7 @@ function renderNew(sid,subid){
   var btn=document.getElementById('n-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Publishing…');
   var fields={section:fStr(s.id),sub:fStr(document.getElementById('n-sub').value),title:fStr(title),body:fStr(body),who:fStr(who),created:fTs(Date.now())};
   if(imgData)fields.img=fStr(imgData);
-  if(vidFile)fields.vfile=fStr(vidFile);
-  if(vid)fields.vid=fStr(vid);
+  if(vidFile)fields.vid=fStr(vidFile); else if(vid)fields.vid=fStr(vid);
   post('threads',fields).then(function(){setName(who);THREADS=null;go('#/s/'+s.id+'/'+document.getElementById('n-sub').value)}).catch(function(err){
    btn.disabled=false;btn.textContent=t('انشر الموضوع','Publish thread');
    bad(t('النشر ما نجحش: ','Publishing failed: ')+err.message);
@@ -847,7 +846,7 @@ function renderVideos(sid){
   if(!rows.length){el.innerHTML='<div class="empty"><b>'+esc(t('مفيش فيديوهات هنا لسه','No videos here yet'))+'</b>'+esc(t('أول موضوع فيه لينك يوتيوب أو فيميو بيظهر في التبويب ده.','The first thread with a YouTube or Vimeo link shows up in this tab.'))+'</div>';return}
   el.innerHTML='<div class="vgrid">'+rows.map(function(x){
    var sx=sec(x.section);
-   return '<article class="vitem">'+(x.vfile?'<div class="vid-card"><video src="'+esc(x.vfile)+'" controls preload="metadata" playsinline style="width:100%;height:100%"></video></div>':vidCard(x.vid))+
+   return '<article class="vitem">'+((x.vfile||isOwnVideo(x.vid))?'<div class="vid-card"><video src="'+esc(x.vfile||x.vid)+'" controls preload="metadata" playsinline style="width:100%;height:100%"></video></div>':vidCard(x.vid))+
     '<h3><a href="#/t/'+x.id+'">'+esc(x.title)+'</a></h3>'+
     '<div class="m"><span>'+esc(sx?secName(sx):x.section)+'</span><span>·</span><b>'+esc(x.who)+'</b><span>·</span><span>'+esc(when(x.at))+'</span></div></article>';
   }).join('')+'</div>';
