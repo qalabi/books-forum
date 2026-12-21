@@ -375,11 +375,12 @@ function vmId(u){
 }
 /* حقل واحد مسموح للوسائط: رابط صورة عادي، أو 'video|<url>' لفيديو (مرفوع أو لينك) */
 function mediaOf(x){
- var v=String((x&&x.img)||'');
- if(/^video\|/.test(v)){var u=v.slice(6).trim();return {kind:'video',src:u,embed:vidEmbed(u)}}
- if(v)return {kind:'image',src:v};
- if(x&&x.vid){return {kind:'video',src:x.vid,embed:vidEmbed(x.vid)}}
- return null;
+ var v=String((x&&x.img)||'').trim();
+ if(!v){ if(x&&x.vid)return {kind:'video',src:x.vid,embed:vidEmbed(x.vid)}; return null; }
+ if(/\.(mp4|webm)(\?|#|$)/i.test(v))return {kind:'video',src:v,embed:null};
+ var e=vidEmbed(v);
+ if(e)return {kind:'video',src:v,embed:e};
+ return {kind:'image',src:v};
 }
 function mediaHtml(x){
  var m=mediaOf(x); if(!m)return '';
@@ -594,8 +595,8 @@ function wireReply(tid){
   if(document.getElementById('r-vid').value&&!embR)return bad(t('لينك الفيديو مش مفهوم. حط لينك يوتيوب أو فيميو.','That video link is not recognised. Use a YouTube or Vimeo link.'));
   var btn=document.getElementById('r-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Posting…');
   var fields={thread:fStr(tid),body:fStr(body||' '),who:fStr(who),created:fTs(Date.now())};
-  if(vidFile)fields.img=fStr('video|'+vidFile);
-  else if(vid)fields.img=fStr('video|'+document.getElementById('r-vid').value.trim());
+  if(vidFile)fields.img=fStr(vidFile);
+  else if(vid)fields.img=fStr(document.getElementById('r-vid').value.trim());
   else if(imgData)fields.img=fStr(imgData);
   if(parentId)fields.parent=fStr(parentId);
   post('posts',fields).then(function(){setName(who);location.reload()}).catch(function(err){
@@ -832,8 +833,8 @@ function renderNew(sid,subid){
   if(document.getElementById('n-vid').value&&!emb)return bad(t('لينك الفيديو مش مفهوم. حط لينك يوتيوب أو فيميو.','That video link is not recognised. Use a YouTube or Vimeo link.'));
   var btn=document.getElementById('n-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Publishing…');
   var fields={section:fStr(s.id),sub:fStr(document.getElementById('n-sub').value),title:fStr(title),body:fStr(body),who:fStr(who),created:fTs(Date.now())};
-  if(vidFile)fields.img=fStr('video|'+vidFile);
-  else if(vid)fields.img=fStr('video|'+document.getElementById('n-vid').value.trim());
+  if(vidFile)fields.img=fStr(vidFile);
+  else if(vid)fields.img=fStr(document.getElementById('n-vid').value.trim());
   else if(imgData)fields.img=fStr(imgData);
   post('threads',fields).then(function(){setName(who);THREADS=null;go('#/s/'+s.id+'/'+document.getElementById('n-sub').value)}).catch(function(err){
    btn.disabled=false;btn.textContent=t('انشر الموضوع','Publish thread');
