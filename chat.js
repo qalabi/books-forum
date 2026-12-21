@@ -9,11 +9,11 @@ var KHAYT='https://qalabi.github.io/khayt/';
 var RX=['👍','❤️','🔥','💡','✅'];
 var LS={name:'bf-name',uid:'bf-chat-uid',read:'bf-chat-read',lang:'bf-lang'};
 var ROOMS=[
- {id:'forum-general',ar:'العام',en:'General',ico:'💬',sec:''},
- {id:'forum-gaming',ar:'جيمنج',en:'Gaming',ico:'🎮',sec:'gaming'},
- {id:'forum-tech',ar:'تقنية',en:'Tech',ico:'💻',sec:'tech'},
- {id:'forum-money',ar:'فلوس وأعمال',en:'Money',ico:'📈',sec:'money'},
- {id:'forum-stories',ar:'قصص',en:'Stories',ico:'📖',sec:'stories'}
+ {id:'general',ar:'العام',en:'General',ico:'💬',sec:''},
+ {id:'gaming',ar:'جيمنج',en:'Gaming',ico:'🎮',sec:'gaming'},
+ {id:'tech',ar:'تقنية',en:'Tech',ico:'💻',sec:'tech'},
+ {id:'money',ar:'فلوس وأعمال',en:'Money',ico:'📈',sec:'money'},
+ {id:'stories',ar:'قصص',en:'Stories',ico:'📖',sec:'stories'}
 ];
 function lang(){try{return localStorage.getItem(LS.lang)==='en'?'en':'ar'}catch(e){return 'ar'}}
 function T(ar,en){return lang()==='en'?en:ar}
@@ -23,7 +23,7 @@ function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var UID=ls(LS.uid,''); if(!UID){UID='u-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);lss(LS.uid,UID)}
 var read={}; try{read=JSON.parse(ls(LS.read,'{}'))||{}}catch(e){read={}}
 
-var S={room:'forum-general',msgs:[],rx:{},open:false,topic:null,live:false,sb:null,sending:false,lastLen:0};
+var S={room:'general',msgs:[],rx:{},open:false,topic:null,live:false,sb:null,sending:false,lastLen:0};
 function auth(){ return window.KhaytAuth || null; }
 function me(){ var a=auth(); return a && a.user ? a.user : null; }
 function myName(){ var a=auth(); return a ? (a.displayName || (a.user && a.user.email ? a.user.email.split('@')[0] : 'عضو')) : 'عضو'; }
@@ -51,10 +51,10 @@ function rest(path,opt){
 
 /* ---------- rooms: كل قسم في المنتدى ليه غرفة في خيط ---------- */
 function ensureRooms(){
- return rest('khayt_rooms?select=id&id=like.forum-*').then(function(rows){
+ return rest('khayt_rooms?select=id').then(function(rows){
   var have={};(rows||[]).forEach(function(r){have[r.id]=1});
   var miss=ROOMS.filter(function(r){return !have[r.id]}).map(function(r,i){
-   return {id:r.id,name_ar:'المنتدى · '+r.ar,name_en:'Forum · '+r.en,icon:r.ico,position:100+i};
+   return {id:r.id,name_ar:r.ar,name_en:r.en,icon:r.ico,position:50+i};
   });
   if(!miss.length)return;
   return rest('khayt_rooms',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(miss)});
@@ -244,7 +244,7 @@ function build(){
   if(ev.target.id==='fchat-x')close();
   if(ev.target.id==='fchat-bell')askNotif();
   if(ev.target.id==='fchat-acc'){ var a=auth(); if(!a) return; if(a.user) a.profile(); else a.open('in'); }
-  if(ev.target.id==='fchat-khayt')window.open(KHAYT+(S.room.indexOf('forum-')===0?'':'')+'#room='+encodeURIComponent(S.room),'_blank','noopener');
+  if(ev.target.id==='fchat-khayt')window.open(KHAYT+'#room='+encodeURIComponent(S.room),'_blank','noopener');
   if(ev.target.id==='fchat-topic-x'){S.topic=null;renderTabs()}
 
   if(ev.target.id==='fchat-send')doSend();
