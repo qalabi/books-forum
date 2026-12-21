@@ -994,7 +994,7 @@ function myOwnedIds(){
 }
 function loadDeletedAll(){
  if(DELETED)return Promise.resolve(DELETED);
- return ntRest('khayt_deleted?select=post_id&limit=1000')
+ return fetch(SB.url+'/rest/v1/khayt_deleted?select=post_id&limit=1000',{headers:{'apikey':SB.key},cache:'no-store'})
   .then(function(r){return r.ok?r.json():[]}).then(function(rows){DELETED=(rows||[]).map(function(x){return String(x.post_id)});return DELETED}).catch(function(){return []});
 }
 function isDel(id){return !!(DELETED&&DELETED.indexOf(String(id))>=0)}
