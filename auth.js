@@ -229,7 +229,7 @@
     }).then(function () {
       S.client.auth.onAuthStateChange(function (_ev, sess) {
         S.session = sess || null;
-        loadProfile().then(fire);
+        loadProfile().then(function () { fire(); maybePromptLink(); });
       });
       fire();
       maybePromptLink();
