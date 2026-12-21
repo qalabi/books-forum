@@ -158,6 +158,7 @@
 
   function linkCard(fromSettings) {
     css();
+    close();   /* نقفل نافذة الدخول الأول عشان بطاقة الربط متبقاش تحتها */
     /* بطاقة مستقلة: مش بتستخدم نافذة الدخول، فمفيش حاجة تقدر تمسحها من تحتها */
     var b = document.getElementById('ka-link-back');
     if (!b) {
