@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أقسام المنتدى · منتدى الكتب</title>
 <meta name="theme-color" content="#12141a"><meta name="description" content="أقسام منتدى الكتب: جيمنج، تقنية، فلوس وأعمال، قصص. مواضيع مفتوحة للنقاش، صور، ولينكات فيديو تتعرض جوه الموضوع.">
-<link rel="stylesheet" href="restyle.css"><link rel="stylesheet" href="brand/identity.css?v=2"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="restyle.css"><link rel="stylesheet" href="chat.css?v=1"><link rel="stylesheet" href="brand/identity.css?v=2"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>:root{
   --ink:#12141a;--ink-2:#4d525c;--ink-3:#868c96;--canvas:#f6f6f3;--card:#fff;
   --line:#e3e3de;--line-2:#d3d3cd;--accent:#1f4fff;--accent-2:#123bd0;--soft:#eef1ff;
@@ -377,7 +377,7 @@ function renderMap(){
   '<div class="sec-grid" id="sec-grid"></div>'+
   '<div class="pinblock"><div class="t">'+esc(t('زي ديسكورد: غرف، ردود متداخلة، وتفاعلات','Discord-style: rooms, threaded replies, reactions'))+'</div>'+
    '<div class="body" style="font-size:14.5px">'+esc(t('كل قسم جواه غرف (#) زي قنوات ديسكورد، والرد على رد بيتداخل تحته، وكل موضوع وكل رد ليه تفاعلات محفوظة في قاعدة بيانات المنتدى.','Every section holds # rooms, a reply to a reply nests under it, and every thread and reply takes reactions saved in the forum database.'))+'</div>'+
-   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn ghost" href="#/members">'+esc(t('الأعضاء','Members'))+'</a><a class="btn ghost" href="#/live">'+esc(t('غرفة البث','Stream room'))+'</a></div></div>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="#/chat/general">💬 '+esc(t('الدردشة الحية','Live chat'))+'</a><a class="btn ghost" href="#/members">'+esc(t('الأعضاء','Members'))+'</a><a class="btn ghost" href="#/live">'+esc(t('غرفة البث','Stream room'))+'</a></div></div>'+
   '<div class="honest"><b>'+esc(t('اللي لسه مش موجود، ومش هنزّقه','What is not here, and will not be faked'))+'</b><div style="margin-top:6px">'+esc(t('حسابات مشتركة، حضور مباشر (نقطة خضرا)، رسائل خاصة، وصوت — الأربعة دول محتاجين سيرفر مش استضافة ثابتة. مفيش ولا واحدة منهم ظاهرة على الصفحة بشكل مزيف.','Shared accounts, live presence (a green dot), direct messages and voice all need a server, not static hosting. None of them is shown here as if it worked.'))+'</div></div>'+
   '<footer><span>'+esc(t('منتدى الكتب','Books forum'))+'</span><span>·</span><a href="index.html">'+esc(t('صفحة القراءة والاقتباسات','Reading & quotes page'))+'</a></footer>';
 
@@ -418,7 +418,7 @@ function rail(activeSec,activeSub){
      return '<a class="rail-sub '+(s.id===activeSec&&sub.id===activeSub?'on':'')+'" href="#/s/'+s.id+'/'+sub.id+'"># '+esc(LANG==='en'?sub.en:sub.ar)+'</a>';
     }).join('');
   }).join('')+
-  '<div class="rail-foot"><a href="#/live">🔴 '+esc(t('البث المباشر','Live'))+'</a><a href="#/members">👥 '+esc(t('الأعضاء','Members'))+'</a></div></aside>';
+  '<div class="rail-foot"><a href="#/chat/'+(activeSec||'general')+'">💬 '+esc(t('الدردشة الحية','Live chat'))+'</a><a href="#/live">🔴 '+esc(t('البث المباشر','Live'))+'</a><a href="#/members">👥 '+esc(t('الأعضاء','Members'))+'</a></div></aside>';
 }
 function replyNode(p,ps,rxs,depth){
  var kids=ps.filter(function(q){return q.parent===p.id});
@@ -441,6 +441,7 @@ function renderSection(sid,subid){
  var head='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/s/'+s.id+'">'+esc(secName(s))+'</a>'+(subid?' / <span>'+esc(subName(s,subid))+'</span>':'')+'</div>';
  var body=head+'<div class="list-head"><h2>'+esc(subid?subName(s,subid):secName(s))+'</h2>'+
   '<a class="btn" href="#/new/'+s.id+(subid?'/'+subid:'')+'">'+esc(t('موضوع جديد','New thread'))+'</a>'+
+  '<a class="btn ghost" href="#/chat/'+s.id+'">💬 '+esc(t('الدردشة الحية','Live chat'))+'</a>'+
   (s.id==='gaming'&&subid==='streams'?'<a class="btn ghost" href="#/live">'+esc(t('غرفة البث','Stream room'))+'</a>':'')+'</div>'+
   '<div class="sub-list" style="margin:6px 0 4px"><a href="#/s/'+s.id+'"'+(subid?'':' style="border-color:var(--ink)"')+'>'+esc(t('الكل','All'))+'</a>'+
   s.subs.map(function(x){return '<a href="#/s/'+s.id+'/'+x.id+'"'+(x.id===subid?' style="border-color:var(--ink)"':'')+'>'+esc(LANG==='en'?x.en:x.ar)+'</a>'}).join('')+'</div>'+
@@ -480,6 +481,7 @@ function renderThread(id){
   var body='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/s/'+th.section+'">'+esc(s?secName(s):th.section)+'</a>'+(th.sub?' / <a href="#/s/'+th.section+'/'+th.sub+'">'+esc(subName(s,th.sub))+'</a>':'')+'</div>'+
    '<article class="thread"><h1>'+esc(th.title)+'</h1>'+
    '<div class="meta"><span class="av" style="width:22px;height:22px;font-size:11px;background:'+avColor(th.who)+'">'+esc(initials(th.who))+'</span><a href="#/m/'+encodeURIComponent(th.who)+'" style="color:var(--ink-2);font-weight:700">'+esc(th.who)+'</a><span>'+esc(when(th.at))+'</span><span>·</span><span>'+esc(t(ps.length+' رد',''+ps.length+' replies'))+'</span></div>'+
+   '<div style="margin:10px 0 4px"><a class="btn ghost" href="#/chat/'+th.section+'/'+esc(id)+'">💬 '+esc(t('نقاش حي عن الموضوع','Live chat about this thread'))+'</a></div>'+
    '<div class="body">'+esc(th.body)+'</div>'+
    (th.img?'<figure class="timg"><img src="'+esc(th.img)+'" alt="'+esc(t('صورة في الموضوع','Image in the thread'))+'" loading="lazy"></figure>':'')+
    (vid?'<div class="vid-card" id="vidbox"><button type="button" class="vid-poster" id="playbtn" aria-label="'+esc(t('شغّل الفيديو','Play video'))+'"><img src="https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg" alt=""><span class="play"></span></button></div><div class="vid-note">'+esc(t('الفيديو من يوتيوب وبيتشغّل هنا.','The video is from YouTube and plays here.'))+' <a href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">YouTube</a></div>':'')+
@@ -703,6 +705,7 @@ function renderNew(sid,subid){
 }
 
 /* ---------- router + lang ---------- */
+function withChat(fn){if(window.ForumChat)return fn();var n=0;var iv=setInterval(function(){if(window.ForumChat){clearInterval(iv);fn()}else if(++n>60)clearInterval(iv)},50)}
 function route(){
  var h=location.hash.replace(/^#\/?/,''),p=h.split('/').filter(Boolean);
  window.scrollTo(0,0);
@@ -712,6 +715,14 @@ function route(){
  else if(p[0]==='members')renderMembers();
  else if(p[0]==='m'&&p[1])renderMember(p[1]);
  else if(p[0]==='live')renderLive();
+ else if(p[0]==='chat'){
+  var cs=sec(p[1])?p[1]:'general', ct=p[2]||'';
+  if(sec(cs))renderSection(cs,''); else renderMap();
+  var rid='forum-'+cs;
+  var openChat=function(topic){withChat(function(){ForumChat.open(rid,topic)})};
+  if(ct)getThread(ct).then(function(th){openChat(th?{id:th.id,title:th.title}:null)}).catch(function(){openChat(null)});
+  else openChat(null);
+ }
  else renderMap();
 }
 function applyLang(){
@@ -730,4 +741,5 @@ window.addEventListener('hashchange',route);
 applyLang();route();
 })();
 </script>
+<script src="chat.js?v=1" defer></script>
 </body></html>
