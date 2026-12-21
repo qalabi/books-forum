@@ -327,7 +327,7 @@ function getPostsAll(){
  var body={structuredQuery:{from:[{collectionId:'posts'}],limit:500,select:{fields:[{fieldPath:'who'},{fieldPath:'thread'},{fieldPath:'created'}]}}};
  return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
-  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var d=x.document;if(!d)return;var f=d.fields||{};out.push({who:sv(f,'who')||'عضو',thread:sv(f,'thread'),at:Date.parse(sv(f,'created'))||0})});return out});
+  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var d=x.document;if(!d)return;var f=d.fields||{};out.push({id:docId(d.name),who:sv(f,'who')||'عضو',thread:sv(f,'thread'),at:Date.parse(sv(f,'created'))||0})});return out});
 }
 function rxBar(tid,target,all){
  var mine=rxMine(),by={};
