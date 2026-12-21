@@ -73,6 +73,7 @@
       + '<div class="ka-or">' + esc(L('أو', 'or')) + '</div>'
       + '<button class="ka-gg" type="button" id="ka-google"><span style="font-weight:800">G</span> ' + esc(L('سجّل بجوجل', 'Continue with Google')) + '</button>'
       + '<div class="ka-msg' + (msg && msg.ok ? ' ok' : '') + '" id="ka-msg">' + esc(msg ? msg.text : '') + '</div>'
+      + (isUp ? '<div class="ka-note">' + esc(L('هنبعتلك رسالة تأكيد على بريدك — لازم تفتحها وتأكّد الإيميل قبل أول دخول.', 'We will email you a confirmation link — open it and confirm before your first sign-in.')) + '</div>' : '')
       + '<div class="ka-note">' + esc(L('القراية مفتوحة للجميع. الكتابة والتفاعل بحساب.', 'Reading is open to everyone. Writing and reactions need an account.')) + '</div>'
       + '</div>';
 

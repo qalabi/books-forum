@@ -498,7 +498,8 @@ function replyNode(p,ps,rxs,depth){
   '<div class="body">'+esc(p.body)+'</div>'+
   mediaHtml(p)+
   rxBar(p.thread,p.id,rxs)+
-  '<div class="ract"><button type="button" data-reply="'+esc(p.id)+'" data-reply-who="'+esc(p.who)+'">'+esc(t('رد','Reply'))+'</button></div>'+
+  '<div class="ract"><button type="button" data-reply="'+esc(p.id)+'" data-reply-who="'+esc(p.who)+'">'+esc(t('رد','Reply'))+'</button>'+
+   (MINE.indexOf(String(p.id))>=0?'<button type="button" data-del="'+esc(p.id)+'" data-del-what="'+esc(t('الرد ده','this reply'))+'">'+esc(t('امسح','Delete'))+'</button>':'')+'</div>'+
   (kids.length?'<div class="kids">'+kids.map(function(k){return replyNode(k,ps,rxs,depth+1)}).join('')+'</div>':'')+
   '</div></div>';
  return h;
@@ -518,7 +519,7 @@ function renderSection(sid,subid){
   '<div id="pins"></div><div class="threads" id="list"></div>';
  app.innerHTML='<div class="layout">'+rail(sid,subid)+'<div>'+body+'</div></div>';
  loadThreads().then(function(list){
-  var rows=list.filter(function(x){return x.section===sid&&(!subid||x.sub===subid)});
+  var rows=list.filter(function(x){return x.section===sid&&(!subid||x.sub===subid)&&!isDel('thread:'+x.id)});
   var team=rows.filter(function(x){return x.who==='فريق المنتدى'}).slice(0,4);
   var pins=document.getElementById('pins');
   if(pins&&team.length){
@@ -542,9 +543,10 @@ function renderSection(sid,subid){
 
 function renderThread(id){
  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / …</div><div class="thread"><p class="hint">'+esc(t('بيتحمّل…','Loading…'))+'</p></div>';
- Promise.all([getThread(id),getPosts(id),getReactions(id).catch(function(){return []}),loadThreads().catch(function(){return []})]).then(function(res){
-  var th=res[0],ps=res[1],rxs=res[2];
+ Promise.all([getThread(id),getPosts(id),getReactions(id).catch(function(){return []}),loadThreads().catch(function(){return []}),myOwnedIds().catch(function(){return []}),loadDeletedAll().catch(function(){return []})]).then(function(res){
+  var th=res[0],ps=(res[1]||[]).filter(function(p){return !isDel(p.id)}),rxs=res[2];
   if(!th){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty">'+esc(t('الموضوع مش موجود.','Thread not found.'))+'</div>';return}
+  if(isDel('thread:'+id)){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty"><b>'+esc(t('الموضوع ده اتمسح.','This thread was deleted.'))+'</b>'+esc(t('صاحبه مسحه، ومش بيظهر تاني.','Its author deleted it, so it no longer shows.'))+'</div>';return}
   var s=sec(th.section);
   var vid=ytId(th.vid);
   var roots=ps.filter(function(p){return !p.parent||!ps.filter(function(q){return q.id===p.parent}).length});
@@ -555,6 +557,7 @@ function renderThread(id){
    '<div class="body">'+esc(th.body)+'</div>'+
    mediaHtml(th)+
    rxBar(id,id,rxs)+
+   (MINE.indexOf('thread:'+id)>=0?'<div style="margin-top:10px"><button type="button" class="btn ghost" data-del="thread:'+esc(id)+'" data-del-what="'+esc(t('الموضوع ده','this thread'))+'">'+esc(t('امسح الموضوع','Delete thread'))+'</button></div>':'')+
    '</article>'+
    '<div class="replies" id="replies">'+(roots.length?roots.map(function(p){return replyNode(p,ps,rxs,0)}).join(''):'<div class="empty"><b>'+esc(t('مفيش ردود لسه','No replies yet'))+'</b>'+esc(t('كون أول واحد يرد، وسؤالك أو ملاحظتك بتفتح النقاش.','Be the first to reply; a question or a note opens the discussion.'))+'</div>')+'</div>'+
    replyForm(id,ps.length);
@@ -980,6 +983,43 @@ function notifyReply(o){
  return ntRest('khayt_notices',JSON.stringify([{thread_id:String(o.threadId||''),thread_title:String(o.threadTitle||'').slice(0,140),parent_id:String(o.parentKey),to_name:String(o.toName||''),from_name:khaytName()||'',from_uid:a.session.user.id,excerpt:String(o.excerpt||'').slice(0,160)}]))
   .then(function(r){return r.ok}).catch(function(){return false});
 }
+/* ---------- مسح منشور: بيتحقق من الملكية في القاعدة، مش من الاسم ---------- */
+var MINE=[], DELETED=null;
+function myOwnedIds(){
+ if(!ntAuth()||!ntUid())return Promise.resolve([]);
+ return ntRest('khayt_post_owners?select=post_id&user_id=eq.'+encodeURIComponent(ntUid())+'&limit=300')
+  .then(function(r){return r.ok?r.json():[]}).then(function(rows){MINE=(rows||[]).map(function(o){return String(o.post_id)});return MINE}).catch(function(){return []});
+}
+function loadDeletedAll(){
+ if(DELETED)return Promise.resolve(DELETED);
+ return ntRest('khayt_deleted?select=post_id&limit=1000')
+  .then(function(r){return r.ok?r.json():[]}).then(function(rows){DELETED=(rows||[]).map(function(x){return String(x.post_id)});return DELETED}).catch(function(){return []});
+}
+function isDel(id){return !!(DELETED&&DELETED.indexOf(String(id))>=0)}
+function deleteMine(key,what){
+ if(!ntAuth())return Promise.resolve(false);
+ var q=t('تمسح '+what+'؟ مش هيرجع.','Delete '+what+'? This cannot be undone.');
+ if(!window.confirm(q))return Promise.resolve(false);
+ return ntRest('khayt_deleted?on_conflict=post_id',JSON.stringify([{post_id:String(key),user_id:ntUid()}]),{'Prefer':'resolution=ignore-duplicates,return=minimal'})
+  .then(function(r){
+   if(!r.ok)return false;
+   DELETED=null;loadDeletedAll();
+   return true;
+  }).catch(function(){return false});
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('[data-del]');
+ if(!b)return;
+ e.preventDefault();
+ var key=b.getAttribute('data-del');
+ var what=b.getAttribute('data-del-what')||t('المنشور','this post');
+ b.disabled=true;
+ deleteMine(key,what).then(function(ok){
+  if(ok){location.reload()}
+  else{b.disabled=false;alert(t('مش قادرين نمسحه دلوقتي.','Could not delete it right now.'))}
+ });
+});
+
 function ntRender(rows){
  var bell=document.getElementById('nt-bell'),cnt=document.getElementById('nt-count'),panel=document.getElementById('nt-panel');
  if(!bell||!panel)return;
@@ -1024,8 +1064,9 @@ function ntStart(){
   document.addEventListener('click',function(e){if(!panel.hidden&&!panel.contains(e.target)&&!bell.contains(e.target))panel.hidden=true});
   panel.addEventListener('click',function(e){var it=e.target.closest&&e.target.closest('[data-nt]');if(it){ntSetSeen(it.getAttribute('data-nt'));panel.hidden=true}});
  }
- if(a.init)a.init().then(function(){return claimMyOldPosts()}).then(ntLoad).catch(function(){});
- if(a.onChange)a.onChange(function(){claimMyOldPosts().then(ntLoad)});
+ if(a.init)a.init().then(function(){return claimMyOldPosts()}).then(function(){return loadDeletedAll()}).then(function(){route()}).then(ntLoad).catch(function(){});
+ if(a.onChange)a.onChange(function(){claimMyOldPosts().then(function(){return myOwnedIds()}).then(ntLoad)});
+ loadDeletedAll().then(function(){route()});
  ntLoad();
 }
 
@@ -1070,6 +1111,6 @@ applyLang();route();
 (function(){var n=0,iv=setInterval(function(){if(window.KhaytAuth){clearInterval(iv);ntStart()}else if(++n>120)clearInterval(iv)},100)})();
 })();
 </script>
-<script src="auth.js?v=8" defer></script>
+<script src="auth.js?v=9" defer></script>
 <script src="chat.js?v=3" defer></script>
 </body></html>
