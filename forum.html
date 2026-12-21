@@ -265,7 +265,7 @@ function sv(f,k){var x=f&&f[k];if(!x)return '';if(x.stringValue!==undefined)retu
 function docId(name){return String(name||'').split('/').pop()}
 function fromThread(d){var f=(d&&d.fields)||{};var ti=sv(f,'title');if(!ti)return null;
  return {id:docId(d.name),section:sv(f,'section'),sub:sv(f,'sub'),title:ti,body:sv(f,'body'),who:sv(f,'who')||'عضو',
-  at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid'),vfile:sv(f,'vfile')}}
+  at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid'),vfile:sv(f,'vfile'),body:sv(f,'body')}}
 function fromPost(d){var f=(d&&d.fields)||{};var b=sv(f,'body');if(!b&&!sv(f,'img'))return null;
  return {id:docId(d.name),thread:sv(f,'thread'),body:b,who:sv(f,'who')||'عضو',at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid'),vfile:sv(f,'vfile'),parent:sv(f,'parent')}}
 
@@ -273,7 +273,7 @@ var THREADS=null, THREADS_AT=0, POSTS_TOTAL=null;
 function loadThreads(force){
  if(THREADS&&!force&&Date.now()-THREADS_AT<60000)return Promise.resolve(THREADS);
  var body={structuredQuery:{from:[{collectionId:'threads'}],limit:300,
-   select:{fields:[{fieldPath:'section'},{fieldPath:'sub'},{fieldPath:'title'},{fieldPath:'who'},{fieldPath:'created'},{fieldPath:'vid'},{fieldPath:'vfile'},{fieldPath:'img'}]}}};
+   select:{fields:[{fieldPath:'section'},{fieldPath:'sub'},{fieldPath:'title'},{fieldPath:'who'},{fieldPath:'created'},{fieldPath:'vid'},{fieldPath:'vfile'},{fieldPath:'img'},{fieldPath:'body'}]}}};
  return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
   .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var th=fromThread(x.document);if(th)out.push(th)});
@@ -496,6 +496,7 @@ function renderSection(sid,subid){
   '<a class="btn" href="#/new/'+s.id+(subid?'/'+subid:'')+'">'+esc(t('موضوع جديد','New thread'))+'</a>'+
   '<a class="btn ghost" href="#/chat/'+s.id+'">💬 '+esc(t('الدردشة الحية','Live chat'))+'</a>'+
   '<a class="btn ghost" href="#/video/'+s.id+'">▶ '+esc(t('فيديو','Video'))+'</a>'+
+  '<a class="btn ghost" href="#/search/">🔎 '+esc(t('بحث','Search'))+'</a>'+
   (s.id==='gaming'&&subid==='streams'?'<a class="btn ghost" href="#/live">'+esc(t('غرفة البث','Stream room'))+'</a>':'')+'</div>'+
   '<div class="sub-list" style="margin:6px 0 4px"><a href="#/s/'+s.id+'"'+(subid?'':' style="border-color:var(--ink)"')+'>'+esc(t('الكل','All'))+'</a>'+
   s.subs.map(function(x){return '<a href="#/s/'+s.id+'/'+x.id+'"'+(x.id===subid?' style="border-color:var(--ink)"':'')+'>'+esc(LANG==='en'?x.en:x.ar)+'</a>'}).join('')+'</div>'+
@@ -843,6 +844,39 @@ function renderNew(sid,subid){
  });
 }
 
+function renderSearch(q){
+ var term=String(q||'').trim();
+ app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <span>'+esc(t('بحث','Search'))+'</span></div>'+
+  '<div class="list-head"><h2>🔎 '+esc(t('بحث في المواضيع','Search threads'))+'</h2></div>'+
+  '<form class="form" id="sform" role="search" novalidate><label class="field"><span>'+esc(t('كلمة البحث','Search word'))+'</span>'+
+  '<input id="sq" type="search" autocomplete="off" value="'+esc(term)+'" placeholder="'+esc(t('مثال: ماينكرافت، فواتير، مذاكرة','e.g. Minecraft, invoices, study'))+'"></label></form>'+
+  '<div id="sres"></div>';
+ var inp=document.getElementById('sq');
+ function run(){
+  var v=inp.value.trim();
+  if(v!==term){ term=v; try{ history.replaceState(null,'','#/search/'+encodeURIComponent(v)); }catch(e){} }
+  var host=document.getElementById('sres');
+  if(!v){ host.innerHTML='<div class="empty">'+esc(t('اكتب كلمة، وندوّر في عناوين المواضيع ونصوصها.','Type a word; we search thread titles and bodies.'))+'</div>'; return; }
+  host.innerHTML='<div class="empty">'+esc(t('بيدوّر…','Searching…'))+'</div>';
+  loadThreads().then(function(list){
+   var nv=v.toLowerCase();
+   var rows=list.filter(function(x){ return ((x.title||'')+' '+(x.body||'')).toLowerCase().indexOf(nv)>=0; });
+   if(!rows.length){
+    host.innerHTML='<div class="empty"><b>'+esc(t('مفيش موضوع فيه الكلمة دي','No thread contains that word'))+'</b>'+esc(t('جرّب كلمة أقصر، أو شوف الأقسام.','Try a shorter word, or browse the sections.'))+'</div>';
+    return;
+   }
+   host.innerHTML='<div class="threads">'+rows.map(function(x){
+    var sx=sec(x.section);
+    return '<div class="trow"><div class="txt"><h3><a href="#/t/'+x.id+'">'+esc(x.title)+'</a></h3>'+
+     '<div class="m"><span>'+esc(sx?secName(sx):x.section)+'</span><span>·</span><b>'+esc(x.who)+'</b><span>·</span><span>'+esc(when(x.at))+'</span></div></div></div>';
+   }).join('')+'</div>';
+  }).catch(function(){ host.innerHTML='<div class="empty">'+esc(t('مش قادرين ندوّر دلوقتي','Cannot search right now'))+'</div>'; });
+ }
+ inp.addEventListener('input',function(){ clearTimeout(inp._t); inp._t=setTimeout(run,220); });
+ document.getElementById('sform').addEventListener('submit',function(e){ e.preventDefault(); run(); });
+ run();
+}
+
 function renderVideos(sid){
  var s=sid?sec(sid):null;
  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <span>'+esc(t('فيديو','Video'))+'</span></div>'+
@@ -875,6 +909,7 @@ function route(){
  else if(p[0]==='t'&&p[1])renderThread(p[1]);
  else if(p[0]==='new'&&p[1])renderNew(p[1],p[2]||'');
  else if(p[0]==='video')renderVideos(p[1]||'');
+ else if(p[0]==='search')renderSearch(decodeURIComponent(p.slice(1).join('/')));
  else if(p[0]==='members')renderMembers();
  else if(p[0]==='m'&&p[1])renderMember(p[1]);
  else if(p[0]==='live')renderLive();
