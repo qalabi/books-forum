@@ -273,7 +273,7 @@ var THREADS=null, THREADS_AT=0, POSTS_TOTAL=null;
 function loadThreads(force){
  if(THREADS&&!force&&Date.now()-THREADS_AT<60000)return Promise.resolve(THREADS);
  var body={structuredQuery:{from:[{collectionId:'threads'}],limit:300,
-   select:{fields:[{fieldPath:'section'},{fieldPath:'sub'},{fieldPath:'title'},{fieldPath:'who'},{fieldPath:'created'},{fieldPath:'vid'},{fieldPath:'vfile'}]}}};
+   select:{fields:[{fieldPath:'section'},{fieldPath:'sub'},{fieldPath:'title'},{fieldPath:'who'},{fieldPath:'created'},{fieldPath:'vid'},{fieldPath:'vfile'},{fieldPath:'img'}]}}};
  return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
   .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var th=fromThread(x.document);if(th)out.push(th)});
