@@ -453,6 +453,7 @@ function renderMap(){
 
  var grid=document.getElementById('sec-grid');
  loadThreads().then(function(list){
+  list=(list||[]).filter(function(x){return !isDel('thread:'+x.id)});
   var counts={},perSub={};
   list.forEach(function(x){counts[x.section]=(counts[x.section]||0)+1;var k=x.section+'/'+x.sub;perSub[k]=(perSub[k]||0)+1});
   document.getElementById('m-threads').textContent=t(list.length+' موضوع',''+list.length+' threads');
@@ -754,7 +755,7 @@ function badgesFor(m,minAt){
 }
 function membersData(){
  return Promise.all([loadThreads(),getPostsAll().catch(function(){return []})]).then(function(res){
-  var threads=res[0],posts=res[1],map={};
+  var threads=(res[0]||[]).filter(function(x){return !isDel('thread:'+x.id)}),posts=(res[1]||[]).filter(function(p){return !isDel(p.id)}),map={};
   function get(n){n=n||'عضو';if(!map[n])map[n]={who:n,threads:0,replies:0,first:0,last:0};return map[n]}
   threads.forEach(function(x){var m=get(x.who);m.threads++;m.first=m.first?Math.min(m.first,x.at):x.at;m.last=Math.max(m.last,x.at)});
   posts.forEach(function(p){var m=get(p.who);m.replies++;m.first=m.first?Math.min(m.first,p.at):p.at;m.last=Math.max(m.last,p.at)});
