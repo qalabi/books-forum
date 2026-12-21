@@ -162,12 +162,12 @@
     var b = document.getElementById('ka-link-back');
     if (!b) {
       b = document.createElement('div'); b.className = 'ka-back'; b.id = 'ka-link-back';
-      b.innerHTML = '<div class="ka-card" role="dialog" aria-modal="true" id="ka-card"></div>';
+      b.innerHTML = '<div class="ka-card" role="dialog" aria-modal="true" id="ka-linkcard"></div>';
       b.addEventListener('click', function (e) { if (e.target === b) b.hidden = true; });
       document.body.appendChild(b);
     }
     b.hidden = false;
-    var card = document.getElementById('ka-card');
+    var card = document.getElementById('ka-linkcard');
     var email = (S.session && S.session.user && S.session.user.email) || '';
     card.innerHTML = '<div class="ka-hd"><b>' + esc(L('اربط حسابك بمجموعة مسار', 'Link your Masar account')) + '</b><button class="ka-x" type="button" aria-label="×">✕</button></div>'
       + '<div class="ka-bd" id="ka-link-wrap">'
