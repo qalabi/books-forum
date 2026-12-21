@@ -122,7 +122,7 @@
         return;
       }
       say(L('تمام.', 'Done.'), true);
-      setTimeout(function () { close(); maybePromptLink(); }, 400);
+      setTimeout(function () { close(); afterAuthLink(); }, 300);
     }).catch(function (e) { btn.disabled = false; say(errText(e)); });
   }
 
@@ -149,11 +149,33 @@
   function linkState() { try { return localStorage.getItem(LINK_KEY) || ''; } catch (e) { return ''; } }
   function setLinkState(v) { try { localStorage.setItem(LINK_KEY, v); } catch (e) {} }
 
-  function maybePromptLink() {
+  /* بعد الدخول: نستنى نافذة الدخول تقفل الأول، وبعدين نعرض البطاقة.
+     المنتدى بيعيد رسم النافذة بعد تغيّر حالة الحساب، فمفيش مؤقت زمني ثابت بيعتمد عليه. */
+  function authOpen() { var b = document.getElementById('ka-back'); return !!(b && !b.hidden); }
+
+  function afterAuthLink() {
     if (!S.session || !S.session.user || !S.session.user.email) return;
     if (linkState()) return;
     if (document.getElementById('ka-link-wrap')) return;
-    setTimeout(function () { linkCard(false); }, 800);
+    if (S.linkBusy) return;
+    S.linkBusy = true;
+    var n = 0;
+    (function tick() {
+      if (document.getElementById('ka-link-wrap')) { S.linkBusy = false; return; }
+      if (!authOpen()) { S.linkBusy = false; linkCard(false); return; }
+      if (n++ >= 6) {   /* ~1.5 ثانية ولو النافذة لسه مفتوحة، نقفلها بنفسنا ونعرض البطاقة */
+        close();
+        setTimeout(function () { S.linkBusy = false; linkCard(false); }, 200);
+        return;
+      }
+      setTimeout(tick, 250);
+    })();
+  }
+
+  function maybePromptLink() {
+    if (!S.session || !S.session.user || !S.session.user.email) return;
+    if (linkState()) return;
+    afterAuthLink();
   }
 
   function linkCard(fromSettings) {
@@ -237,9 +259,9 @@
       S.session = (r && r.data) ? r.data.session : null;
       return loadProfile();
     }).then(function () {
-      S.client.auth.onAuthStateChange(function (_ev, sess) {
+      S.client.auth.onAuthStateChange(function (ev, sess) {
         S.session = sess || null;
-        loadProfile().then(function () { fire(); maybePromptLink(); });
+        loadProfile().then(function () { fire(); if (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION') maybePromptLink(); });
       });
       fire();
       maybePromptLink();
