@@ -35,6 +35,7 @@
 .fchat-mb{min-width:0}
 .fchat-who{display:flex;align-items:baseline;gap:7px;font-size:12px;color:var(--ink-3,#868c96)}
 .fchat-who b{font-size:13px;color:var(--ink,#12141a)}
+.fchat-who .gst{font-size:10px;font-weight:700;color:var(--ink-3,#868c96);border:1px solid var(--line-2,#d3d3cd);border-radius:999px;padding:0 6px}
 .fchat-body{font-size:14.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:1px;color:var(--ink,#12141a)}
 .fchat-body .ref{display:block;color:var(--ink-3,#868c96);font-size:13px;border-inline-start:2px solid var(--line-2,#d3d3cd);padding-inline-start:7px;margin-bottom:3px}
 .fchat-rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}

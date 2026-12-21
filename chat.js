@@ -24,6 +24,9 @@ var UID=ls(LS.uid,''); if(!UID){UID='u-'+Math.random().toString(36).slice(2,10)+
 var read={}; try{read=JSON.parse(ls(LS.read,'{}'))||{}}catch(e){read={}}
 
 var S={room:'forum-general',msgs:[],rx:{},open:false,topic:null,live:false,sb:null,sending:false,lastLen:0};
+function auth(){ return window.KhaytAuth || null; }
+function me(){ var a=auth(); return a && a.user ? a.user : null; }
+function myName(){ var a=auth(); return a ? (a.displayName || (a.user && a.user.email ? a.user.email.split('@')[0] : 'عضو')) : 'عضو'; }
 var AV=['#1F2B49','#2BA59A','#B4763A','#5B5BD6','#2E7D5B','#A2436B','#3C6E9E'];
 function avColor(n){var s=0;String(n||'?').split('').forEach(function(c){s+=c.codePointAt(0)});return AV[s%AV.length]}
 function initial(n){return (String(n||'?').trim()[0]||'?').toUpperCase()}
@@ -81,12 +84,12 @@ function loadRx(){
 }
 function send(text){
  var body=String(text||'').trim();
- var nm=ls(LS.name,'');
- if(!body||!nm||S.sending)return;
+ var u=me();
+ if(!body||!u||S.sending)return;
  S.sending=true;updateComposer();
  var full=(S.topic?'↳ '+S.topic.title+'\n':'')+body;
  rest('khayt_messages',{method:'POST',headers:{'Prefer':'return=representation'},
-  body:JSON.stringify({room:S.room,author:nm,author_id:UID,body:full,parent_id:null})})
+  body:JSON.stringify({room:S.room,author:myName(),author_id:u.id,user_id:u.id,body:full,parent_id:null})})
  .then(function(rows){
   S.sending=false;updateComposer();
   var row=rows&&rows[0];
@@ -99,16 +102,19 @@ function send(text){
  });
 }
 function toggleRx(id,emoji){
+ var a=auth(); if(!a||!a.require()) return;
+ var u=me(); if(!u) return;
  var list=S.rx[id]||[];
- var mine=list.filter(function(r){return r.emoji===emoji&&r.actor_id===UID})[0];
+ var mine=list.filter(function(r){return r.emoji===emoji&&r.actor_id===u.id})[0];
  var p=mine
-  ? rest('khayt_reactions?message_id=eq.'+id+'&emoji=eq.'+encodeURIComponent(emoji)+'&actor_id=eq.'+encodeURIComponent(UID),{method:'DELETE'})
-  : rest('khayt_reactions',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({message_id:id,emoji:emoji,actor_id:UID})});
+  ? rest('khayt_reactions?message_id=eq.'+id+'&emoji=eq.'+encodeURIComponent(emoji)+'&actor_id=eq.'+encodeURIComponent(u.id),{method:'DELETE'})
+  : rest('khayt_reactions',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({message_id:id,emoji:emoji,actor_id:u.id,user_id:u.id})});
  p.then(loadRx).then(render).catch(function(){});
 }
 
 /* ---------- notifications + unread ---------- */
 function maybeNotify(m){
+ if(!me())return;
  var unreadRoom=m.room!==S.room||document.hidden||!S.open;
  if(unreadRoom){read[m.room]=(read[m.room]||0)+1;lss(LS.read,JSON.stringify(read));renderTabs()}
  if(!unreadRoom)return;
@@ -146,7 +152,7 @@ function fmtDay(iso){
 }
 function rxBar(m){
  var list=S.rx[m.id]||[],counts={},mine={};
- list.forEach(function(r){counts[r.emoji]=(counts[r.emoji]||0)+1;if(r.actor_id===UID)mine[r.emoji]=1});
+ var uid=(me()||{}).id; list.forEach(function(r){counts[r.emoji]=(counts[r.emoji]||0)+1;if(uid&&r.actor_id===uid)mine[r.emoji]=1});
  return '<div class="fchat-rx">'+RX.map(function(e){
   return '<button type="button" data-rx="'+m.id+'" data-emoji="'+e+'" class="'+(mine[e]?'on':'')+'">'+e+(counts[e]?' '+counts[e]:'')+'</button>';
  }).join('')+'</div>';
@@ -171,7 +177,7 @@ function renderStream(){
   var d=fmtDay(m.created_at);
   if(d!==day){html+='<div class="fchat-day">'+esc(d)+'</div>';day=d}
   html+='<div class="fchat-msg'+(rep?' rep':'')+'"><div class="fchat-av" style="background:'+avColor(m.author)+'">'+esc(initial(m.author))+'</div>'+
-   '<div class="fchat-mb"><div class="fchat-who"><b>'+esc(m.author)+'</b><time>'+esc(fmtTime(m.created_at))+'</time></div>'+
+   '<div class="fchat-mb"><div class="fchat-who"><b>'+esc(m.author)+'</b>'+(m.is_guest?'<span class="gst">'+esc(T('ضيف','guest'))+'</span>':'')+'<time>'+esc(fmtTime(m.created_at))+'</time></div>'+
    '<div class="fchat-body">'+bodyHtml(m.body)+'</div>'+rxBar(m)+'</div></div>';
  }
  roots.forEach(function(m){one(m,false);(kids[m.id]||[]).forEach(function(k){one(k,true)})});
@@ -197,12 +203,11 @@ function renderTabs(){
 }
 function render(){renderTabs();renderStream();updateComposer()}
 function updateComposer(){
- var btn=document.getElementById('fchat-send');if(btn){btn.disabled=S.sending;btn.textContent=S.sending?T('بيبعت…','Sending…'):T('إرسال','Send')}
- var nm=ls(LS.name,'');
- var box=document.getElementById('fchat-namebox');
- if(box)box.hidden=!!nm;
- var hint=document.getElementById('fchat-hint');
- if(hint)hint.textContent=nm?T('بتكتب باسم '+nm+' — تقدر تغيّره من الاسم تحت.','Writing as '+nm+' — you can change the name below.'):T('القراية للكل. الكتابة باسم تكتبه — مفيش تسجيل دخول.','Reading is open to all. Writing needs a name you type — no sign-in.');
+ var signed=!!me();
+ var btn=document.getElementById('fchat-send');
+ if(btn){btn.disabled=S.sending||!signed;btn.textContent=S.sending?T('بيبعت…','Sending…'):(signed?T('إرسال','Send'):T('سجّل دخولك','Sign in'))}
+ var note=document.getElementById('fchat-note');
+ if(note&&!S.sending)note.textContent=signed?T('بتكتب باسم '+myName()+'.','Writing as '+myName()+'.'):T('القراية مفتوحة للكل. عشان تكتب، سجّل دخولك بحساب.','Reading is open to all. Sign in with an account to write.');
 }
 
 /* ---------- shell ---------- */
@@ -219,13 +224,12 @@ function build(){
  p.setAttribute('aria-label',T('الدردشة الحية','Live chat'));
  p.innerHTML=
   '<div class="fchat-hd"><div class="fchat-tabs" id="fchat-tabs"></div>'+
-   '<div class="fchat-tools"><button type="button" id="fchat-bell" title="'+esc(T('إشعارات المتصفح','Browser notifications'))+'">🔔</button>'+
+   '<div class="fchat-tools"><button type="button" id="fchat-acc" title="'+esc(T('حسابي','My account'))+'">👤</button><button type="button" id="fchat-bell" title="'+esc(T('إشعارات المتصفح','Browser notifications'))+'">🔔</button>'+
    '<button type="button" id="fchat-khayt" title="'+esc(T('افتح خيط','Open Khayt'))+'">↗</button>'+
    '<button type="button" id="fchat-x" title="'+esc(T('إغلاق','Close'))+'">✕</button></div></div>'+
   '<div class="fchat-topic" id="fchat-topic"></div>'+
   '<div class="fchat-stream" id="fchat-stream"></div>'+
   '<div class="fchat-ft">'+
-   '<div class="fchat-name" id="fchat-namebox" hidden><input id="fchat-namein" maxlength="40" placeholder="'+esc(T('اسمك (بيظهر مع رسالتك)','Your name (shown with your message)'))+'"><button type="button" id="fchat-namesave" style="border:0;background:var(--ink,#12141a);color:#fff;border-radius:999px;padding:6px 12px;font:700 12.5px/1 inherit;cursor:pointer">'+esc(T('حفظ','Save'))+'</button></div>'+
    '<div class="fchat-row"><textarea id="fchat-input" rows="1" placeholder="'+esc(T('اكتب رسالة…','Write a message…'))+'"></textarea>'+
    '<button type="button" id="fchat-send">'+esc(T('إرسال','Send'))+'</button></div>'+
    '<div class="fchat-note" id="fchat-note"></div>'+
@@ -239,12 +243,10 @@ function build(){
   if(rx){toggleRx(+rx.getAttribute('data-rx'),rx.getAttribute('data-emoji'));return}
   if(ev.target.id==='fchat-x')close();
   if(ev.target.id==='fchat-bell')askNotif();
+  if(ev.target.id==='fchat-acc'){ var a=auth(); if(!a) return; if(a.user) a.profile(); else a.open('in'); }
   if(ev.target.id==='fchat-khayt')window.open(KHAYT+(S.room.indexOf('forum-')===0?'':'')+'#room='+encodeURIComponent(S.room),'_blank','noopener');
   if(ev.target.id==='fchat-topic-x'){S.topic=null;renderTabs()}
-  if(ev.target.id==='fchat-namesave'){
-   var v=(document.getElementById('fchat-namein').value||'').trim();
-   if(v){lss(LS.name,v);updateComposer();document.getElementById('fchat-input').focus()}
-  }
+
   if(ev.target.id==='fchat-send')doSend();
  });
  var inp=document.getElementById('fchat-input');
@@ -252,9 +254,7 @@ function build(){
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doSend()}
  });
  inp.addEventListener('input',function(){inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,96)+'px'});
- document.getElementById('fchat-namein').addEventListener('keydown',function(e){
-  if(e.key==='Enter'){e.preventDefault();document.getElementById('fchat-namesave').click()}
- });
+
  // لو المستخدم غيّر اللغة من هيدر المنتدى
  document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-lang]');
@@ -262,9 +262,10 @@ function build(){
  },true);
 }
 function doSend(){
+ var a=auth(); if(!a) return;
+ if(!a.require()) return;
  var inp=document.getElementById('fchat-input');
  var v=inp.value;
- if(!ls(LS.name,'')){document.getElementById('fchat-namebox').hidden=false;document.getElementById('fchat-namein').focus();note(T('اكتب اسمك الأول عشان الناس تعرف مين بيتكلم.','Type your name first so people know who is talking.'));return}
  inp.value='';inp.style.height='auto';
  send(v);
 }
@@ -324,6 +325,12 @@ function close(){
 }
 window.ForumChat={open:open,close:close,room:function(){return S.room}};
 
-function boot(){build();ensureRooms().then(function(){loadMsgs()});initLive()}
+function boot(){
+ build();
+ var a=auth();
+ if(a){ a.init().then(function(){ a.onChange(function(){ updateComposer(); renderStream(); }); updateComposer(); }); }
+ ensureRooms().then(function(){loadMsgs()});
+ initLive();
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
