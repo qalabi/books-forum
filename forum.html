@@ -433,7 +433,8 @@ function renderMap(){
    '<div class="body" style="font-size:14.5px">'+esc(t('كل قسم جواه غرف (#) زي قنوات ديسكورد، والرد على رد بيتداخل تحته، وكل موضوع وكل رد ليه تفاعلات محفوظة في قاعدة بيانات المنتدى.','Every section holds # rooms, a reply to a reply nests under it, and every thread and reply takes reactions saved in the forum database.'))+'</div>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="#/chat/general">💬 '+esc(t('الدردشة الحية','Live chat'))+'</a><a class="btn ghost" href="#/members">'+esc(t('الأعضاء','Members'))+'</a><a class="btn ghost" href="#/live">'+esc(t('غرفة البث','Stream room'))+'</a></div></div>'+
   '<div class="honest"><b>'+esc(t('اللي لسه مش موجود، ومش هنزّقه','What is not here, and will not be faked'))+'</b><div style="margin-top:6px">'+esc(t('حسابات مشتركة، حضور مباشر (نقطة خضرا)، رسائل خاصة، وصوت — الأربعة دول محتاجين سيرفر مش استضافة ثابتة. مفيش ولا واحدة منهم ظاهرة على الصفحة بشكل مزيف.','Shared accounts, live presence (a green dot), direct messages and voice all need a server, not static hosting. None of them is shown here as if it worked.'))+'</div></div>'+
-  '<footer><span>'+esc(t('منتدى الكتب','Books forum'))+'</span><span>·</span><a href="index.html">'+esc(t('صفحة القراءة والاقتباسات','Reading & quotes page'))+'</a></footer>';
+  '<footer><span>'+esc(t('منتدى الكتب','Books forum'))+'</span><span>·</span><a href="index.html">'+esc(t('صفحة القراءة والاقتباسات','Reading & quotes page'))+'</a><span>·</span><a href="https://qalabi.github.io/masar/account.html" style="font-weight:600">'
+ +esc(t('من مجموعة مسار — حسابك في كل المواقع','From the Masar group — your account across all sites'))+'</a></footer>';
 
  var grid=document.getElementById('sec-grid');
  loadThreads().then(function(list){
