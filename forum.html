@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl" data-site="books"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أقسام المنتدى · منتدى الكتب</title>
-<meta name="theme-color" content="#12141a"><meta name="description" content="أقسام منتدى الكتب: جيمنج، تقنية، فلوس وأعمال، قصص. مواضيع مفتوحة للنقاش، صور، ولينكات فيديو تتعرض جوه الموضوع.">
+<title>أقسام المنتدى · منتدى</title>
+<meta name="theme-color" content="#12141a"><meta name="description" content="أقسام منتدى: جيمنج، تقنية، فلوس وأعمال، قصص. مواضيع مفتوحة للنقاش، صور، ولينكات فيديو تتعرض جوه الموضوع.">
 <link rel="stylesheet" href="restyle.css"><link rel="stylesheet" href="chat.css?v=2"><link rel="stylesheet" href="brand/identity.css?v=2"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>:root{
   --ink:#12141a;--ink-2:#4d525c;--ink-3:#868c96;--canvas:#f6f6f3;--card:#fff;
@@ -203,7 +203,7 @@ small,.note,.muted{font-size:13px}
 </style>
 </head><body>
 <div class="top"><div class="top-in">
-  <a class="brand" href="index.html"><img src="brand/mark-96.png" alt=""><span data-i18n="brand">منتدى</span><span class="chip" data-i18n="sitechip">منتدى الكتب</span></a>
+  <a class="brand" href="index.html"><img src="brand/mark-96.png" alt=""><span data-i18n="brand">منتدى</span></a>
   <div class="top-actions">
     <a class="pill" href="index.html" data-i18n="home">الرئيسية</a>
     <span class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">English</button></span>
@@ -448,7 +448,7 @@ function renderMap(){
    '<div class="body" style="font-size:14.5px">'+esc(t('كل قسم جواه غرف (#) زي قنوات ديسكورد، والرد على رد بيتداخل تحته، وكل موضوع وكل رد ليه تفاعلات محفوظة في قاعدة بيانات المنتدى.','Every section holds # rooms, a reply to a reply nests under it, and every thread and reply takes reactions saved in the forum database.'))+'</div>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="#/chat/general">💬 '+esc(t('الدردشة الحية','Live chat'))+'</a><a class="btn ghost" href="#/members">'+esc(t('الأعضاء','Members'))+'</a><a class="btn ghost" href="#/live">'+esc(t('غرفة البث','Stream room'))+'</a></div></div>'+
   '<div class="honest"><b>'+esc(t('اللي لسه مش موجود، ومش هنزّقه','What is not here, and will not be faked'))+'</b><div style="margin-top:6px">'+esc(t('حسابات مشتركة، حضور مباشر (نقطة خضرا)، رسائل خاصة، وصوت — الأربعة دول محتاجين سيرفر مش استضافة ثابتة. مفيش ولا واحدة منهم ظاهرة على الصفحة بشكل مزيف.','Shared accounts, live presence (a green dot), direct messages and voice all need a server, not static hosting. None of them is shown here as if it worked.'))+'</div></div>'+
-  '<footer><span>'+esc(t('منتدى الكتب','Books forum'))+'</span><span>·</span><a href="index.html">'+esc(t('صفحة القراءة والاقتباسات','Reading & quotes page'))+'</a><span>·</span><a href="https://qalabi.github.io/masar/account.html" style="font-weight:600">'
+  '<footer><span>'+esc(t('منتدى','Forum'))+'</span><span>·</span><a href="index.html">'+esc(t('صفحة القراءة والاقتباسات','Reading & quotes page'))+'</a><span>·</span><a href="https://qalabi.github.io/masar/account.html" style="font-weight:600">'
  +esc(t('من مجموعة مسار — حسابك في كل المواقع','From the Masar group — your account across all sites'))+'</a></footer>';
 
  var grid=document.getElementById('sec-grid');
@@ -1100,7 +1100,6 @@ function applyLang(){
  var sw=document.querySelectorAll('[data-lang]');
  for(var i=0;i<sw.length;i++)sw[i].className=(sw[i].getAttribute('data-lang')===LANG)?'is-on':'';
  document.querySelector('[data-i18n="home"]').textContent=t('الرئيسية','Home');
- document.querySelector('[data-i18n="sitechip"]').textContent=t('منتدى الكتب','Books forum');
  document.querySelector('[data-i18n="brand"]').textContent=t('منتدى','Muntada');
 }
 document.addEventListener('click',function(e){
