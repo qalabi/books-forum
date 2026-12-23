@@ -284,7 +284,11 @@ function build(){
  // لو المستخدم غيّر اللغة من هيدر المنتدى
  document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-lang]');
-  if(b)setTimeout(function(){render();var d=document.getElementById('fchat-dock');if(d)d.innerHTML='<span class="dot"></span>'+esc(T('الدردشة الحية','Live chat'))+'<span class="n" id="fchat-badge" hidden></span>';renderTabs();renderStream()},30);
+  if(b)setTimeout(function(){render();var d=document.getElementById('fchat-dock');if(d)d.innerHTML='<span class="dot"></span>'+esc(T('خيط','Khayt'))+'<span class="n" id="fchat-badge" hidden></span>';
+   var q=document.getElementById('fchat-q');if(q){q.placeholder=T('ابحث','Search');q.setAttribute('aria-label',T('ابحث في الرسائل','Search messages'))}
+   var p2=document.getElementById('fchat-panel');if(p2)p2.setAttribute('aria-label',T('خيط — غرف ونقاش','Khayt — rooms and threads'));
+   var in2=document.getElementById('fchat-input');if(in2)in2.placeholder=T('اكتب رسالة…','Write a message…');
+   renderTabs();renderStream()},30);
  },true);
 }
 function doSend(){
