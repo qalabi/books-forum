@@ -58,6 +58,9 @@
 }
 
 /* خيط: الردود والبحث */
+.fchat-hd{flex-wrap:wrap}
+.fchat-tabs{order:2;flex:1 1 100%;min-width:0}
+.fchat-tools{order:1;margin-inline-start:auto}
 .fchat-rep{margin-inline-start:auto;border:0;background:transparent;color:var(--ink-3,#868c96);font-size:13px;cursor:pointer;padding:0 4px;line-height:1}
 .fchat-rep:hover{color:var(--ink,#12141a)}
 .fchat-repbar{display:flex;align-items:center;gap:8px;background:#eef1f6;border-radius:9px;padding:6px 9px;margin-bottom:6px;font-size:12px;color:#3d4657}

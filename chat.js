@@ -189,7 +189,8 @@ function renderStream(){
   var d=fmtDay(m.created_at);
   if(d!==day){html+='<div class="fchat-day">'+esc(d)+'</div>';day=d}
   html+='<div class="fchat-msg'+(rep?' rep':'')+'"><div class="fchat-av" style="background:'+avColor(m.author)+'">'+esc(initial(m.author))+'</div>'+
-   '<div class="fchat-mb"><div class="fchat-who"><b>'+esc(m.author)+'</b>'+(m.is_guest?'<span class="gst">'+esc(T('ضيف','guest'))+'</span>':'')+'<time>'+esc(fmtTime(m.created_at))+'</time></div>'+
+   '<div class="fchat-mb"><div class="fchat-who"><b>'+esc(m.author)+'</b>'+(m.is_guest?'<span class="gst">'+esc(T('ضيف','guest'))+'</span>':'')+'<time>'+esc(fmtTime(m.created_at))+'</time>'+
+   '<button type="button" class="fchat-rep" data-reply="'+m.id+'" title="'+esc(T('رد','Reply'))+'" aria-label="'+esc(T('رد على الرسالة','Reply to this message'))+'">↩</button></div>'+
    '<div class="fchat-body">'+bodyHtml(m.body)+'</div>'+rxBar(m)+'</div></div>';
  }
  roots.forEach(function(m){one(m,false);(kids[m.id]||[]).forEach(function(k){one(k,true)})});
