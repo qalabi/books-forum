@@ -9,11 +9,14 @@ var KHAYT='https://qalabi.github.io/khayt/';
 var RX=['👍','❤️','🔥','💡','✅'];
 var LS={name:'bf-name',uid:'bf-chat-uid',read:'bf-chat-read',lang:'bf-lang'};
 var ROOMS=[
- {id:'general',ar:'العام',en:'General',ico:'💬',sec:''},
+ {id:'general',ar:'العام',en:'General',ico:'🌐',sec:''},
  {id:'gaming',ar:'جيمنج',en:'Gaming',ico:'🎮',sec:'gaming'},
  {id:'tech',ar:'تقنية',en:'Tech',ico:'💻',sec:'tech'},
  {id:'money',ar:'فلوس وأعمال',en:'Money',ico:'📈',sec:'money'},
- {id:'stories',ar:'قصص',en:'Stories',ico:'📖',sec:'stories'}
+ {id:'stories',ar:'قصص',en:'Stories',ico:'📖',sec:'stories'},
+ {id:'product',ar:'المنتج',en:'Product',ico:'🧩',sec:''},
+ {id:'design',ar:'التصميم',en:'Design',ico:'🎨',sec:''},
+ {id:'support',ar:'الدعم',en:'Support',ico:'🛟',sec:''}
 ];
 function lang(){try{return localStorage.getItem(LS.lang)==='en'?'en':'ar'}catch(e){return 'ar'}}
 function T(ar,en){return lang()==='en'?en:ar}
@@ -23,7 +26,7 @@ function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var UID=ls(LS.uid,''); if(!UID){UID='u-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);lss(LS.uid,UID)}
 var read={}; try{read=JSON.parse(ls(LS.read,'{}'))||{}}catch(e){read={}}
 
-var S={room:'general',msgs:[],rx:{},open:false,topic:null,live:false,sb:null,sending:false,lastLen:0};
+var S={room:'general',msgs:[],rx:{},open:false,topic:null,live:false,sb:null,sending:false,lastLen:0,replyTo:null,q:''};
 function auth(){ return window.KhaytAuth || null; }
 function me(){ var a=auth(); return a && a.user ? a.user : null; }
 function myName(){ var a=auth(); return a ? (a.displayName || (a.user && a.user.email ? a.user.email.split('@')[0] : 'عضو')) : 'عضو'; }
@@ -89,9 +92,9 @@ function send(text){
  S.sending=true;updateComposer();
  var full=(S.topic?'↳ '+S.topic.title+'\n':'')+body;
  rest('khayt_messages',{method:'POST',headers:{'Prefer':'return=representation'},
-  body:JSON.stringify({room:S.room,author:myName(),author_id:u.id,user_id:u.id,body:full,parent_id:null})})
+  body:JSON.stringify({room:S.room,author:myName(),author_id:u.id,user_id:u.id,body:full,parent_id:S.replyTo?S.replyTo.id:null})})
  .then(function(rows){
-  S.sending=false;updateComposer();
+  S.sending=false;S.replyTo=null;updateComposer();
   var row=rows&&rows[0];
   if(row&&!S.msgs.some(function(m){return m.id===row.id})){S.msgs.push(row);render();markRead()}
   else loadMsgs();
@@ -170,8 +173,17 @@ function renderStream(){
    esc(T('اكتب أول رسالة، والناس هتشوفها هنا وفي خيط في نفس اللحظة.','Write the first message; people see it here and in Khayt at the same moment.'))+'</div>';
   return;
  }
- var roots=S.msgs.filter(function(m){return !m.parent_id});
- var kids={};S.msgs.filter(function(m){return m.parent_id}).forEach(function(m){(kids[m.parent_id]=kids[m.parent_id]||[]).push(m)});
+ var list=S.msgs;
+ if(S.q){var q=S.q.toLowerCase();list=S.msgs.filter(function(m){return String(m.body||'').toLowerCase().indexOf(q)>-1||String(m.author||'').toLowerCase().indexOf(q)>-1});
+  if(!list.length){host.innerHTML='<div class="fchat-empty"><b>'+esc(T('مفيش رسالة فيها «'+S.q+'»','No message matches "'+S.q+'"'))+'</b></div>';return}
+  host.innerHTML='<div class="fchat-day">'+esc(T('نتائج البحث: '+list.length,'Search results: '+list.length))+'</div>'+list.map(function(m){
+   return '<div class="fchat-msg"><div class="fchat-av" style="background:'+avColor(m.author)+'">'+esc(initial(m.author))+'</div>'+
+    '<div class="fchat-mb"><div class="fchat-who"><b>'+esc(m.author)+'</b><time>'+esc(fmtTime(m.created_at))+'</time>'+
+    '<button type="button" class="fchat-rep" data-reply="'+m.id+'">↩</button></div>'+
+    '<div class="fchat-body">'+bodyHtml(m.body)+'</div></div></div>'}).join('');
+  return; }
+ var roots=list.filter(function(m){return !m.parent_id});
+ var kids={};list.filter(function(m){return m.parent_id}).forEach(function(m){(kids[m.parent_id]=kids[m.parent_id]||[]).push(m)});
  var html='',day='';
  function one(m,rep){
   var d=fmtDay(m.created_at);
@@ -206,6 +218,8 @@ function updateComposer(){
  var signed=!!me();
  var btn=document.getElementById('fchat-send');
  if(btn){btn.disabled=S.sending||!signed;btn.textContent=S.sending?T('بيبعت…','Sending…'):(signed?T('إرسال','Send'):T('سجّل دخولك','Sign in'))}
+ var rb=document.getElementById('fchat-repbar'),rt=document.getElementById('fchat-reptxt');
+ if(rb&&rt){ if(S.replyTo){rt.textContent=T('بترد على '+S.replyTo.author+': '+S.replyTo.snippet,'Replying to '+S.replyTo.author+': '+S.replyTo.snippet);rb.hidden=false} else rb.hidden=true }
  var note=document.getElementById('fchat-note');
  if(note&&!S.sending)note.textContent=signed?T('بتكتب باسم '+myName()+'.','Writing as '+myName()+'.'):T('القراية مفتوحة للكل. عشان تكتب، سجّل دخولك بحساب.','Reading is open to all. Sign in with an account to write.');
 }
@@ -215,21 +229,23 @@ function build(){
  if(document.getElementById('fchat-dock'))return;
  var dock=document.createElement('button');
  dock.id='fchat-dock';dock.className='fchat-dock';dock.type='button';
- dock.innerHTML='<span class="dot"></span>'+esc(T('الدردشة الحية','Live chat'))+'<span class="n" id="fchat-badge" hidden></span>';
+ dock.innerHTML='<span class="dot"></span>'+esc(T('خيط','Khayt'))+'<span class="n" id="fchat-badge" hidden></span>';
  dock.addEventListener('click',function(){S.open?close():open(roomForPath(),null)});
  document.body.appendChild(dock);
 
  var p=document.createElement('section');
  p.id='fchat-panel';p.className='fchat-panel';p.hidden=true;
- p.setAttribute('aria-label',T('الدردشة الحية','Live chat'));
+ p.setAttribute('aria-label',T('خيط — غرف ونقاش','Khayt — rooms and threads'));
  p.innerHTML=
   '<div class="fchat-hd"><div class="fchat-tabs" id="fchat-tabs"></div>'+
-   '<div class="fchat-tools"><button type="button" id="fchat-acc" title="'+esc(T('حسابي','My account'))+'">👤</button><button type="button" id="fchat-bell" title="'+esc(T('إشعارات المتصفح','Browser notifications'))+'">🔔</button>'+
-   '<button type="button" id="fchat-khayt" title="'+esc(T('افتح خيط','Open Khayt'))+'">↗</button>'+
+   '<div class="fchat-tools"><input type="search" id="fchat-q" placeholder="'+esc(T('ابحث','Search'))+'" aria-label="'+esc(T('ابحث في الرسائل','Search messages'))+'">'+
+   '<button type="button" id="fchat-acc" title="'+esc(T('حسابي','My account'))+'">👤</button><button type="button" id="fchat-bell" title="'+esc(T('إشعارات المتصفح','Browser notifications'))+'">🔔</button>'+
+   '<button type="button" id="fchat-khayt" title="'+esc(T('انسخ رابط الغرفة','Copy room link'))+'">🔗</button>'+
    '<button type="button" id="fchat-x" title="'+esc(T('إغلاق','Close'))+'">✕</button></div></div>'+
   '<div class="fchat-topic" id="fchat-topic"></div>'+
   '<div class="fchat-stream" id="fchat-stream"></div>'+
   '<div class="fchat-ft">'+
+   '<div class="fchat-repbar" id="fchat-repbar" hidden><span id="fchat-reptxt"></span><button type="button" id="fchat-repx" aria-label="×">×</button></div>'+
    '<div class="fchat-row"><textarea id="fchat-input" rows="1" placeholder="'+esc(T('اكتب رسالة…','Write a message…'))+'"></textarea>'+
    '<button type="button" id="fchat-send">'+esc(T('إرسال','Send'))+'</button></div>'+
    '<div class="fchat-note" id="fchat-note"></div>'+
@@ -244,11 +260,20 @@ function build(){
   if(ev.target.id==='fchat-x')close();
   if(ev.target.id==='fchat-bell')askNotif();
   if(ev.target.id==='fchat-acc'){ var a=auth(); if(!a) return; if(a.user) a.profile(); else a.open('in'); }
-  if(ev.target.id==='fchat-khayt')window.open(KHAYT+'#room='+encodeURIComponent(S.room),'_blank','noopener');
+  if(ev.target.id==='fchat-khayt'){var link=location.origin+location.pathname+'#/chat/'+encodeURIComponent(S.room);
+   try{navigator.clipboard.writeText(link)}catch(x){}
+   var nt=document.getElementById('fchat-note');if(nt){nt.textContent=T('اتنسخ رابط الغرفة.','Room link copied.');nt.style.color=''}}
   if(ev.target.id==='fchat-topic-x'){S.topic=null;renderTabs()}
 
+  var rp=ev.target.closest?ev.target.closest('[data-reply]'):null;
+  if(rp){var id=+rp.getAttribute('data-reply');var m=S.msgs.filter(function(x){return x.id===id})[0];
+   if(m){S.replyTo={id:m.id,author:m.author,snippet:String(m.body||'').slice(0,80)};updateComposer();var i2=document.getElementById('fchat-input');if(i2)i2.focus()}
+   return}
+  if(ev.target.id==='fchat-repx'){S.replyTo=null;updateComposer();return}
   if(ev.target.id==='fchat-send')doSend();
  });
+ var qel=document.getElementById('fchat-q');
+ if(qel)qel.addEventListener('input',function(){S.q=qel.value.trim();renderStream()});
  var inp=document.getElementById('fchat-input');
  inp.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doSend()}
