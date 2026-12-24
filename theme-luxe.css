@@ -1,0 +1,82 @@
+/* ===== طبقة تصميم واحدة: خلفية غامقة هادية، أكسنت واحد، خط سيريف للعناوين، خطوط رفيعة، مساحات واسعة ===== */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+:root{
+  --ink:#eceff4; --ink-2:#a9b1bd; --ink-3:#7f8794;
+  --canvas:#0e1014; --card:#151920;
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --accent:#a78bfa; --accent-2:#c4b5fd; --soft:rgba(167,139,250,.14);
+  --warm:#d8b26a; --warm-soft:rgba(216,178,106,.12);
+  --ok:#7ee2b8; --ok-soft:rgba(126,226,184,.12);
+  --r:16px;
+  --font-display:'Amiri', 'IBM Plex Sans Arabic', Georgia, serif;
+}
+
+html,body{
+  background:var(--canvas);
+  color:var(--ink);
+  background-image:
+    radial-gradient(900px 520px at 85% -10%, rgba(167,139,250,.10), transparent 60%),
+    radial-gradient(700px 420px at 0% 0%, rgba(216,178,106,.05), transparent 55%);
+  background-attachment:fixed;
+}
+
+/* العناوين بخط سيريف عربي، والنص بلا زخرفة */
+h1,h2,h3,h4,
+.file-header h1,.v4-head h2,.file-group>h3,.v4-card h3,.file-card h1{
+  font-family:var(--font-display) !important;
+  font-weight:700; letter-spacing:0; line-height:1.2;
+}
+h1,.file-header h1{font-size:clamp(34px,4.2vw,60px)}
+h2,.v4-head h2{font-size:clamp(26px,2.6vw,40px)}
+
+/* خط رفيع واحد فوق العنوان الرئيسي = عنصر البؤرة */
+.file-header{position:relative;padding-block:clamp(36px,5vw,72px) clamp(24px,3vw,40px);border-bottom:1px solid var(--line)}
+.file-header::before{
+  content:"";display:block;width:56px;height:1px;background:var(--accent);
+  margin-inline-start:auto;margin-block-end:18px;
+}
+.file-header p,.file-header .intro{color:var(--ink-2);max-width:62ch;margin-inline-start:auto;font-size:clamp(15px,1.1vw,18px)}
+
+/* مساحات أوسع وخطوط رفيعة بدل الحدود التقيلة */
+.v4-sec,.file-group{padding-block:clamp(34px,5vw,76px);border-top:1px solid var(--line);margin-block:0}
+.file-group:first-of-type,.v4-sec:first-of-type{border-top:0}
+.v4-card,.q-card,.book-body,.sh-box,.v4-panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:none;
+  padding:clamp(16px,1.6vw,24px);
+}
+.v4-card:hover,.q-card:hover{border-color:var(--line-2)}
+.v4-grid,.v4-rows,.v4-two,.book-list,.novel-list,.idea-list,.quote-list{gap:clamp(14px,1.4vw,22px)}
+
+/* أكسنت واحد بس: اللينكات والأزرار والحالة النشطة */
+a{color:var(--accent-2);text-decoration:none}
+a:hover{color:#fff}
+button,.btn,.chip,.v4-bar button{
+  background:transparent;color:var(--ink);
+  border:1px solid var(--line-2);border-radius:999px;
+  transition:border-color .15s, color .15s, background .15s;
+}
+button:hover,.btn:hover,.chip:hover{border-color:var(--accent);color:#fff}
+.chip.selected,.tab.selected,.v4-row.now,.is-active{
+  background:var(--soft) !important;border-color:var(--accent) !important;color:#fff !important;
+}
+input,select,textarea{
+  background:#10141a;color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;
+}
+input::placeholder,textarea::placeholder{color:var(--ink-3)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+
+/* بطاقات الأقسام: هادية، الحدود رفيعة */
+.fm-block,.file-group .v4-card{background:transparent}
+.fm-grid .v4-card,.v4-shelf .v4-card{background:var(--card)}
+.v4-stat{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+.v4-row{border-bottom:1px solid var(--line)}
+.v4-row:last-child{border-bottom:0}
+footer.file-closing{border-top:1px solid var(--line);color:var(--ink-3);padding-block:clamp(28px,4vw,56px)}
+
+/* الصور والأيقونات ما تلمعش */
+img{max-width:100%}
