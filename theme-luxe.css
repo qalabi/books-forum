@@ -80,3 +80,28 @@ footer.file-closing{border-top:1px solid var(--line);color:var(--ink-3);padding-
 
 /* الصور والأيقونات ما تلمعش */
 img{max-width:100%}
+
+/* ===== أسطح كانت فاتحة في التصميم القديم ===== */
+.bf-tabs{background:rgba(255,255,255,.04);border:1px solid var(--line);box-shadow:none}
+.bf-tab{color:var(--ink-2)}
+.bf-tab.on{background:var(--soft);color:#fff;box-shadow:none;border:1px solid var(--accent)}
+.bf-nav a{background:transparent;color:var(--ink-2);border:1px solid var(--line)}
+.bf-nav a:hover,.bf-nav a.on,.bf-nav a[aria-current]{background:var(--soft);color:#fff;border-color:var(--accent)}
+.bf-search input,.q-form input,.q-form select,.q-form textarea,
+.v4-form input,.v4-form select,.v4-form textarea{
+  background:#10141a;color:var(--ink);border:1px solid var(--line)
+}
+.v4-btn,.v4-bar,.v4-panel .acts .v4-btn,.v4-panel .agenda div,.v4-appchip,.v4-badge,.v4-tag,
+.q-tag-genre,.q-tag-local,.q-tag-theme,.q-edition,.q-guard,.quote-card,
+.upload-msg[data-state="ok"],.upload-msg[data-state="err"],
+.q-status[data-state="local"],.q-status[data-state="shared"]{
+  background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line);box-shadow:none
+}
+.q-tag-theme,.q-tag-genre,.q-tag-local{color:var(--ink-2)}
+.upload-msg[data-state="ok"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.upload-msg[data-state="err"]{background:rgba(255,120,120,.12);border-color:rgba(255,120,120,.45);color:#ffb4b4}
+#a2hs{background:#151920;border:1px solid var(--line);color:var(--ink)}
+#a2hs .ok{background:var(--soft);color:#fff}
+.brand,.file-header .brand,.topbar,.file-card>header{color:var(--ink)}
+.file-card{background:transparent}
+.v4-banner{background:rgba(167,139,250,.08);border:1px solid var(--line);color:var(--ink)}
