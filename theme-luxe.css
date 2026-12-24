@@ -163,3 +163,18 @@ input,select,textarea{background:#10141a !important;color:var(--ink) !important;
 .theme-card a,.bf-numbers a{color:var(--accent-2) !important}
 a{color:var(--accent-2) !important}
 .v4-sec,.file-group,.fm-block{background:transparent !important}
+
+/* شريط اللوجو جوه الهيرو: علامة صغيرة على الطرف، مش مربّع تايه في النص */
+.file-header>.v4-appbar{
+  position:absolute;top:14px;inset-inline-end:16px;z-index:3;
+  margin:0;padding:0;background:transparent !important;border:0 !important;
+  opacity:.92;
+}
+.file-header>.v4-appbar img{height:30px;width:auto;border-radius:7px;display:block}
+
+/* اللوجو: أبيض أحادي على الصورة (شكله زي ما هو، لونه بس) */
+.file-header>.v4-appbar{position:absolute;top:12px;inset-inline-end:14px;z-index:3;margin:0;padding:0;background:transparent !important;border:0 !important}
+.file-header>.v4-appbar img{height:28px;width:auto;display:block;filter:brightness(0) invert(1);opacity:.82}
+
+/* أي قفزة لقسم ما توقعش العنوان تحت الشريط الثابت */
+[id],section,.v4-sec,.file-group,.fm-block{scroll-margin-top:96px}
