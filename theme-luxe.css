@@ -116,3 +116,8 @@ img{max-width:100%}
 .chip.selected,.chip.on{background:var(--soft) !important;border-color:var(--accent) !important;color:#fff !important}
 .v4-btn,.v4-bar,.v4-badge,.v4-tag,.v4-appchip,.quote-card,.q-edition,.q-guard{background:rgba(255,255,255,.04) !important;color:var(--ink) !important;border:1px solid var(--line) !important;box-shadow:none !important}
 input,select,textarea{background:#10141a !important;color:var(--ink) !important;border:1px solid var(--line) !important}
+
+/* شريط التثبيت السفلي */
+#a2hs{background:#151920 !important;color:var(--ink) !important;border-top:1px solid var(--line) !important;box-shadow:none !important}
+#a2hs *{background:transparent !important;color:var(--ink) !important;border-color:var(--line-2) !important;box-shadow:none !important}
+#a2hs button,#a2hs .btn{border:1px solid var(--accent) !important;color:#fff !important}
