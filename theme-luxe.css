@@ -153,3 +153,13 @@ input,select,textarea{background:#10141a !important;color:var(--ink) !important;
 .lang-sw{background:rgba(255,255,255,.04) !important;border:1px solid var(--line) !important}
 .lang-sw button{color:var(--ink-2) !important;background:transparent !important}
 .lang-sw button.is-on{background:var(--soft) !important;color:#fff !important;box-shadow:inset 0 0 0 1px var(--accent) !important}
+
+/* ===== أسطح فاتحة ظهرت تحت الشاشة الأولى ===== */
+.bf-numbers,.bf-num-list,.bf-num-list li{background:transparent !important;border-color:var(--line) !important;color:var(--ink) !important}
+.v4-banner{background:rgba(216,178,106,.08) !important;border:1px solid rgba(216,178,106,.30) !important;color:var(--ink) !important}
+.v4-banner *{color:var(--ink) !important}
+.theme-card{background:var(--card) !important;border:1px solid var(--line) !important}
+.theme-card *,.bf-numbers *,.bf-num-list *{color:var(--ink) !important}
+.theme-card a,.bf-numbers a{color:var(--accent-2) !important}
+a{color:var(--accent-2) !important}
+.v4-sec,.file-group,.fm-block{background:transparent !important}
