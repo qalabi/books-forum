@@ -127,7 +127,7 @@ input,select,textarea{background:#10141a !important;color:var(--ink) !important;
   position:relative;
   background-image:
     linear-gradient(to left, rgba(14,16,20,.97) 0%, rgba(14,16,20,.90) 38%, rgba(14,16,20,.62) 68%, rgba(14,16,20,.38) 100%),
-    url(hero-books.webp);
+    url(hero-books.webp?v=2);
   background-size:cover;
   background-position:center 42%;
   border:1px solid var(--line);
@@ -146,7 +146,7 @@ input,select,textarea{background:#10141a !important;color:var(--ink) !important;
   .file-header{min-height:220px;border-radius:18px;padding:22px 18px;background-position:center 38%}
   .file-header{background-image:
     linear-gradient(to top, rgba(14,16,20,.97) 0%, rgba(14,16,20,.82) 52%, rgba(14,16,20,.45) 100%),
-    url(hero-books.webp);}
+    url(hero-books.webp?v=2);}
 }
 
 /* مفتاح اللغة: الحالة النشطة بالأكسنت مش أبيض */
