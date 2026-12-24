@@ -105,3 +105,14 @@ img{max-width:100%}
 .brand,.file-header .brand,.topbar,.file-card>header{color:var(--ink)}
 .file-card{background:transparent}
 .v4-banner{background:rgba(167,139,250,.08);border:1px solid var(--line);color:var(--ink)}
+
+/* ===== فرض الأسطح الغامقة فوق أي نمط داخلي ===== */
+.bf-nav a{background:transparent !important;color:var(--ink-2) !important;border:1px solid var(--line) !important}
+.bf-nav a:hover,.bf-nav a.on{background:var(--soft) !important;color:#fff !important;border-color:var(--accent) !important}
+.bf-tabs{background:rgba(255,255,255,.04) !important;border:1px solid var(--line) !important}
+.bf-tab{color:var(--ink-2) !important;background:transparent !important}
+.bf-tab.on{background:var(--soft) !important;color:#fff !important;border:1px solid var(--accent) !important;box-shadow:none !important}
+.chip{background:transparent !important;color:var(--ink) !important;border:1px solid var(--line-2) !important}
+.chip.selected,.chip.on{background:var(--soft) !important;border-color:var(--accent) !important;color:#fff !important}
+.v4-btn,.v4-bar,.v4-badge,.v4-tag,.v4-appchip,.quote-card,.q-edition,.q-guard{background:rgba(255,255,255,.04) !important;color:var(--ink) !important;border:1px solid var(--line) !important;box-shadow:none !important}
+input,select,textarea{background:#10141a !important;color:var(--ink) !important;border:1px solid var(--line) !important}
