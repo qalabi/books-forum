@@ -147,7 +147,8 @@
     s.id = 'qc-css';
     s.textContent =
       '.qc-btn{margin-inline-start:8px;border:1px solid #d8cdb9;background:#fff;color:#6b6357;border-radius:999px;' +
-      'padding:2px 10px;font:600 12px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;cursor:pointer}' +
+      'padding:2px 10px;font:600 12px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;cursor:pointer;position:relative}' +
+      '.qc-btn::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}' +
       '.qc-btn:hover{background:#f6f1e6}' +
       '#qc-modal{position:fixed;inset:0;background:rgba(24,20,14,.72);z-index:9999;display:flex;align-items:center;' +
       'justify-content:center;padding:18px;overflow:auto}' +
