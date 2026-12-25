@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-site="books">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المكتبة المجانية — منتدى</title>
+<meta name="description" content="مصادر كتب مجانية قانونية بالعربية وغيرها: مؤسسة هنداوي، مشروع جوتنبرج، أرشيف الإنترنت، المكتبة الشاملة، ويكي مصدر، Standard Ebooks.">
+<meta name="theme-color" content="#1F4FFF">
+<link rel="preload" href="brand/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="brand/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="brand/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* IBM Plex Sans Arabic (SIL OFL), self-hosted subsets */
+@font-face{font-family:'Sora','IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:400;font-display:swap;src:url(brand/fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+25CC}
+@font-face{font-family:'Sora','IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:400;font-display:swap;src:url(brand/fonts/plex-lat-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sora','IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:500;font-display:swap;src:url(brand/fonts/plex-ar-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+25CC}
+@font-face{font-family:'Sora','IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:500;font-display:swap;src:url(brand/fonts/plex-lat-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sora','IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:600;font-display:swap;src:url(brand/fonts/plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+25CC}
+@font-face{font-family:'Sora','IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:600;font-display:swap;src:url(brand/fonts/plex-lat-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sora','IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:700;font-display:swap;src:url(brand/fonts/plex-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+25CC}
+@font-face{font-family:'Sora','IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:700;font-display:swap;src:url(brand/fonts/plex-lat-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plex Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:101%;ascent-override:107.4%;descent-override:41.1%;line-gap-override:0%}
+:root{
+  --ink:#12141a;--ink-2:#4d525c;--ink-3:#868c96;--canvas:#f6f6f3;--card:#fff;
+  --line:#e3e3de;--line-2:#d3d3cd;--accent:#1b6f43;--accent-2:#175f3a;--soft:#e9f2ed;
+  --warm:#ff5a3c;--warm-soft:#fff0ec;--ok:#0f8a5f;--ok-soft:#e8f6f0;--r:12px;
+  --display:'Sora','IBM Plex Sans Arabic',system-ui,sans-serif,"Plex Fallback","Segoe UI",Tahoma,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font-family:var(--display);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-2)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.top-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
+.back:hover{border-color:var(--ink)}
+.lang-sw{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;background:var(--card)}
+.lang-sw button{min-height:40px;padding:0 13px;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.lang-sw button.is-on{background:var(--ink);color:#fff}
+h1{font-size:clamp(26px,4.6vw,38px);line-height:1.25;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+.lead{margin:0 0 6px;font-size:17px;color:var(--ink-2);max-width:62ch}
+.note{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:14px;line-height:1.75;color:var(--ink-2);margin:16px 0 26px}
+.note b{color:var(--ink)}
+.filters{display:grid;gap:12px;margin:0 0 8px}
+.fgroup{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flabel{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);min-width:52px}
+.chip{min-height:38px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--ink)}
+.chip.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{margin:16px 0 14px;font-size:13.5px;font-weight:700;color:var(--ink-3)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(288px,1fr))}
+.src{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px}
+.src-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.src h2{margin:0;font-size:19px;font-weight:800}
+.host{font-size:12px;font-weight:700;color:var(--ink-3);direction:ltr}
+.what{margin:0;font-size:15px;color:var(--ink-2);line-height:1.75}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;font-weight:700;color:var(--ink-2);background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.lang{color:var(--accent-2);background:var(--soft);border-color:#dfe4ff}
+.lic{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink-2);background:var(--canvas);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lic b{color:var(--ink)}
+.lic a{font-weight:700;white-space:nowrap}
+.go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.go:hover{opacity:.86}
+.empty{margin:20px 0;font-size:15px;color:var(--ink-3)}
+.foot{margin-top:30px;font-size:13.5px;line-height:1.8;color:var(--ink-3)}
+.foot a{font-weight:700}
+@media(max-width:600px){.wrap{padding:20px 14px 48px}.grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="restyle.css">
+<link rel="canonical" href="https://qalabi.github.io/books-forum/library.html"><meta property="og:title" content="المكتبة المجانية — منتدى"><meta property="og:description" content="مصادر كتب مجانية قانونية بالعربية وغيرها: مؤسسة هنداوي، مشروع جوتنبرج، أرشيف الإنترنت، المكتبة الشاملة، ويكي مصدر، Standard Ebooks."><meta property="og:url" content="https://qalabi.github.io/books-forum/library.html"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="منتدى"><link rel="stylesheet" href="brand/identity.css?v=2">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="brand/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<style id="plexFont">/* خط واحد لكل المواقع */
+html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,li,td,th,a,span,div,strong,b,small,label{
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif !important;
+}
+code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace !important}
+</style>
+<style id="typeScale">/* مقياس تايبوغرافي واحد: ٦ أحجام عناوين + ٣ للنص */
+html{font-size:16px}
+body{font-size:15px;line-height:1.7}
+h1,h2,h3,h4,h5,h6{margin-block-start:0;line-height:1.25}
+h1{font-size:clamp(28px,2.4vw + 20px,52px) !important}
+h2{font-size:clamp(24px,1.9vw + 18px,40px) !important}
+h3{font-size:clamp(20px,1.3vw + 16px,30px) !important}
+h4{font-size:clamp(18px,0.9vw + 15px,24px) !important}
+h5{font-size:clamp(16px,0.5vw + 15px,20px) !important}
+h6{font-size:clamp(14.5px,0.3vw + 14px,17px) !important}
+.lead,.intro,.lede{font-size:clamp(15px,0.4vw + 14px,17px)}
+small,.note,.muted{font-size:13px}
+</style>
+<link rel="canonical" href="https://qalabi.github.io/books-forum/library-en.html"><link rel="alternate" hreflang="ar" href="https://qalabi.github.io/books-forum/library.html"><link rel="alternate" hreflang="en" href="https://qalabi.github.io/books-forum/library-en.html"><link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/books-forum/library.html"></head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div class="top-side">
+      <a class="back" href="index-en.html">→ رجوع إلى المنتدى</a>
+      <a class="back" href="#sources">المصادر</a>
+    </div>
+    <span class="lang-sw" role="group" aria-label="Language"><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">English</button></span>
+  </div>
+  <h1>المكتبة المجانية</h1>
+  <p class="lead">كتب مجانية من مصادر قانونية، لقراء العربية في كل مكان. اختر مصدرًا واقرأ أو حمّل من موقعه.</p>
+  <div class="note">
+    <b>لا يستضيف المنتدى أي ملف كتاب.</b> <span>كل بطاقة هنا تفتح موقع المصدر نفسه، والنص والملفات تبقى عنده. رخصة كل مصدر مكتوبة في بطاقته مع رابط لتفاصيلها، وهي رخصة المصدر لا رخصة المنتدى.</span>
+  </div>
+
+  <div class="filters">
+    <div class="fgroup" id="cat-row" role="group" aria-label="التصنيف"><span class="flabel">التصنيف</span></div>
+    <div class="fgroup" id="lang-row" role="group" aria-label="اللغة"><span class="flabel">اللغة</span></div>
+  </div>
+  <p class="count" id="count" role="status"></p>
+  <div class="grid" id="sources"></div>
+  <p class="empty" id="empty" hidden>لا يوجد مصدر بهذا التصنيف وهذه اللغة. جرّب تصنيفًا آخر.</p>
+
+  <p class="foot">
+    <span>الروابط تفتح مواقع خارجية. المنتدى لا ينسخ الكتب ولا يرفعها ولا يبيعها. لو لقيت رابطًا لا يعمل أو مادة ليست حرة، راسل المشرف من</span>
+    <a href="index-en.html">صفحة المنتدى</a>.
+  </p>
+</main>
+<script>
+var I18N={
+'المكتبة المجانية':'Free library',
+'رجوع إلى المنتدى':'Back to the forum',
+'المصادر':'Sources',
+'كتب مجانية من مصادر قانونية، لقراء العربية في كل مكان. اختر مصدرًا واقرأ أو حمّل من موقعه.':'Free books from legal sources, for Arabic readers everywhere. Pick a source, then read or download from its own site.',
+'لا يستضيف المنتدى أي ملف كتاب.':'The forum does not host any book file.',
+'كل بطاقة هنا تفتح موقع المصدر نفسه، والنص والملفات تبقى عنده. رخصة كل مصدر مكتوبة في بطاقته مع رابط لتفاصيلها، وهي رخصة المصدر لا رخصة المنتدى.':"Every card here opens the source's own site, and the text and files stay there. Each source's licence is written on its card with a link to the details, and it is the source's licence, not the forum's.",
+'التصنيف':'Category',
+'اللغة':'Language',
+'الكل':'All',
+'عدد المصادر المعروضة: {n} من {m}':'Showing {n} of {m} sources',
+'الرخصة:':'Licence:',
+'تفاصيل الرخصة':'Licence details',
+'افتح المصدر ↗':'Open source ↗',
+'لا يوجد مصدر بهذا التصنيف وهذه اللغة. جرّب تصنيفًا آخر.':'No source matches this category and language. Try another category.',
+'الروابط تفتح مواقع خارجية. المنتدى لا ينسخ الكتب ولا يرفعها ولا يبيعها. لو لقيت رابطًا لا يعمل أو مادة ليست حرة، راسل المشرف من':'Links open external sites. The forum does not copy, host or sell books. If a link is broken or a work is not free, message the moderator from',
+'صفحة المنتدى':'the forum page',
+/* categories */
+'رواية':'Novel','شعر':'Poetry','فلسفة وفكر':'Philosophy and thought','تاريخ':'History','دين':'Religion','علوم':'Science','أطفال':'Children','سير وذكريات':'Memoir','مسرح':'Drama',
+/* languages */
+'العربية':'Arabic','الإنجليزية':'English','الفرنسية':'French'
+};
+var SOURCES=[
+ {name:{ar:'مؤسسة هنداوي',en:'Hindawi Foundation'},host:'hindawi.org',url:'https://www.hindawi.org/books/',
+  what:{ar:'أكثر من 3000 كتاب عربي: تراث وترجمات حديثة، تُحمَّل مجانًا بصيغة PDF وEPUB.',en:'More than 3,000 Arabic books: classics and modern translations, free to download as PDF and EPUB.'},
+  lic:{ar:'التحميل مجاني. كتب التراث في الملكية العامة، والكتب الحديثة تنشرها المؤسسة على موقعها، وحقوق كل كتاب على حدة.',en:"Free downloads. Classic works are in the public domain; modern books are published free on the foundation's site, with rights varying by book."},
+  licUrl:'https://www.hindawi.org/',
+  cats:['رواية','شعر','فلسفة وفكر','تاريخ','علوم','أطفال','سير وذكريات'],langs:['العربية']},
+ {name:{ar:'مشروع جوتنبرج',en:'Project Gutenberg'},host:'gutenberg.org',url:'https://www.gutenberg.org/',
+  what:{ar:'أكبر أرشيف للكتب الرقمية المجانية: كلاسيكيات العالم، وأغلبها بالإنجليزية.',en:'The largest archive of free digital books: world classics, most of them in English.'},
+  lic:{ar:'ملكية عامة في الولايات المتحدة: التحميل وإعادة النشر مسموحان، بما في ذلك الاستخدام التجاري.',en:'Public domain in the United States: downloading and republishing are allowed, including commercial use.'},
+  licUrl:'https://www.gutenberg.org/policy/permission.html',
+  cats:['رواية','شعر','مسرح','فلسفة وفكر','تاريخ'],langs:['الإنجليزية']},
+ {name:{ar:'أرشيف الإنترنت',en:'Internet Archive'},host:'archive.org',url:'https://archive.org/details/texts',
+  what:{ar:'ملايين النصوص الممسوحة. خذ فقط ما هو معلَّم كمِلكية عامة أو برخصة حرة.',en:'Millions of scanned texts. Take only what is marked public domain or under a free licence.'},
+  lic:{ar:'الرخصة تختلف من مادة إلى أخرى: ملكية عامة أو رخصة حرة. بعض الكتب متاحة بالإعارة فقط وليست مجانية.',en:'Licensing varies by item: public domain or a free licence. Some books are borrow-only and not free.'},
+  licUrl:'https://archive.org/about/terms.php',
+  cats:['تاريخ','رواية','دين','علوم','شعر'],langs:['العربية','الإنجليزية','الفرنسية']},
+ {name:{ar:'المكتبة الشاملة',en:'Al-Maktaba Al-Shamela'},host:'shamela.ws',url:'https://shamela.ws/',
+  what:{ar:'كتب التراث الإسلامي واللغة العربية والتاريخ بنصوص كاملة قابلة للبحث والنسخ.',en:'Classical Islamic, Arabic language and history books as full texts you can search and copy.'},
+  lic:{ar:'مشروع مجاني لا يهدف للربح، والنصوص متاحة للبحث والنسخ. لا توجد رخصة مفتوحة معلنة، فالمصدر هو المرجع في طريقة الاستخدام.',en:'A free, non-profit project; the texts can be searched and copied. No open licence is declared, so the source itself is the reference for how to use them.'},
+  licUrl:'https://shamela.ws/',
+  cats:['دين','تاريخ','فلسفة وفكر'],langs:['العربية']},
+ {name:{ar:'ويكي مصدر',en:'Wikisource'},host:'ar.wikisource.org',url:'https://ar.wikisource.org/',
+  what:{ar:'نصوص كاملة في الملكية العامة، تنشرها مؤسسة ويكيميديا وتحرّرها جماعيًا.',en:'Complete public-domain texts, published and edited collaboratively by the Wikimedia Foundation.'},
+  lic:{ar:'النصوص في الملكية العامة، والمحتوى الحر منشور برخصة المشاع الإبداعي CC BY-SA مع نسب المصدر.',en:'Texts are in the public domain, and free content is published under CC BY-SA with attribution.'},
+  licUrl:'https://ar.wikisource.org/wiki/ويكي_مصدر:عن',
+  cats:['تاريخ','شعر','دين','فلسفة وفكر','رواية'],langs:['العربية']},
+ {name:{ar:'Standard Ebooks',en:'Standard Ebooks'},host:'standardebooks.org',url:'https://standardebooks.org/',
+  what:{ar:'نسخ مصقولة من كلاسيكيات الملكية العامة، بتنسيق EPUB عالي الجودة.',en:'Carefully produced editions of public-domain classics, in high-quality EPUB.'},
+  lic:{ar:'ملكية عامة: النص والغلاف في الملكية العامة، والمشروع يضع عمله هو أيضًا في الملكية العامة.',en:'Public domain: the text and cover are in the public domain, and the project dedicates its own work to the public domain too.'},
+  licUrl:'https://standardebooks.org/about',
+  cats:['رواية','شعر','مسرح','فلسفة وفكر'],langs:['الإنجليزية']}
+];
+var CATS=['رواية','شعر','فلسفة وفكر','تاريخ','دين','علوم','أطفال','سير وذكريات','مسرح'];
+var LANGS=['العربية','الإنجليزية','الفرنسية'];
+var LANG=(function(){try{var s=localStorage.getItem('bf-lang');if(s==='en'||s==='ar')return s;}catch(e){}var d=document.documentElement.getAttribute('lang');if(d==='en'||d==='ar')return d;return 'ar'})();
+var cat='',lang='';
+function T(s){if(LANG==='ar')return s;return I18N[s]||s}
+function TP(s,v){var o=T(s);for(var k in v){o=o.split('{'+k+'}').join(v[k])}return o}
+var origText=new WeakMap();
+function tr(root){
+ if(!root)return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;
+ while(n=w.nextNode()){
+  var p=n.parentNode&&n.parentNode.nodeName; if(p==='SCRIPT'||p==='STYLE')continue;
+  var cur=n.nodeValue; if(!cur||!cur.trim())continue;
+  if(!origText.has(n))origText.set(n,cur);
+  var base=origText.get(n),bt=base.trim(),en=I18N[bt];
+  n.nodeValue=(LANG==='en'&&en)?base.replace(bt,en):base;
+ }
+}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function chips(row,items,cur,onPick){
+ row.innerHTML='<span class="flabel">'+esc(T(row.getAttribute('data-label')||''))+'</span>'+items.map(function(v){
+  return '<button type="button" class="chip'+(cur===v?' is-on':'')+'" data-v="'+esc(v)+'">'+esc(v?T(v):T('الكل'))+'</button>';
+ }).join('');
+ row.querySelectorAll('.chip').forEach(function(b){
+  b.addEventListener('click',function(){onPick(b.getAttribute('data-v')||'')});
+ });
+}
+function paint(){
+ var list=SOURCES.filter(function(s){
+  return (!cat||s.cats.indexOf(cat)>=0)&&(!lang||s.langs.indexOf(lang)>=0);
+ });
+ document.getElementById('count').textContent=TP('عدد المصادر المعروضة: {n} من {m}',{n:list.length,m:SOURCES.length});
+ document.getElementById('empty').hidden=list.length>0;
+ document.getElementById('sources').innerHTML=list.map(function(s){
+  return '<article class="src">'+
+   '<div class="src-head"><h2>'+esc(s.name[LANG]||s.name.ar)+'</h2><span class="host">'+esc(s.host)+'</span></div>'+
+   '<p class="what">'+esc(s.what[LANG]||s.what.ar)+'</p>'+
+   '<div class="tags">'+s.cats.map(function(c){return '<span class="tag">'+esc(T(c))+'</span>'}).join('')+
+     s.langs.map(function(l){return '<span class="tag lang">'+esc(T(l))+'</span>'}).join('')+'</div>'+
+   '<p class="lic"><b>'+esc(T('الرخصة:'))+'</b> '+esc(s.lic[LANG]||s.lic.ar)+' <a href="'+esc(s.licUrl)+'" target="_blank" rel="noopener">'+esc(T('تفاصيل الرخصة'))+'</a></p>'+
+   '<a class="go" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(T('افتح المصدر ↗'))+'</a>'+
+  '</article>';
+ }).join('');
+}
+var catRow=document.getElementById('cat-row'),langRow=document.getElementById('lang-row');
+catRow.setAttribute('data-label','التصنيف'); langRow.setAttribute('data-label','اللغة');
+function paintChips(){
+ chips(catRow,[''].concat(CATS),cat,function(v){cat=v;paintChips();paint()});
+ chips(langRow,[''].concat(LANGS),lang,function(v){lang=v;paintChips();paint()});
+}
+function applyLang(){
+ document.documentElement.setAttribute('lang',LANG==='en'?'en':'ar');
+ document.documentElement.setAttribute('dir',LANG==='en'?'ltr':'rtl');
+ var sw=document.querySelectorAll('.lang-sw button');
+ for(var i=0;i<sw.length;i++){sw[i].className=(sw[i].getAttribute('data-lang')===LANG)?'is-on':''}
+ tr(document.body);
+ paintChips(); paint();
+}
+document.querySelector('.lang-sw').addEventListener('click',function(e){
+ var b=e.target.closest('[data-lang]'); if(!b)return;
+ LANG=b.getAttribute('data-lang')==='en'?'en':'ar';
+ try{localStorage.setItem('bf-lang',LANG)}catch(e2){}
+ applyLang();
+});
+applyLang();
+</script>
+<script src="counter.js" defer></script>
+<div class="legal-notice" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 منتدى · Forum — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي..</div>
+</body>
+</html>

@@ -94,7 +94,7 @@ h6{font-size:clamp(14.5px,0.3vw + 14px,17px) !important}
 .lead,.intro,.lede{font-size:clamp(15px,0.4vw + 14px,17px)}
 small,.note,.muted{font-size:13px}
 </style>
-</head>
+<link rel="canonical" href="https://qalabi.github.io/books-forum/library.html"><link rel="alternate" hreflang="ar" href="https://qalabi.github.io/books-forum/library.html"><link rel="alternate" hreflang="en" href="https://qalabi.github.io/books-forum/library-en.html"><link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/books-forum/library.html"></head>
 <body>
 <main class="wrap">
   <div class="top">
@@ -180,7 +180,7 @@ var SOURCES=[
 ];
 var CATS=['رواية','شعر','فلسفة وفكر','تاريخ','دين','علوم','أطفال','سير وذكريات','مسرح'];
 var LANGS=['العربية','الإنجليزية','الفرنسية'];
-var LANG=(function(){try{return localStorage.getItem('bf-lang')==='en'?'en':'ar'}catch(e){return 'ar'}})();
+var LANG=(function(){try{var s=localStorage.getItem('bf-lang');if(s==='en'||s==='ar')return s;}catch(e){}var d=document.documentElement.getAttribute('lang');if(d==='en'||d==='ar')return d;return 'ar'})();
 var cat='',lang='';
 function T(s){if(LANG==='ar')return s;return I18N[s]||s}
 function TP(s,v){var o=T(s);for(var k in v){o=o.split('{'+k+'}').join(v[k])}return o}
