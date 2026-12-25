@@ -530,6 +530,9 @@ var posts=[], openId=null, youName='', status='local', novelGenre='';
 
 /* ---------- language ---------- */
 var LANG=(function(){try{var s=localStorage.getItem('bf-lang');if(s==='en'||s==='ar')return s;}catch(e){}var d=document.documentElement.getAttribute('lang');if(d==='en'||d==='ar')return d;return 'ar'})();
+/* re-apply the language after the dynamic render */
+setTimeout(function(){try{applyLang()}catch(e){}},500);
+setTimeout(function(){try{applyLang()}catch(e){}},1500);
 /* BF_EN_EXTRA */
 Object.assign(I18N, {
 'منتدى · عرض تجريبي':'Forum · Demo preview',
