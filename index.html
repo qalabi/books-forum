@@ -1393,7 +1393,7 @@ var ME=['January','February','March','April','May','June','July','August','Septe
 var DA=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 var DE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
-function L(){try{return localStorage.getItem('bf-lang')==='en'?'en':'ar'}catch(e){return 'ar'}}
+function L(){try{var s=localStorage.getItem('bf-lang');if(s==='en'||s==='ar')return s;}catch(e){}var d=document.documentElement.getAttribute('lang');if(d==='en'||d==='ar')return d;return 'ar'}
 function t(ar,en){return L()==='en'?en:ar}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function p2(n){return n<10?'0'+n:''+n}
