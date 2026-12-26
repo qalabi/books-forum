@@ -1127,6 +1127,7 @@ function render(){
  paintGenres();
  paintTheme();
  tr(document.body);
+ if(window.__qmailRender){try{window.__qmailRender(LANG==='en'?'en':'ar')}catch(e){}}
 }
 function bindList(el){
  if(!el)return;
