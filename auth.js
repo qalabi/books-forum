@@ -196,7 +196,7 @@
     card.innerHTML = '<div class="ka-hd"><b>' + esc(L('اربط حسابك بمجموعة مسار', 'Link your Masar account')) + '</b><button class="ka-x" type="button" aria-label="×">✕</button></div>'
       + '<div class="ka-bd" id="ka-link-wrap">'
       + '<p style="font-size:13px;margin:0 0 10px">' + esc(L('حسابك هنا شغال زي ما هو. لو ربطته، نفس الإيميل يبقى شغال على مدقّق ونطاق وحِصن ووظائف — بكلمة سر تختارها أنت.',
-        'Your account here keeps working. If you link it, the same email works on Mudaqqiq, Nitaq, Hisn and Jobs, with a password you choose.')) + '</p>'
+        'Your account here keeps working. If you link it, the same email works on Mudaqqiq, Nitaq, Sur and Jobs, with a password you choose.')) + '</p>'
       + '<label class="ka-f">' + esc(L('كلمة سر الحساب الموحّد', 'Masar account password')) + '<input id="ka-lpass" type="password" dir="ltr" autocomplete="new-password"></label>'
       + '<button class="ka-go" type="button" id="ka-ldo">' + esc(L('اربط الحساب', 'Link account')) + '</button>'
       + '<button class="ka-gg" type="button" id="ka-lskip">' + esc(L('مش دلوقتي', 'Not now')) + '</button>'
