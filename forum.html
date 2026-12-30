@@ -370,7 +370,7 @@ function when(ms){
  if(diff<60)return t('قبل '+diff+' دقيقة',''+diff+' min ago');
  if(diff<1440){var h=Math.round(diff/60);return t('قبل '+h+' ساعة',''+h+'h ago')}
  if(diff<43200){var dd=Math.round(diff/1440);return t('قبل '+dd+' يوم',''+dd+'d ago')}
- try{return d.toLocaleDateString(LANG==='en'?'en-GB':'ar-EG',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d.toISOString().slice(0,10)}
+ try{return d.toLocaleDateString(LANG==='en'?'en-GB':'ar-u-nu-latn',{day:'numeric',month:'short',year:'numeric'})}catch(e){return d.toISOString().slice(0,10)}
 }
 function initials(n){n=String(n||'').trim();return n?n.slice(0,1):'•'}
 var AV=['#1f4fff','#0f8a5f','#c23d22','#6b4bd6','#0b7285','#a3560b'];

@@ -141,7 +141,7 @@ function note(t){var n=document.getElementById('fchat-note');if(n){n.textContent
 
 /* ---------- render ---------- */
 function fmtTime(iso){
- try{var d=new Date(iso);return d.toLocaleTimeString(lang()==='en'?'en':'ar-EG',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}
+ try{var d=new Date(iso);return d.toLocaleTimeString(lang()==='en'?'en':'ar-u-nu-latn',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}
 }
 function fmtDay(iso){
  try{
@@ -150,7 +150,7 @@ function fmtDay(iso){
   var y=new Date(n.getTime()-864e5).toDateString()===d.toDateString();
   if(same)return T('اليوم','Today');
   if(y)return T('أمس','Yesterday');
-  return d.toLocaleDateString(lang()==='en'?'en':'ar-EG',{day:'numeric',month:'short'});
+  return d.toLocaleDateString(lang()==='en'?'en':'ar-u-nu-latn',{day:'numeric',month:'short'});
  }catch(e){return ''}
 }
 function rxBar(m){
