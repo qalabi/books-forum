@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
 /* C — دافي ورقي: كريمي، طيني و زيتوني، عناوين سيريف، إحساس تحريري */
 :root{
   --ink:#2e2620; --ink-2:#6b5f54; --ink-3:#8a7d71;
@@ -34,3 +35,46 @@ button.go:disabled{opacity:.55!important}
 a.fm-cta,a.btn,a.button,.fm-cta,.btn{color:#fff!important}
 a.fm-cta{background:var(--accent)!important}
 a.btn.ghost,.btn.ghost{background:transparent!important;color:var(--accent)!important;border:1px solid var(--line-2)!important}
+
+/* ============ إصلاحات الحالات: أزرار، تبويبات، لغة، حقول ============ */
+/* التبويب/الرابط النشط كان أبيض على خلفية فاتحة — صار الأكسنت بنص كريمي */
+.bf-nav a:hover,.bf-nav a.on,.bf-nav a[aria-current]{background:var(--accent)!important;color:#fff8f2!important;border-color:var(--accent)!important}
+.bf-tabs{background:var(--soft)!important;border:1px solid var(--line)!important}
+.bf-tab{color:var(--ink-2)!important;background:transparent!important}
+.bf-tab.on{background:var(--accent)!important;color:#fff8f2!important;border:1px solid var(--accent)!important;box-shadow:none!important}
+.lang-sw{background:var(--card)!important;border:1px solid var(--line-2)!important}
+.lang-sw button{color:var(--ink-2)!important;background:transparent!important}
+.lang-sw button.is-on{background:var(--accent)!important;color:#fff8f2!important;box-shadow:none!important}
+/* الحقول: ورقية لا سوداء */
+.bf-search{background:var(--canvas)!important;border-bottom:1px solid var(--line)!important}
+.bf-search input,.q-form input,.q-form select,.q-form textarea,
+.v4-form input,.v4-form select,.v4-form textarea{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line-2)!important}
+.bf-search input::placeholder,.q-form input::placeholder,.q-form textarea::placeholder{color:var(--ink-3)!important}
+/* بطاقات وأزرار لم يغطّها الثيم */
+.quote-card,.sec-card,.sec-head,.pinblock,.honest,.theme-card,.v4-btn,.v4-bar,.v4-badge,.v4-tag,
+.q-tag-genre,.q-tag-local,.q-tag-theme,.q-edition,.q-guard,.mcard,.trow,.thread{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.v4-btn:hover,.q-form .go:hover:not(:disabled){background:var(--accent-2)!important;color:#fff8f2!important}
+/* نصوص خفيفة: تعتيم أقل حتى تبقى مقروءة */
+:root{--ink-3:#75685c}
+.file-group-label,.v4-label{color:var(--accent)!important}
+.legal-notice,.mm-note{color:var(--ink-2)!important}
+.honest b{color:#9c4a32!important}
+/* الهيرو: الصورة بنفسجية؛ نغسلها بدفء الورق */
+.file-header{background-image:
+  linear-gradient(to left, rgba(246,239,228,.97) 0%, rgba(246,239,228,.93) 40%, rgba(246,239,228,.86) 72%, rgba(246,239,228,.76) 100%),
+  url(../hero-books.webp)!important;background-position:center 42%!important}
+/* زر خيط العائم وشريط التثبيت */
+.fchat-dock{background:var(--accent)!important;box-shadow:0 8px 26px rgba(168,84,58,.28)!important}
+.fchat-dock:hover{background:var(--accent-2)!important}
+#a2hs{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line-2)!important;box-shadow:0 6px 24px rgba(46,38,32,.18)!important}
+#a2hs .ok{background:var(--accent)!important;color:#fff8f2!important}
+#a2hs .no{color:var(--ink)!important}
+/* شعار الهيرو: كان مقلوبًا للأبيض على خلفية فاتحة، فيختفي */
+.brand img,.file-header .brand img{filter:none!important;opacity:1!important}
+/* أزرار الأكسنت: النص كان بلون الأكسنت على خلفية الأكسنت فيختفي */
+a.go,.go{background:var(--accent)!important;color:#fff8f2!important;border:1px solid var(--accent)!important}
+a.go:hover,.go:hover{background:var(--accent-2)!important;border-color:var(--accent-2)!important}
+/* عناوين كتب المكتبة: خط العرض السيريف في كل الصفوف، لا خليط */
+.src-head h2,.src h2{font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif!important;font-weight:700!important;letter-spacing:0!important;line-height:1.25!important}
+.src-head .host{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important;font-weight:600!important}
+.src-head .host{display:block!important;margin-top:4px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important}
