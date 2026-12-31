@@ -78,3 +78,6 @@ a.go:hover,.go:hover{background:var(--accent-2)!important;border-color:var(--acc
 .src-head h2,.src h2{font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif!important;font-weight:700!important;letter-spacing:0!important;line-height:1.25!important}
 .src-head .host{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important;font-weight:600!important}
 .src-head .host{display:block!important;margin-top:4px;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important}
+
+/* روابط الشريط الجانبي النشطة: أكسنت أغمق ليبلغ التباين ٤.٥:١ على الخلفية الوردية */
+aside.rail a.on,aside.rail a.rail-sub.on{color:#8f452f!important}
