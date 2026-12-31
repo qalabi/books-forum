@@ -285,13 +285,23 @@ function fromPost(d){var f=(d&&d.fields)||{};var b=sv(f,'body');if(!b&&!sv(f,'im
  return {id:docId(d.name),thread:sv(f,'thread'),body:b,who:sv(f,'who')||'عضو',at:Date.parse(sv(f,'created'))||0,img:sv(f,'img'),vid:sv(f,'vid'),vfile:sv(f,'vfile'),parent:sv(f,'parent')}}
 
 var THREADS=null, THREADS_AT=0, POSTS_TOTAL=null;
+/* تصحيح قراءة: خريطة id → نص فصيح (title-fix.json). لا تلمس قاعدة البيانات. */
+var TFIX={threads:{},threadBodies:{},posts:{}};
+var TFIX_READY=fetch('title-fix.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(d){TFIX.threads=d.threads||{};TFIX.threadBodies=d.threadBodies||{};TFIX.posts=d.posts||{}}
+}).catch(function(){});
+function fixThread(o){if(!o)return o;if(TFIX.threads[o.id])o.title=TFIX.threads[o.id];if(TFIX.threadBodies[o.id])o.body=TFIX.threadBodies[o.id];return o}
+function fixPost(o){if(o&&TFIX.posts[o.id])o.body=TFIX.posts[o.id];return o}
 function loadThreads(force){
  if(THREADS&&!force&&Date.now()-THREADS_AT<60000)return Promise.resolve(THREADS);
+ return TFIX_READY.then(loadThreadsNow);
+}
+function loadThreadsNow(){
  var body={structuredQuery:{from:[{collectionId:'threads'}],limit:300,
    select:{fields:[{fieldPath:'section'},{fieldPath:'sub'},{fieldPath:'title'},{fieldPath:'who'},{fieldPath:'created'},{fieldPath:'vid'},{fieldPath:'vfile'},{fieldPath:'img'},{fieldPath:'body'}]}}};
  return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
-  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var th=fromThread(x.document);if(th)out.push(th)});
+  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var th=fromThread(x.document);if(th)out.push(fixThread(th))});
    out.sort(function(a,b){return b.at-a.at});THREADS=out;THREADS_AT=Date.now();return out});
 }
 function loadPostsTotal(){
@@ -303,15 +313,18 @@ function loadPostsTotal(){
   .catch(function(){POSTS_TOTAL=null;return null});
 }
 function getThread(id){
- return fetch(fsBase()+'/threads/'+encodeURIComponent(id)+'?key='+encodeURIComponent(FB.apiKey),{cache:'no-store'})
+ return TFIX_READY.then(function(){return fetch(fsBase()+'/threads/'+encodeURIComponent(id)+'?key='+encodeURIComponent(FB.apiKey),{cache:'no-store'})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
-  .then(function(d){return fromThread(d)});
+  .then(function(d){return fixThread(fromThread(d))})});
 }
 function getPosts(id){
+ return TFIX_READY.then(function(){return getPostsNow(id)});
+}
+function getPostsNow(id){
  var body={structuredQuery:{from:[{collectionId:'posts'}],where:{fieldFilter:{field:{fieldPath:'thread'},op:'EQUAL',value:{stringValue:id}}},limit:200}};
  return fetch(fsBase()+':runQuery?key='+encodeURIComponent(FB.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'})
   .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
-  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var p=fromPost(x.document);if(p)out.push(p)});
+  .then(function(rows){var out=[];(Array.isArray(rows)?rows:[]).forEach(function(x){var p=fromPost(x.document);if(p)out.push(fixPost(p))});
    out.sort(function(a,b){return a.at-b.at});return out});
 }
 function getReactions(tid){
