@@ -66,7 +66,7 @@
       + '<div class="ka-bd">'
       + '<div class="ka-tabs"><button type="button" class="ka-tab ' + (isUp ? '' : 'on') + '" data-mode="in">' + esc(L('دخول', 'Sign in')) + '</button>'
       + '<button type="button" class="ka-tab ' + (isUp ? 'on' : '') + '" data-mode="up">' + esc(L('حساب جديد', 'New account')) + '</button></div>'
-      + (isUp ? '<label class="ka-f">' + esc(L('الاسم اللي يظهر', 'Display name')) + '<input id="ka-name" maxlength="40" autocomplete="nickname"></label>' : '')
+      + (isUp ? '<label class="ka-f">' + esc(L('الاسم الذي يظهر', 'Display name')) + '<input id="ka-name" maxlength="40" autocomplete="nickname"></label>' : '')
       + '<label class="ka-f">' + esc(L('الإيميل', 'Email')) + '<input id="ka-email" type="email" autocomplete="email" dir="ltr"></label>'
       + '<label class="ka-f">' + esc(L('كلمة المرور', 'Password')) + '<input id="ka-pass" type="password" autocomplete="' + (isUp ? 'new-password' : 'current-password') + '" dir="ltr"></label>'
       + '<button class="ka-go" type="button" id="ka-go">' + esc(isUp ? L('أنشئ الحساب', 'Create account') : L('دخول', 'Sign in')) + '</button>'
@@ -195,7 +195,7 @@
     var email = (S.session && S.session.user && S.session.user.email) || '';
     card.innerHTML = '<div class="ka-hd"><b>' + esc(L('اربط حسابك بمجموعة مسار', 'Link your Masar account')) + '</b><button class="ka-x" type="button" aria-label="×">✕</button></div>'
       + '<div class="ka-bd" id="ka-link-wrap">'
-      + '<p style="font-size:13px;margin:0 0 10px">' + esc(L('حسابك هنا شغال زي ما هو. لو ربطته، نفس الإيميل يبقى شغال على مدقّق ونطاق وحِصن ووظائف — بكلمة سر تختارها أنت.',
+      + '<p style="font-size:13px;margin:0 0 10px">' + esc(L('حسابك هنا يعمل كما هو. وإن ربطته، فالبريد نفسه يعمل على مدقّق ونطاق وحِصن ووظائف — بكلمة سر تختارها أنت.',
         'Your account here keeps working. If you link it, the same email works on Mudaqqiq, Nitaq, Sur and Jobs, with a password you choose.')) + '</p>'
       + '<label class="ka-f">' + esc(L('كلمة سر الحساب الموحّد', 'Masar account password')) + '<input id="ka-lpass" type="password" dir="ltr" autocomplete="new-password"></label>'
       + '<button class="ka-go" type="button" id="ka-ldo">' + esc(L('اربط الحساب', 'Link account')) + '</button>'
@@ -286,7 +286,7 @@
     var card = document.getElementById('ka-card');
     card.innerHTML = '<div class="ka-hd"><b>' + esc(L('ملفي', 'My profile')) + '</b><button class="ka-x" type="button" aria-label="×">✕</button></div>'
       + '<div class="ka-bd"><div class="ka-who"><div class="ka-av">' + esc(initials) + '</div><div><b>' + esc(name) + '</b><div style="font-size:12px;color:#6B7280" dir="ltr">' + esc(S.session.user.email || '') + '</div></div></div>'
-      + '<label class="ka-f">' + esc(L('الاسم اللي يظهر', 'Display name')) + '<input id="ka-pname" maxlength="40" value="' + esc(name) + '"></label>'
+      + '<label class="ka-f">' + esc(L('الاسم الذي يظهر', 'Display name')) + '<input id="ka-pname" maxlength="40" value="' + esc(name) + '"></label>'
       + '<button class="ka-go" type="button" id="ka-psave">' + esc(L('حفظ الاسم', 'Save name')) + '</button>'
       + '<div class="ka-msg" id="ka-msg"></div>'
       + '<div style="margin-top:14px;font-size:12.5px;color:#6B7280">' + esc(L('رسايلي', 'My messages')) + '</div><div class="ka-mine" id="ka-mine">…</div>'

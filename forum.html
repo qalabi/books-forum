@@ -444,7 +444,7 @@ function renderMap(){
         'Every section holds smaller boards, and each board opens its threads. Posts take images, and a YouTube link plays inside the post.'))+
   '</p><div class="meta"><span id="m-threads">…</span><span id="m-posts">…</span><span>'+esc(t('القراية للكل، والكتابة والتفاعل بحساب','Reading is open to all; posting and reacting need an account'))+'</span></div></section>'+
   '<div class="sec-grid" id="sec-grid"></div>'+
-  '<div class="pinblock"><div class="t">'+esc(t('زي ديسكورد: غرف، ردود متداخلة، وتفاعلات','Discord-style: rooms, threaded replies, reactions'))+'</div>'+
+  '<div class="pinblock"><div class="t">'+esc(t('على غرار ديسكورد: غرف، ردود متداخلة، وتفاعلات','Discord-style: rooms, threaded replies, reactions'))+'</div>'+
    '<div class="body" style="font-size:14.5px">'+esc(t('كل قسم جواه غرف (#) زي قنوات ديسكورد، والرد على رد بيتداخل تحته، وكل موضوع وكل رد له تفاعلات محفوظة في قاعدة بيانات المنتدى.','Every section holds # rooms, a reply to a reply nests under it, and every thread and reply takes reactions saved in the forum database.'))+'</div>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="#/chat/general">💬 '+esc(t('خيط — غرف ونقاش','Khayt — rooms and threads'))+'</a><a class="btn ghost" href="#/members">'+esc(t('الأعضاء','Members'))+'</a><a class="btn ghost" href="#/live">'+esc(t('غرفة البث','Stream room'))+'</a></div></div>'+
   '<div class="honest"><b>'+esc(t('ما ليس موجودًا بعد، ولن نزوّره','What is not here, and will not be faked'))+'</b><div style="margin-top:6px">'+esc(t('حسابات مشتركة، حضور مباشر (نقطة خضرا)، رسائل خاصة، وصوت — هذه الأربعة تحتاج خادمًا لا استضافة ثابتة. ولا واحدة منها ظاهرة على الصفحة بشكل مزيف.','Shared accounts, live presence (a green dot), direct messages and voice all need a server, not static hosting. None of them is shown here as if it worked.'))+'</div></div>'+
@@ -531,7 +531,7 @@ function renderSection(sid,subid){
   var el=document.getElementById('list');
   if(!rows.length){
    el.innerHTML='<div class="empty"><b>'+esc(t('هذه الغرفة فارغة بعد','This room is empty'))+'</b>'+
-    esc(t('ابدأ أول موضوع فيها، وسيب سؤال واضح يرد عليه اللي بعده.','Start the first thread and leave a clear question for the next reader.'))+
+    esc(t('ابدأ أول موضوع فيها، واترك سؤالًا واضحًا يرد عليه من بعده.','Start the first thread and leave a clear question for the next reader.'))+
     '<div style="margin-top:12px"><a class="btn" href="#/new/'+s.id+(subid?'/'+subid:'')+'">'+esc(t('اكتب أول موضوع','Write the first thread'))+'</a></div></div>';
    return;
   }
@@ -819,7 +819,7 @@ function renderLive(){
  } else {
   box.innerHTML='<div class="empty" style="border-style:solid"><b>'+esc(t('لا قناة متصلة','No channel is connected'))+'</b>'+
    esc(t('هذه الغرفة تعرض بثًا حقيقيًا فقط. لا قناة متصلة، فلا مشغّل ولا شارة «لايف» — لأنه لا شيء حقيقي يُعرض.','This room shows a real stream only. No channel is connected, so there is no player and no live badge, because there is nothing real to show.'))+'</div>';
-  hon.innerHTML='<b>'+esc(t('ما نحتاجه','What it needs'))+'</b> — '+esc(t('اسم قناة تويتش أو كيك بتاعتك. أول ما يتحدد، نفس الصفحة بتعرض مشغّل القناة الحقيقي، وتبدو شارة «لايف» فقط عندما تكون القناة مباشرة فعلًا.','Your Twitch or Kick channel name. Once it is set, this page shows that channel\'s real player, and a live badge appears only while the channel is actually live.'));
+  hon.innerHTML='<b>'+esc(t('ما نحتاجه','What it needs'))+'</b> — '+esc(t('اسم قناة تويتش أو كيك الخاصة بك. أول ما يتحدد، نفس الصفحة بتعرض مشغّل القناة الحقيقي، وتبدو شارة «لايف» فقط عندما تكون القناة مباشرة فعلًا.','Your Twitch or Kick channel name. Once it is set, this page shows that channel\'s real player, and a live badge appears only while the channel is actually live.'));
  }
  loadThreads().then(function(list){
   var rows=list.filter(function(x){return x.section==='gaming'&&x.sub==='streams'}).slice(0,6);
@@ -834,7 +834,7 @@ function renderNew(sid,subid){
  var imgData='',vidFile='';
  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/s/'+s.id+'">'+esc(secName(s))+'</a></div>'+
   '<form class="form" id="nform" novalidate><h2>'+esc(t('موضوع جديد','New thread'))+'</h2>'+
-  '<p class="hint">'+esc(t('اكتب عنوان واضح وسؤال محدد، وده اللي بيخلي الناس ترد.','A clear title and one specific question is what gets replies.'))+'</p>'+
+  '<p class="hint">'+esc(t('اكتب عنوانًا واضحًا وسؤالًا محددًا، وهذا ما يجعل الناس ترد.','A clear title and one specific question is what gets replies.'))+'</p>'+
   '<label class="field"><span>'+esc(t('القسم','Board'))+'</span><select id="n-sub">'+s.subs.map(function(x){
     return '<option value="'+x.id+'"'+(x.id===subid?' selected':'')+'>'+esc(LANG==='en'?x.en:x.ar)+'</option>'}).join('')+'</select></label>'+
   '<div class="hint" id="n-who">'+esc(whoLine())+'</div>'+signInBtn('n-signin')+
