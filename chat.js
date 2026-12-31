@@ -1,7 +1,7 @@
 /* الدردشة الحية — طبقة المحادثة جوه المنتدى.
    نفس الغرف ونفس الرسائل ونفس التفاعلات اللي في خيط (qalabi.github.io/khayt)،
    قاعدة بيانات واحدة (Supabase)، فالرسالة اللي تتبعت من هنا تظهر هناك والعكس.
-   القراية من غير أي حساب. الكتابة باسم تكتبه مرة واحدة — مفيش جوجل ولا تسجيل دخول. */
+   القراءة دون أي حساب. الكتابة باسم تكتبه مرة واحدة — لا جوجل ولا تسجيل دخول. */
 (function(){
 'use strict';
 var SB={url:'https://bwsjwluapsvwlrpvdiex.supabase.co',key:'sb_publishable_uO8NzkAgx_l5BPnpuIHIlw_iplUiGKM'};
@@ -52,7 +52,7 @@ function rest(path,opt){
   });
 }
 
-/* ---------- rooms: كل قسم في المنتدى ليه غرفة في خيط ---------- */
+/* ---------- rooms: كل قسم في المنتدى له غرفة في خيط ---------- */
 function ensureRooms(){
  return rest('khayt_rooms?select=id').then(function(rows){
   var have={};(rows||[]).forEach(function(r){have[r.id]=1});
@@ -101,7 +101,7 @@ function send(text){
  }).catch(function(){
   S.sending=false;updateComposer();
   var n=document.getElementById('fchat-note');
-  if(n){n.textContent=T('مش قادر يبعت دلوقتي — جرّب تاني.','Could not send — try again.');n.style.color='#c0483c'}
+  if(n){n.textContent=T('لا يمكنه الإرسال الآن — جرّب مرة أخرى.','Could not send — try again.');n.style.color='#c0483c'}
  });
 }
 function toggleRx(id,emoji){
@@ -131,7 +131,7 @@ function maybeNotify(m){
 function markRead(){read[S.room]=0;lss(LS.read,JSON.stringify(read));renderTabs()}
 function askNotif(){
  try{
-  if(!window.Notification){note(T('المتصفح ده مش بيدعم إشعارات.','This browser has no notifications.'));return}
+  if(!window.Notification){note(T('هذا المتصفح لا يدعم الإشعارات.','This browser has no notifications.'));return}
   Notification.requestPermission().then(function(p){
    note(p==='granted'?T('الإشعارات شغالة.','Notifications are on.'):T('الإشعارات مقفولة من المتصفح.','Notifications are blocked in the browser.'));
   });
@@ -169,13 +169,13 @@ function bodyHtml(b){
 function renderStream(){
  var host=document.getElementById('fchat-stream');if(!host)return;
  if(!S.msgs.length){
-  host.innerHTML='<div class="fchat-empty"><b>'+esc(T('مفيش رسائل في الغرفة دي لسه','No messages in this room yet'))+'</b><br>'+
+  host.innerHTML='<div class="fchat-empty"><b>'+esc(T('لا رسائل في هذه الغرفة بعد','No messages in this room yet'))+'</b><br>'+
    esc(T('اكتب أول رسالة، والناس هتشوفها هنا وفي خيط في نفس اللحظة.','Write the first message; people see it here and in Khayt at the same moment.'))+'</div>';
   return;
  }
  var list=S.msgs;
  if(S.q){var q=S.q.toLowerCase();list=S.msgs.filter(function(m){return String(m.body||'').toLowerCase().indexOf(q)>-1||String(m.author||'').toLowerCase().indexOf(q)>-1});
-  if(!list.length){host.innerHTML='<div class="fchat-empty"><b>'+esc(T('مفيش رسالة فيها «'+S.q+'»','No message matches "'+S.q+'"'))+'</b></div>';return}
+  if(!list.length){host.innerHTML='<div class="fchat-empty"><b>'+esc(T('لا رسالة فيها «'+S.q+'»','No message matches "'+S.q+'"'))+'</b></div>';return}
   host.innerHTML='<div class="fchat-day">'+esc(T('نتائج البحث: '+list.length,'Search results: '+list.length))+'</div>'+list.map(function(m){
    return '<div class="fchat-msg"><div class="fchat-av" style="background:'+avColor(m.author)+'">'+esc(initial(m.author))+'</div>'+
     '<div class="fchat-mb"><div class="fchat-who"><b>'+esc(m.author)+'</b><time>'+esc(fmtTime(m.created_at))+'</time>'+
@@ -222,7 +222,7 @@ function updateComposer(){
  var rb=document.getElementById('fchat-repbar'),rt=document.getElementById('fchat-reptxt');
  if(rb&&rt){ if(S.replyTo){rt.textContent=T('بترد على '+S.replyTo.author+': '+S.replyTo.snippet,'Replying to '+S.replyTo.author+': '+S.replyTo.snippet);rb.hidden=false} else rb.hidden=true }
  var note=document.getElementById('fchat-note');
- if(note&&!S.sending)note.textContent=signed?T('بتكتب باسم '+myName()+'.','Writing as '+myName()+'.'):T('القراية مفتوحة للكل. عشان تكتب، سجّل دخولك بحساب.','Reading is open to all. Sign in with an account to write.');
+ if(note&&!S.sending)note.textContent=signed?T('تكتب باسم '+myName()+'.','Writing as '+myName()+'.'):T('القراية مفتوحة للكل. لتكتب، سجّل دخولك بحساب.','Reading is open to all. Sign in with an account to write.');
 }
 
 /* ---------- shell ---------- */

@@ -7,7 +7,7 @@
   /* حساب مجموعة مسار الموحّد (مشروع الهوية). المنتدى بيفضل على مشروعه،
      والربط بيعمل حساب بنفس الإيميل على المشروع الأساسي بكلمة سر يختارها المستخدم مرة واحدة. */
   var UNI = { url: 'https://looepytttvyowhtenmnp.supabase.co', key: 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df' };
-  var LINK_KEY = 'masar.link.state';   /* linked | skipped — بعد كده مفيش طلب تلقائي تاني */
+  var LINK_KEY = 'masar.link.state';   /* linked | skipped — بعد ذلك لا طلب تلقائي آخر */
 
   var L = function (ar, en) { return (document.documentElement.lang === 'en') ? en : ar; };
   var S = { client: null, session: null, profile: null, cbs: [] };
@@ -95,9 +95,9 @@
 
   function errText(e) {
     var m = String((e && e.message) || e || '');
-    if (/Invalid login credentials/i.test(m)) return L('الإيميل أو كلمة المرور مش صح.', 'Wrong email or password.');
+    if (/Invalid login credentials/i.test(m)) return L('البريد الإلكتروني أو كلمة المرور غير صحيحة.', 'Wrong email or password.');
     if (/Email not confirmed/i.test(m)) return L('لازم تأكّد الإيميل الأول — شوف الرسالة في بريدك.', 'Confirm your email first — check your inbox.');
-    if (/already registered|already been registered/i.test(m)) return L('الإيميل ده عليه حساب. جرّب الدخول.', 'That email already has an account. Try signing in.');
+    if (/already registered|already been registered/i.test(m)) return L('هذا البريد له حساب. جرّب تسجيل الدخول.', 'That email already has an account. Try signing in.');
     if (/Password should be at least/i.test(m)) return L('كلمة المرور قصيرة — ٦ حروف على الأقل.', 'Password too short — at least 6 characters.');
     if (/Unable to validate email/i.test(m)) return L('اكتب إيميل صحيح.', 'Enter a valid email.');
     if (/rate limit|too many/i.test(m)) return L('محاولات كتير — استنى شوية.', 'Too many attempts — wait a moment.');
@@ -132,8 +132,8 @@
       provider: 'google',
       options: { redirectTo: location.origin + location.pathname }
     }).then(function (r) {
-      if (r && r.error) say(L('جوجل مش متظبّط على المشروع لسه.', 'Google is not configured on the project yet.'));
-    }).catch(function () { say(L('جوجل مش متظبّط على المشروع لسه.', 'Google is not configured on the project yet.')); });
+      if (r && r.error) say(L('جوجل غير مهيّأ على المشروع بعد.', 'Google is not configured on the project yet.'));
+    }).catch(function () { say(L('جوجل غير مهيّأ على المشروع بعد.', 'Google is not configured on the project yet.')); });
   }
 
   function loadProfile() {
@@ -146,7 +146,7 @@
   }
 
   function fire() { S.cbs.forEach(function (f) { try { f(S.session, S.profile); } catch (e) {} }); }
-  /* الربط: طلب واحد بس في العمر، وبعده زرار في الإعدادات. أي فشل مش بيقفل حاجة. */
+  /* الربط: طلب واحد بس في العمر، وبعده زرار في الإعدادات. أي فشل لا يغلق شيئًا. */
   function linkState() { try { return localStorage.getItem(LINK_KEY) || ''; } catch (e) { return ''; } }
   function setLinkState(v) { try { localStorage.setItem(LINK_KEY, v); } catch (e) {} }
 
@@ -164,7 +164,7 @@
     (function tick() {
       if (document.getElementById('ka-link-wrap')) { S.linkBusy = false; return; }
       if (!authOpen()) { S.linkBusy = false; linkCard(false); return; }
-      if (n++ >= 6) {   /* ~1.5 ثانية ولو النافذة لسه مفتوحة، نقفلها بنفسنا ونعرض البطاقة */
+      if (n++ >= 6) {   /* ~1.5 ثانية وإن كانت النافذة ما زالت مفتوحة، نقفلها بنفسنا ونعرض البطاقة */
         close();
         setTimeout(function () { S.linkBusy = false; linkCard(false); }, 200);
         return;
@@ -182,7 +182,7 @@
   function linkCard(fromSettings) {
     css();
     close();   /* نقفل نافذة الدخول الأول عشان بطاقة الربط متبقاش تحتها */
-    /* بطاقة مستقلة: مش بتستخدم نافذة الدخول، فمفيش حاجة تقدر تمسحها من تحتها */
+    /* بطاقة مستقلة: لا تستخدم نافذة الدخول، فلا شيء يمكنه محوها من تحتها */
     var b = document.getElementById('ka-link-back');
     if (!b) {
       b = document.createElement('div'); b.className = 'ka-back'; b.id = 'ka-link-back';
@@ -199,7 +199,7 @@
         'Your account here keeps working. If you link it, the same email works on Mudaqqiq, Nitaq, Sur and Jobs, with a password you choose.')) + '</p>'
       + '<label class="ka-f">' + esc(L('كلمة سر الحساب الموحّد', 'Masar account password')) + '<input id="ka-lpass" type="password" dir="ltr" autocomplete="new-password"></label>'
       + '<button class="ka-go" type="button" id="ka-ldo">' + esc(L('اربط الحساب', 'Link account')) + '</button>'
-      + '<button class="ka-gg" type="button" id="ka-lskip">' + esc(L('مش دلوقتي', 'Not now')) + '</button>'
+      + '<button class="ka-gg" type="button" id="ka-lskip">' + esc(L('ليس الآن', 'Not now')) + '</button>'
       + '<div class="ka-msg" id="ka-lmsg"></div></div>';
     card.querySelector('.ka-x').onclick = close;
     card.querySelector('#ka-lskip').onclick = function () { if (!fromSettings) setLinkState('skipped'); closeLink(); };
@@ -220,11 +220,11 @@
           uniSignIn(email, v).then(function (ok2) {
             btn.disabled = false;
             if (ok2) { setLinkState('linked'); m.className = 'ka-msg ok'; m.textContent = L('اتربط.', 'Linked.'); setTimeout(closeLink, 1200); }
-            else { setLinkState('skipped'); m.className = 'ka-msg'; m.textContent = L('الإيميل ده عنده حساب موحّد بكلمة سر تانية. تقدر تغيّرها من بوابة مسار، وحسابك هنا شغال عادي.', 'This email already has a Masar account with a different password. You can change it from the Masar portal; your account here keeps working.'); }
+            else { setLinkState('skipped'); m.className = 'ka-msg'; m.textContent = L('هذا البريد له حساب موحّد بكلمة سر أخرى. يمكنك تغييرها من بوابة مسار، وحسابك هنا شغال عادي.', 'This email already has a Masar account with a different password. You can change it from the Masar portal; your account here keeps working.'); }
           });
         } else {
           btn.disabled = false;
-          m.className = 'ka-msg'; m.textContent = L('مش قادر أربط دلوقتي. حسابك هنا شغال عادي، وتقدر تجرب تاني من الإعدادات.', 'Could not link right now. Your account here keeps working; you can retry from settings.');
+          m.className = 'ka-msg'; m.textContent = L('لا أستطيع الربط الآن. حسابك هنا يعمل عاديًا، ويمكنك المحاولة مرة أخرى من الإعدادات.', 'Could not link right now. Your account here keeps working; you can retry from settings.');
         }
       });
     };
@@ -311,7 +311,7 @@
         var rows = (r.data || []);
         host.innerHTML = rows.length ? rows.map(function (m) {
           return '<div><b>#' + esc(m.room) + '</b> — ' + esc(String(m.body || '').slice(0, 90)) + '</div>';
-        }).join('') : '<div>' + esc(L('لسه مفيش رسايل.', 'No messages yet.')) + '</div>';
+        }).join('') : '<div>' + esc(L('لا رسائل بعد.', 'No messages yet.')) + '</div>';
       });
   }
 

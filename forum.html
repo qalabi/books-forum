@@ -445,9 +445,9 @@ function renderMap(){
   '</p><div class="meta"><span id="m-threads">…</span><span id="m-posts">…</span><span>'+esc(t('القراية للكل، والكتابة والتفاعل بحساب','Reading is open to all; posting and reacting need an account'))+'</span></div></section>'+
   '<div class="sec-grid" id="sec-grid"></div>'+
   '<div class="pinblock"><div class="t">'+esc(t('زي ديسكورد: غرف، ردود متداخلة، وتفاعلات','Discord-style: rooms, threaded replies, reactions'))+'</div>'+
-   '<div class="body" style="font-size:14.5px">'+esc(t('كل قسم جواه غرف (#) زي قنوات ديسكورد، والرد على رد بيتداخل تحته، وكل موضوع وكل رد ليه تفاعلات محفوظة في قاعدة بيانات المنتدى.','Every section holds # rooms, a reply to a reply nests under it, and every thread and reply takes reactions saved in the forum database.'))+'</div>'+
+   '<div class="body" style="font-size:14.5px">'+esc(t('كل قسم جواه غرف (#) زي قنوات ديسكورد، والرد على رد بيتداخل تحته، وكل موضوع وكل رد له تفاعلات محفوظة في قاعدة بيانات المنتدى.','Every section holds # rooms, a reply to a reply nests under it, and every thread and reply takes reactions saved in the forum database.'))+'</div>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" href="#/chat/general">💬 '+esc(t('خيط — غرف ونقاش','Khayt — rooms and threads'))+'</a><a class="btn ghost" href="#/members">'+esc(t('الأعضاء','Members'))+'</a><a class="btn ghost" href="#/live">'+esc(t('غرفة البث','Stream room'))+'</a></div></div>'+
-  '<div class="honest"><b>'+esc(t('اللي لسه مش موجود، ومش هنزّقه','What is not here, and will not be faked'))+'</b><div style="margin-top:6px">'+esc(t('حسابات مشتركة، حضور مباشر (نقطة خضرا)، رسائل خاصة، وصوت — الأربعة دول محتاجين سيرفر مش استضافة ثابتة. مفيش ولا واحدة منهم ظاهرة على الصفحة بشكل مزيف.','Shared accounts, live presence (a green dot), direct messages and voice all need a server, not static hosting. None of them is shown here as if it worked.'))+'</div></div>'+
+  '<div class="honest"><b>'+esc(t('ما ليس موجودًا بعد، ولن نزوّره','What is not here, and will not be faked'))+'</b><div style="margin-top:6px">'+esc(t('حسابات مشتركة، حضور مباشر (نقطة خضرا)، رسائل خاصة، وصوت — هذه الأربعة تحتاج خادمًا لا استضافة ثابتة. ولا واحدة منها ظاهرة على الصفحة بشكل مزيف.','Shared accounts, live presence (a green dot), direct messages and voice all need a server, not static hosting. None of them is shown here as if it worked.'))+'</div></div>'+
   '<footer><span>'+esc(t('منتدى','Forum'))+'</span><span>·</span><a href="index.html">'+esc(t('صفحة القراءة والاقتباسات','Reading & quotes page'))+'</a><span>·</span><a href="https://qalabi.github.io/masar/account.html" style="font-weight:600">'
  +esc(t('حسابك في كل المواقع','Your account on all sites'))+'</a></footer>';
 
@@ -474,7 +474,7 @@ function renderMap(){
   var el2=document.getElementById('m-posts');
   if(el2)el2.textContent=t(SECTIONS.length+' أقسام · '+subs+' قسم فرعي',SECTIONS.length+' sections · '+subs+' boards');
  }).catch(function(){
-  grid.innerHTML='<div class="empty"><b>'+esc(t('مش قادرين نحمّل المواضيع دلوقتي','Cannot load threads right now'))+'</b>'+esc(t('جرّب تحديث الصفحة بعد شوية.','Try refreshing in a moment.'))+'</div>';
+  grid.innerHTML='<div class="empty"><b>'+esc(t('لا يمكننا تحميل المواضيع الآن','Cannot load threads right now'))+'</b>'+esc(t('جرّب تحديث الصفحة بعد شوية.','Try refreshing in a moment.'))+'</div>';
  });
 }
 
@@ -501,7 +501,7 @@ function replyNode(p,ps,rxs,depth){
   mediaHtml(p)+
   rxBar(p.thread,p.id,rxs)+
   '<div class="ract"><button type="button" data-reply="'+esc(p.id)+'" data-reply-who="'+esc(p.who)+'">'+esc(t('رد','Reply'))+'</button>'+
-   (MINE.indexOf(String(p.id))>=0?'<button type="button" data-del="'+esc(p.id)+'" data-del-what="'+esc(t('الرد ده','this reply'))+'">'+esc(t('شيل من المنتدى','Remove from forum'))+'</button><span class="delnote">'+esc(t('بيختفي من كل الصفحات، ونسخة منه بتفضل في التخزين','Hides everywhere; a copy stays in storage'))+'</span>':'')+'</div>'+
+   (MINE.indexOf(String(p.id))>=0?'<button type="button" data-del="'+esc(p.id)+'" data-del-what="'+esc(t('هذا الرد','this reply'))+'">'+esc(t('احذف من المنتدى','Remove from forum'))+'</button><span class="delnote">'+esc(t('بيختفي من كل الصفحات، ونسخة منه بتفضل في التخزين','Hides everywhere; a copy stays in storage'))+'</span>':'')+'</div>'+
   (kids.length?'<div class="kids">'+kids.map(function(k){return replyNode(k,ps,rxs,depth+1)}).join('')+'</div>':'')+
   '</div></div>';
  return h;
@@ -530,7 +530,7 @@ function renderSection(sid,subid){
   }
   var el=document.getElementById('list');
   if(!rows.length){
-   el.innerHTML='<div class="empty"><b>'+esc(t('الغرفة دي لسه فاضية','This room is empty'))+'</b>'+
+   el.innerHTML='<div class="empty"><b>'+esc(t('هذه الغرفة فارغة بعد','This room is empty'))+'</b>'+
     esc(t('ابدأ أول موضوع فيها، وسيب سؤال واضح يرد عليه اللي بعده.','Start the first thread and leave a clear question for the next reader.'))+
     '<div style="margin-top:12px"><a class="btn" href="#/new/'+s.id+(subid?'/'+subid:'')+'">'+esc(t('اكتب أول موضوع','Write the first thread'))+'</a></div></div>';
    return;
@@ -540,15 +540,15 @@ function renderSection(sid,subid){
     '<div class="m"><span>'+esc(subName(s,x.sub))+'</span><span>·</span><b>'+esc(x.who)+'</b><span>·</span><span>'+esc(when(x.at))+'</span>'+
     (x.vid?'<span class="tag vid">▶ '+esc(t('فيديو','video'))+'</span>':'')+'</div></div></div>';
   }).join('');
- }).catch(function(){document.getElementById('list').innerHTML='<div class="empty">'+esc(t('مش قادرين نحمّل المواضيع','Cannot load threads'))+'</div>'});
+ }).catch(function(){document.getElementById('list').innerHTML='<div class="empty">'+esc(t('لا يمكننا تحميل المواضيع','Cannot load threads'))+'</div>'});
 }
 
 function renderThread(id){
  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / …</div><div class="thread"><p class="hint">'+esc(t('بيتحمّل…','Loading…'))+'</p></div>';
  Promise.all([getThread(id),getPosts(id),getReactions(id).catch(function(){return []}),loadThreads().catch(function(){return []}),myOwnedIds().catch(function(){return []}),loadDeletedAll().catch(function(){return []})]).then(function(res){
   var th=res[0],ps=(res[1]||[]).filter(function(p){return !isDel(p.id)}),rxs=res[2];
-  if(!th){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty">'+esc(t('الموضوع مش موجود.','Thread not found.'))+'</div>';return}
-  if(isDel('thread:'+id)){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty"><b>'+esc(t('الموضوع ده اتشال من المنتدى.','This thread was removed from the forum.'))+'</b>'+esc(t('صاحبه شاله، ومش بيظهر تاني.','Its author removed it, so it no longer shows.'))+'</div>';return}
+  if(!th){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty">'+esc(t('الموضوع غير موجود.','Thread not found.'))+'</div>';return}
+  if(isDel('thread:'+id)){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty"><b>'+esc(t('هذا الموضوع حُذف من المنتدى.','This thread was removed from the forum.'))+'</b>'+esc(t('صاحبه شاله، ومش بيظهر تاني.','Its author removed it, so it no longer shows.'))+'</div>';return}
   var s=sec(th.section);
   var vid=ytId(th.vid);
   var roots=ps.filter(function(p){return !p.parent||!ps.filter(function(q){return q.id===p.parent}).length});
@@ -559,15 +559,15 @@ function renderThread(id){
    '<div class="body">'+esc(th.body)+'</div>'+
    mediaHtml(th)+
    rxBar(id,id,rxs)+
-   (MINE.indexOf('thread:'+id)>=0?'<div style="margin-top:10px"><button type="button" class="btn ghost" data-del="thread:'+esc(id)+'" data-del-what="'+esc(t('الموضوع ده','this thread'))+'">'+esc(t('شيل الموضوع من المنتدى','Remove thread from forum'))+'</button> <span class="delnote">'+esc(t('بيختفي من كل الصفحات، ونسخة منه بتفضل في التخزين','Hides everywhere; a copy stays in storage'))+'</span></div>':'')+
+   (MINE.indexOf('thread:'+id)>=0?'<div style="margin-top:10px"><button type="button" class="btn ghost" data-del="thread:'+esc(id)+'" data-del-what="'+esc(t('هذا الموضوع','this thread'))+'">'+esc(t('احذف الموضوع من المنتدى','Remove thread from forum'))+'</button> <span class="delnote">'+esc(t('بيختفي من كل الصفحات، ونسخة منه بتفضل في التخزين','Hides everywhere; a copy stays in storage'))+'</span></div>':'')+
    '</article>'+
-   '<div class="replies" id="replies">'+(roots.length?roots.map(function(p){return replyNode(p,ps,rxs,0)}).join(''):'<div class="empty"><b>'+esc(t('مفيش ردود لسه','No replies yet'))+'</b>'+esc(t('كون أول واحد يرد، وسؤالك أو ملاحظتك بتفتح النقاش.','Be the first to reply; a question or a note opens the discussion.'))+'</div>')+'</div>'+
+   '<div class="replies" id="replies">'+(roots.length?roots.map(function(p){return replyNode(p,ps,rxs,0)}).join(''):'<div class="empty"><b>'+esc(t('لا ردود بعد','No replies yet'))+'</b>'+esc(t('كن أول من يرد، وسؤالك أو ملاحظتك بتفتح النقاش.','Be the first to reply; a question or a note opens the discussion.'))+'</div>')+'</div>'+
    replyForm(id,ps.length);
   app.innerHTML='<div class="layout">'+rail(th.section,th.sub)+'<div>'+body+'</div></div>';
   wireReply(id,th);
   wireReactions(id,function(){renderThread(id)});
  }).catch(function(){
-  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty">'+esc(t('مش قادرين نفتح الموضوع دلوقتي.','Cannot open the thread right now.'))+'</div>';
+  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a></div><div class="empty">'+esc(t('لا يمكننا فتح الموضوع الآن.','Cannot open the thread right now.'))+'</div>';
  });
 }
 
@@ -612,9 +612,9 @@ function wireReply(tid,th){
   var vid=embR?(embR.k==='yt'?embR.id:document.getElementById('r-vid').value.trim()):'';
   var msg=document.getElementById('r-msg');
   function bad(m){msg.className='msg err';msg.textContent=m}
-  if(!who){var a=khaytAuth();if(a)a.open('in');return bad(t('سجّل دخولك الأول عشان ترد.','Sign in first to reply.'));}
+  if(!who){var a=khaytAuth();if(a)a.open('in');return bad(t('سجّل دخولك أولًا لتتمكن من الرد.','Sign in first to reply.'));}
   if(!body&&!imgData&&!vidFile&&!embR)return bad(t('اكتب الرد أو حط صورة أو فيديو.','Write a reply, or add an image or video.'));
-  if(document.getElementById('r-vid').value&&!embR)return bad(t('لينك الفيديو مش مفهوم. حط لينك يوتيوب أو فيميو.','That video link is not recognised. Use a YouTube or Vimeo link.'));
+  if(document.getElementById('r-vid').value&&!embR)return bad(t('رابط الفيديو غير مفهوم. ضع رابط يوتيوب أو فيميو.','That video link is not recognised. Use a YouTube or Vimeo link.'));
   var btn=document.getElementById('r-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Posting…');
   var fields={thread:fStr(tid),body:fStr(body||' '),who:fStr(who),created:fTs(Date.now())};
   if(vidFile)fields.img=fStr(vidFile);
@@ -643,7 +643,7 @@ function khaytUser(){var a=khaytAuth();return a&&a.user?a.user:null}
 function khaytName(){var a=khaytAuth();if(!a)return '';return a.displayName||(a.user&&a.user.email?a.user.email.split('@')[0]:'')}
 function whoLine(){
  var n=khaytName();
- return n?t('بتكتب باسم '+n+'.','Posting as '+n+'.'):t('القراية مفتوحة للكل. عشان تنشر، سجّل دخولك بحساب.','Reading is open to all. Sign in with an account to post.');
+ return n?t('تكتب باسم '+n+'.','Posting as '+n+'.'):t('القراية مفتوحة للكل. لتتمكن من النشر، سجّل دخولك بحساب.','Reading is open to all. Sign in with an account to post.');
 }
 function signInBtn(id){
  return '<button type="button" class="btn ghost" id="'+id+'">'+esc(t('سجّل دخولك','Sign in'))+'</button>';
@@ -662,7 +662,7 @@ function wireWho(whoId,signId){
  var a=khaytAuth();
  if(a){ if(a.init)a.init().then(upd).catch(function(){}); if(a.onChange)a.onChange(upd); }
 }
-/* نوع الملف الحقيقي من أول بايتات — مش من الامتداد */
+/* نوع الملف الحقيقي من أول بايتات — لا من الامتداد */
 function magicOk(buf){
  var b=new Uint8Array(buf);
  return {
@@ -684,15 +684,15 @@ function myMsgCount(){
 function uploadMedia(file,onProg){
  return new Promise(function(res,rej){
   var a=khaytAuth(),u=khaytUser();
-  if(!u)return rej({msg:t('سجّل دخولك الأول عشان ترفع ملف.','Sign in first to upload a file.')});
+  if(!u)return rej({msg:t('سجّل دخولك أولًا لترفع ملفًا.','Sign in first to upload a file.')});
   var isVid=/^video\//.test(file.type||'')||/\.(mp4|webm|mov)$/i.test(file.name||'');
   if(isVid&&file.size>MAX_VID)return rej({msg:t('الفيديو أكبر من ٥٠ ميجا. ارفعه على يوتيوب وحط اللينك هنا.','That video is over 50 MB. Upload it to YouTube and put the link here.')});
   if(!isVid&&file.size>MAX_IMG)return rej({msg:t('الصورة أكبر من ٨ ميجا. جرّب صورة أصغر.','That image is over 8 MB. Try a smaller one.')});
   var fr=new FileReader();
   fr.onload=function(){
    var m=magicOk(fr.result);
-   if(isVid&&!(m.mp4||m.webm))return rej({msg:t('ده مش فيديو mp4 أو webm حقيقي.','That is not a real mp4 or webm video.')});
-   if(!isVid&&!(m.jpg||m.png||m.gif||m.webp))return rej({msg:t('ده مش صورة أو GIF حقيقي.','That is not a real image or GIF.')});
+   if(isVid&&!(m.mp4||m.webm))return rej({msg:t('هذا ليس فيديو mp4 أو webm حقيقيًا.','That is not a real mp4 or webm video.')});
+   if(!isVid&&!(m.jpg||m.png||m.gif||m.webp))return rej({msg:t('هذه ليست صورة أو GIF حقيقيًا.','That is not a real image or GIF.')});
    var ext=m.mp4?'mp4':m.webm?'webm':m.gif?'gif':m.png?'png':m.webp?'webp':'jpg';
    var path=u.id+'/'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
    var xhr=new XMLHttpRequest();
@@ -706,7 +706,7 @@ function uploadMedia(file,onProg){
     if(xhr.status>=200&&xhr.status<300)res({url:SB.url+'/storage/v1/object/public/forum-media/'+path,kind:isVid?'video':'image'});
     else rej({msg:t('الرفع ما نجحش: ','Upload failed: ')+xhr.status});
    };
-   xhr.onerror=function(){rej({msg:t('مش قادرين نرفع الملف دلوقتي.','Cannot upload the file right now.')})};
+   xhr.onerror=function(){rej({msg:t('لا يمكننا رفع الملف الآن.','Cannot upload the file right now.')})};
    xhr.send(file);
   };
   fr.readAsArrayBuffer(file.slice(0,16));
@@ -735,7 +735,7 @@ function hookMedia(input,kind,prevId,vprevId,cb){
    myMsgCount().then(function(n){
     if(n<MIN_MSGS_FOR_VIDEO){
      box.className='msg err';
-     box.textContent=t('رفع الفيديو لسه مقفول على حسابك. شارك ٣ رسايل في المنتدى الأول، أو حط لينك يوتيوب من دلوقتي.','Video upload is locked on your account for now. Post 3 messages in the forum first, or use a YouTube link right away.');
+     box.textContent=t('رفع الفيديو مغلق على حسابك بعد. شارك ٣ رسائل في المنتدى أولًا، أو ضع رابط يوتيوب من الآن.','Video upload is locked on your account for now. Post 3 messages in the forum first, or use a YouTube link right away.');
      input.value='';
      return;
     }
@@ -768,12 +768,12 @@ function membersData(){
 function renderMembers(){
  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / '+esc(t('الأعضاء','Members'))+'</div>'+
   '<div class="list-head"><h2>'+esc(t('الأعضاء','Members'))+'</h2></div>'+
-  '<p class="hint">'+esc(t('الأسماء دي مبنية من المواضيع والردود اللي منشورة فعلاً على المنتدى. مفيش حسابات ومفيش أرقام مخترعة.','These names come from threads and replies actually posted here. There are no accounts and no invented numbers.'))+'</p>'+
+  '<p class="hint">'+esc(t('هذه الأسماء مبنية من المواضيع والردود المنشورة فعلًا على المنتدى. لا حسابات ولا أرقام مخترعة.','These names come from threads and replies actually posted here. There are no accounts and no invented numbers.'))+'</p>'+
   '<div class="mgrid" id="mgrid"><div class="empty">'+esc(t('بيتحمّل…','Loading…'))+'</div></div>'+
-  '<p class="hint" style="margin-top:14px">'+esc(t('كل واحد يكتب موضوع أو رد هنا بيظهر في الصفحة دي لوحده، بأرقامه الحقيقية — مش محتاج تسجيل ولا موافقة. عشان كده الصفحة بتتملي مع المشاركات، ومش هنحط أسماء أو أرقام مش حقيقية عشان تبان مليانة.','Everyone who posts a thread or a reply appears here on their own, with their real counts. No sign-up and no approval needed, so the page fills as people post. We will not add names or numbers that are not real to make it look busy.'))+'</p>';
+  '<p class="hint" style="margin-top:14px">'+esc(t('كل من يكتب موضوعًا أو ردًا هنا يظهر في هذه الصفحة وحده، بأرقامه الحقيقية — دون حاجة إلى تسجيل أو موافقة. لذلك تمتلئ الصفحة مع المشاركات، ولن نضع أسماء أو أرقامًا غير حقيقية لتظهر ممتلئة.','Everyone who posts a thread or a reply appears here on their own, with their real counts. No sign-up and no approval needed, so the page fills as people post. We will not add names or numbers that are not real to make it look busy.'))+'</p>';
  membersData().then(function(d){
   var g=document.getElementById('mgrid');
-  if(!d.list.length){g.innerHTML='<div class="empty"><b>'+esc(t('مفيش أعضاء لسه','No members yet'))+'</b>'+esc(t('أول موضوع أو رد بيظهر اسم صاحبه هنا.','The first thread or reply puts a name here.'))+'</div>';return}
+  if(!d.list.length){g.innerHTML='<div class="empty"><b>'+esc(t('لا أعضاء بعد','No members yet'))+'</b>'+esc(t('أول موضوع أو رد يظهر اسم صاحبه هنا.','The first thread or reply puts a name here.'))+'</div>';return}
   g.innerHTML=d.list.map(function(m){
    return '<a class="mcard" href="#/m/'+encodeURIComponent(m.who)+'" style="color:var(--ink)"><div class="av" style="background:'+avColor(m.who)+'">'+esc(initials(m.who))+'</div>'+
     '<div style="min-width:0"><div class="who">'+esc(m.who)+'</div>'+
@@ -781,20 +781,20 @@ function renderMembers(){
     '<div class="sub">'+esc(t('آخر نشاط ','Last active ')+when(m.last))+'</div>'+
     '<div class="badges">'+badgesFor(m,d.minAt)+'</div></div></a>';
   }).join('');
- }).catch(function(){document.getElementById('mgrid').innerHTML='<div class="empty">'+esc(t('مش قادرين نحمّل الأعضاء','Cannot load members'))+'</div>'});
+ }).catch(function(){document.getElementById('mgrid').innerHTML='<div class="empty">'+esc(t('لا يمكننا تحميل الأعضاء','Cannot load members'))+'</div>'});
 }
 function renderMember(who){
  var name=decodeURIComponent(who);
  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/members">'+esc(t('الأعضاء','Members'))+'</a> / '+esc(name)+'</div><div class="empty">'+esc(t('بيتحمّل…','Loading…'))+'</div>';
  membersData().then(function(d){
   var m=d.list.filter(function(x){return x.who===name})[0];
-  if(!m){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/members">'+esc(t('الأعضاء','Members'))+'</a></div><div class="empty">'+esc(t('مفيش عضو بالاسم ده.','No member by that name.'))+'</div>';return}
+  if(!m){app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/members">'+esc(t('الأعضاء','Members'))+'</a></div><div class="empty">'+esc(t('لا عضو بهذا الاسم.','No member by that name.'))+'</div>';return}
   var mine=d.threads.filter(function(x){return x.who===name});
   app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <a href="#/members">'+esc(t('الأعضاء','Members'))+'</a> / '+esc(name)+'</div>'+
    '<article class="thread"><div style="display:flex;gap:12px;align-items:center"><div class="av" style="width:52px;height:52px;font-size:20px;background:'+avColor(name)+'">'+esc(initials(name))+'</div>'+
    '<div><h1 style="margin:0">'+esc(name)+'</h1><div class="meta" style="margin:4px 0 0">'+esc(t(m.threads+' موضوع · '+m.replies+' رد',''+m.threads+' threads · '+m.replies+' replies'))+' · '+esc(t('آخر نشاط ','last active ')+when(m.last))+'</div></div></div>'+
    '<div class="badges">'+badgesFor(m,d.minAt)+'</div>'+
-   '<div class="honest" style="background:var(--canvas);border-color:var(--line);color:var(--ink-2)">'+esc(t('الملف ده مبني من المشاركات المنشورة بالاسم ده، مش من حساب. أي حد بيكتب نفس الاسم بيظهر هنا.','This page is built from posts published under this name, not from an account. Anyone typing the same name appears here.'))+'</div>'+
+   '<div class="honest" style="background:var(--canvas);border-color:var(--line);color:var(--ink-2)">'+esc(t('هذا الملف مبني من المشاركات المنشورة بهذا الاسم، لا من حساب. وأي أحد يكتب الاسم نفسه يظهر هنا.','This page is built from posts published under this name, not from an account. Anyone typing the same name appears here.'))+'</div>'+
    (mine.length?'<div style="margin-top:14px"><div class="t">'+esc(t('مواضيعه','Their threads'))+'</div>'+mine.map(function(x){return '<div style="padding:6px 0;border-bottom:1px solid var(--line)"><a href="#/t/'+x.id+'" style="font-weight:700;color:var(--ink)">'+esc(x.title)+'</a> <span class="when">'+esc(when(x.at))+'</span></div>'}).join('')+'</div>':'')+
    '</article>';
  });
@@ -811,21 +811,21 @@ function renderLive(){
  if(LIVE.twitch){
   box.innerHTML='<div class="frame"><iframe src="https://player.twitch.tv/?channel='+encodeURIComponent(LIVE.twitch)+'&parent='+location.hostname+'&autoplay=false" allowfullscreen title="Twitch"></iframe></div>'+
    '<p class="hint" style="margin:8px 0 0">'+esc(t('قناة تويتش: ','Twitch channel: '))+esc(LIVE.twitch)+' · <a href="https://twitch.tv/'+encodeURIComponent(LIVE.twitch)+'" target="_blank" rel="noopener">Twitch</a></p>';
-  hon.innerHTML='<b>'+esc(t('ده بث حقيقي','This is a real stream'))+'</b> — '+esc(t('المشغّل ده بيوريك حالة القناة زي ما هي على تويتش. لو القناة مش لايف، المشغّل بيقول كده.','The player shows the channel exactly as Twitch reports it. If the channel is offline, the player says so.'));
+  hon.innerHTML='<b>'+esc(t('هذا بث حقيقي','This is a real stream'))+'</b> — '+esc(t('يعرض هذا المشغّل حالة القناة كما هي على تويتش. وإن لم تكن القناة مباشرة، يقول المشغّل ذلك.','The player shows the channel exactly as Twitch reports it. If the channel is offline, the player says so.'));
  } else if(LIVE.kick){
   box.innerHTML='<div class="frame"><iframe src="https://player.kick.com/'+encodeURIComponent(LIVE.kick)+'" allowfullscreen title="Kick"></iframe></div>'+
    '<p class="hint" style="margin:8px 0 0">'+esc(t('قناة كيك: ','Kick channel: '))+esc(LIVE.kick)+' · <a href="https://kick.com/'+encodeURIComponent(LIVE.kick)+'" target="_blank" rel="noopener">Kick</a></p>';
-  hon.innerHTML='<b>'+esc(t('ده بث حقيقي','This is a real stream'))+'</b> — '+esc(t('المشغّل بيوريك القناة زي ما هي على كيك.','The player shows the channel as Kick reports it.'));
+  hon.innerHTML='<b>'+esc(t('هذا بث حقيقي','This is a real stream'))+'</b> — '+esc(t('المشغّل بيوريك القناة زي ما هي على كيك.','The player shows the channel as Kick reports it.'));
  } else {
-  box.innerHTML='<div class="empty" style="border-style:solid"><b>'+esc(t('مفيش قناة متصلة','No channel is connected'))+'</b>'+
-   esc(t('الغرفة دي بتعرض بث حقيقي بس. مفيش قناة متصلة، فمفيش مشغّل ومفيش شارة «لايف» — عشان مفيش حاجة حقيقية تتعرض.','This room shows a real stream only. No channel is connected, so there is no player and no live badge, because there is nothing real to show.'))+'</div>';
-  hon.innerHTML='<b>'+esc(t('إيه اللي محتاجينه','What it needs'))+'</b> — '+esc(t('اسم قناة تويتش أو كيك بتاعتك. أول ما يتحدد، نفس الصفحة بتعرض مشغّل القناة الحقيقي، وشارة «لايف» بتظهر بس لما القناة تكون لايف فعلاً.','Your Twitch or Kick channel name. Once it is set, this page shows that channel\'s real player, and a live badge appears only while the channel is actually live.'));
+  box.innerHTML='<div class="empty" style="border-style:solid"><b>'+esc(t('لا قناة متصلة','No channel is connected'))+'</b>'+
+   esc(t('هذه الغرفة تعرض بثًا حقيقيًا فقط. لا قناة متصلة، فلا مشغّل ولا شارة «لايف» — لأنه لا شيء حقيقي يُعرض.','This room shows a real stream only. No channel is connected, so there is no player and no live badge, because there is nothing real to show.'))+'</div>';
+  hon.innerHTML='<b>'+esc(t('ما نحتاجه','What it needs'))+'</b> — '+esc(t('اسم قناة تويتش أو كيك بتاعتك. أول ما يتحدد، نفس الصفحة بتعرض مشغّل القناة الحقيقي، وشارة «لايف» بتظهر بس لما القناة تكون لايف فعلاً.','Your Twitch or Kick channel name. Once it is set, this page shows that channel\'s real player, and a live badge appears only while the channel is actually live.'));
  }
  loadThreads().then(function(list){
   var rows=list.filter(function(x){return x.section==='gaming'&&x.sub==='streams'}).slice(0,6);
   var el=document.getElementById('livethreads');
   el.innerHTML=rows.length?rows.map(function(x){return '<div class="trow"><div class="txt"><h3><a href="#/t/'+x.id+'">'+esc(x.title)+'</a></h3><div class="m"><b>'+esc(x.who)+'</b><span>·</span><span>'+esc(when(x.at))+'</span></div></div></div>'}).join(''):
-   '<div class="empty">'+esc(t('مفيش مواضيع في غرفة البث لسه.','No threads in the stream room yet.'))+'</div>';
+   '<div class="empty">'+esc(t('لا مواضيع في غرفة البث بعد.','No threads in the stream room yet.'))+'</div>';
  }).catch(function(){});
 }
 
@@ -838,12 +838,12 @@ function renderNew(sid,subid){
   '<label class="field"><span>'+esc(t('القسم','Board'))+'</span><select id="n-sub">'+s.subs.map(function(x){
     return '<option value="'+x.id+'"'+(x.id===subid?' selected':'')+'>'+esc(LANG==='en'?x.en:x.ar)+'</option>'}).join('')+'</select></label>'+
   '<div class="hint" id="n-who">'+esc(whoLine())+'</div>'+signInBtn('n-signin')+
-  '<label class="field"><span>'+esc(t('العنوان','Title'))+'</span><input id="n-title" maxlength="140" placeholder="'+esc(t('مثلًا: إزاي أبدأ في ماينكرافت؟','e.g. How do I start in Minecraft?'))+'"></label>'+
+  '<label class="field"><span>'+esc(t('العنوان','Title'))+'</span><input id="n-title" maxlength="140" placeholder="'+esc(t('مثلًا: كيف أبدأ في ماينكرافت؟','e.g. How do I start in Minecraft?'))+'"></label>'+
   '<label class="field"><span>'+esc(t('الموضوع','Body'))+'</span><textarea id="n-body" maxlength="4000"></textarea></label>'+
   '<div class="row2"><label class="field"><span>'+esc(t('صورة أو GIF (اختياري)','Image or GIF (optional)'))+'</span><input id="n-img" type="file" accept="image/*"></label>'+
   '<label class="field"><span>'+esc(t('لينك يوتيوب أو فيميو (اختياري)','YouTube or Vimeo link (optional)'))+'</span><input id="n-vid" placeholder="https://youtu.be/…"></label></div>'+
   '<label class="field"><span>'+esc(t('فيديو قصير من جهازك (اختياري، لحد ٥٠ ميجا)','Short video from your device (optional, up to 50 MB)'))+'</span><input id="n-vfile" type="file" accept="video/mp4,video/webm,video/quicktime"></label>'+
-  '<p class="hint">'+esc(t('مقاطع طويلة مش بنستضيفها: ارفعها على يوتيوب وحط اللينك.','We do not host long videos: upload them to YouTube and put the link.'))+'</p>'+
+  '<p class="hint">'+esc(t('المقاطع الطويلة لا نستضيفها: ارفعها على يوتيوب وضع الرابط.','We do not host long videos: upload them to YouTube and put the link.'))+'</p>'+
   '<img class="preview" id="n-prev" alt=""><div id="n-vprev"></div>'+
   '<button class="btn" type="submit" id="n-go">'+esc(t('انشر الموضوع','Publish thread'))+'</button><div class="msg" id="n-msg"></div></form>';
  hookMedia(document.getElementById('n-img'),'image','n-prev','n-vprev',function(u){imgData=u});
@@ -858,10 +858,10 @@ function renderNew(sid,subid){
   var vid=emb?(emb.k==='yt'?emb.id:document.getElementById('n-vid').value.trim()):'';
   var msg=document.getElementById('n-msg');
   function bad(m){msg.className='msg err';msg.textContent=m}
-  if(!who){var a=khaytAuth();if(a)a.open('in');return bad(t('سجّل دخولك الأول عشان تنشر.','Sign in first to post.'));}
+  if(!who){var a=khaytAuth();if(a)a.open('in');return bad(t('سجّل دخولك أولًا لتتمكن من النشر.','Sign in first to post.'));}
   if(title.length<4)return bad(t('العنوان قصير.','Title is too short.'));
   if(body.length<10)return bad(t('اكتب سطرين على الأقل في الموضوع.','Write at least a couple of lines.'));
-  if(document.getElementById('n-vid').value&&!emb)return bad(t('لينك الفيديو مش مفهوم. حط لينك يوتيوب أو فيميو.','That video link is not recognised. Use a YouTube or Vimeo link.'));
+  if(document.getElementById('n-vid').value&&!emb)return bad(t('رابط الفيديو غير مفهوم. ضع رابط يوتيوب أو فيميو.','That video link is not recognised. Use a YouTube or Vimeo link.'));
   var btn=document.getElementById('n-go');btn.disabled=true;btn.textContent=t('بيتنشر…','Publishing…');
   var fields={section:fStr(s.id),sub:fStr(document.getElementById('n-sub').value),title:fStr(title),body:fStr(body),who:fStr(who),created:fTs(Date.now())};
   if(vidFile)fields.img=fStr(vidFile);
@@ -897,7 +897,7 @@ function renderSearch(q){
    var nv=v.toLowerCase();
    var rows=list.filter(function(x){ return ((x.title||'')+' '+(x.body||'')).toLowerCase().indexOf(nv)>=0; });
    if(!rows.length){
-    host.innerHTML='<div class="empty"><b>'+esc(t('مفيش موضوع فيه الكلمة دي','No thread contains that word'))+'</b>'+esc(t('جرّب كلمة أقصر، أو شوف الأقسام.','Try a shorter word, or browse the sections.'))+'</div>';
+    host.innerHTML='<div class="empty"><b>'+esc(t('لا موضوع فيه هذه الكلمة','No thread contains that word'))+'</b>'+esc(t('جرّب كلمة أقصر، أو شوف الأقسام.','Try a shorter word, or browse the sections.'))+'</div>';
     return;
    }
    host.innerHTML='<div class="threads">'+rows.map(function(x){
@@ -905,7 +905,7 @@ function renderSearch(q){
     return '<div class="trow"><div class="txt"><h3><a href="#/t/'+x.id+'">'+esc(x.title)+'</a></h3>'+
      '<div class="m"><span>'+esc(sx?secName(sx):x.section)+'</span><span>·</span><b>'+esc(x.who)+'</b><span>·</span><span>'+esc(when(x.at))+'</span></div></div></div>';
    }).join('')+'</div>';
-  }).catch(function(){ host.innerHTML='<div class="empty">'+esc(t('مش قادرين ندوّر دلوقتي','Cannot search right now'))+'</div>'; });
+  }).catch(function(){ host.innerHTML='<div class="empty">'+esc(t('لا يمكننا البحث الآن','Cannot search right now'))+'</div>'; });
  }
  inp.addEventListener('input',function(){ clearTimeout(inp._t); inp._t=setTimeout(run,220); });
  document.getElementById('sform').addEventListener('submit',function(e){ e.preventDefault(); run(); });
@@ -917,7 +917,7 @@ function renderVideos(sid){
  app.innerHTML='<div class="crumbs"><a href="#/">'+esc(t('الأقسام','Sections'))+'</a> / <span>'+esc(t('فيديو','Video'))+'</span></div>'+
   '<div class="list-head"><h2>▶ '+esc(t('الفيديو','Video'))+'</h2>'+
   '<a class="btn ghost" href="#/new/gaming/streams">'+esc(t('موضوع جديد','New thread'))+'</a></div>'+
-  '<p class="hint">'+esc(t('كل موضوع فيه لينك يوتيوب أو فيميو بيظهر هنا، مقسّم على الأقسام. الفيديو مش بيتحمّل غير لما تدوس عليه.','Every thread with a YouTube or Vimeo link shows up here, split by section. Nothing loads until you press play.'))+'</p>'+
+  '<p class="hint">'+esc(t('كل موضوع فيه لينك يوتيوب أو فيميو بيظهر هنا، مقسّم على الأقسام. الفيديو لا يُحمَّل إلا عند الضغط عليه.','Every thread with a YouTube or Vimeo link shows up here, split by section. Nothing loads until you press play.'))+'</p>'+
   '<div class="sub-list" style="margin:6px 0 14px"><a href="#/video"'+(sid?'':' style="border-color:var(--ink)"')+'>'+esc(t('الكل','All'))+'</a>'+
   SECTIONS.map(function(x){return '<a href="#/video/'+x.id+'"'+(x.id===sid?' style="border-color:var(--ink)"':'')+'>'+esc(secName(x))+'</a>'}).join('')+'</div>'+
   '<div id="vlist"><div class="empty">'+esc(t('بيتحمّل…','Loading…'))+'</div></div>';
@@ -925,17 +925,17 @@ function renderVideos(sid){
   var rows=list.filter(function(x){var m=mediaOf(x);return m&&m.kind==='video'&&(!sid||x.section===sid)});
   var el=document.getElementById('vlist');
   if(!el)return;
-  if(!rows.length){el.innerHTML='<div class="empty"><b>'+esc(t('مفيش فيديوهات هنا لسه','No videos here yet'))+'</b>'+esc(t('أول موضوع فيه لينك يوتيوب أو فيميو بيظهر في التبويب ده.','The first thread with a YouTube or Vimeo link shows up in this tab.'))+'</div>';return}
+  if(!rows.length){el.innerHTML='<div class="empty"><b>'+esc(t('لا فيديوهات هنا بعد','No videos here yet'))+'</b>'+esc(t('أول موضوع فيه رابط يوتيوب أو فيميو يظهر في هذا التبويب.','The first thread with a YouTube or Vimeo link shows up in this tab.'))+'</div>';return}
   el.innerHTML='<div class="vgrid">'+rows.map(function(x){
    var sx=sec(x.section);
    return '<article class="vitem">'+mediaHtml(x)+
     '<h3><a href="#/t/'+x.id+'">'+esc(x.title)+'</a></h3>'+
     '<div class="m"><span>'+esc(sx?secName(sx):x.section)+'</span><span>·</span><b>'+esc(x.who)+'</b><span>·</span><span>'+esc(when(x.at))+'</span></div></article>';
   }).join('')+'</div>';
- }).catch(function(){var el=document.getElementById('vlist');if(el)el.innerHTML='<div class="empty">'+esc(t('مش قادرين نحمّل الفيديوهات','Cannot load videos'))+'</div>'});
+ }).catch(function(){var el=document.getElementById('vlist');if(el)el.innerHTML='<div class="empty">'+esc(t('لا يمكننا تحميل الفيديوهات','Cannot load videos'))+'</div>'});
 }
 
-/* ---------- إشعارات الردود (بهوية الحساب مش بالاسم) ---------- */
+/* ---------- إشعارات الردود (بهوية الحساب لا بالاسم) ---------- */
 var LS_SEEN='bf-notices-seen', LS_CLAIM='bf-claim-v1';
 function ntSeen(){try{return localStorage.getItem(LS_SEEN)||''}catch(e){return ''}}
 function ntSetSeen(v){try{localStorage.setItem(LS_SEEN,v)}catch(e){}}
@@ -985,7 +985,7 @@ function notifyReply(o){
  return ntRest('khayt_notices',JSON.stringify([{thread_id:String(o.threadId||''),thread_title:String(o.threadTitle||'').slice(0,140),parent_id:String(o.parentKey),to_name:String(o.toName||''),from_name:khaytName()||'',from_uid:a.session.user.id,excerpt:String(o.excerpt||'').slice(0,160)}]))
   .then(function(r){return r.ok}).catch(function(){return false});
 }
-/* ---------- مسح منشور: بيتحقق من الملكية في القاعدة، مش من الاسم ---------- */
+/* ---------- مسح منشور: يتحقق من الملكية في القاعدة، لا من الاسم ---------- */
 var MINE=[], DELETED=null;
 function myOwnedIds(){
  if(!ntAuth()||!ntUid())return Promise.resolve([]);
@@ -1018,7 +1018,7 @@ document.addEventListener('click',function(e){
  b.disabled=true;
  deleteMine(key,what).then(function(ok){
   if(ok){location.reload()}
-  else{b.disabled=false;alert(t('مش قادرين نمسحه دلوقتي.','Could not delete it right now.'))}
+  else{b.disabled=false;alert(t('لا يمكننا حذفه الآن.','Could not delete it right now.'))}
  });
 });
 
@@ -1034,7 +1034,7 @@ function ntRender(rows){
     return '<a class="nt-i" href="#/t/'+encodeURIComponent(r.thread_id)+'" data-nt="'+esc(r.created_at)+'">'+
      '<div class="nt-t">'+esc(r.from_name+t(' رد عليك',' replied to you'))+'</div>'+
      '<div class="nt-x">'+esc(r.thread_title||'')+(r.excerpt?' — '+esc(r.excerpt):'')+'</div></a>';
-  }).join(''):'<div class="nt-e">'+esc(t('مفيش ردود عليك لسه.','No replies to you yet.'))+'</div>');
+  }).join(''):'<div class="nt-e">'+esc(t('لا ردود عليك بعد.','No replies to you yet.'))+'</div>');
 }
 function ntLoad(){
  var bell=document.getElementById('nt-bell');
