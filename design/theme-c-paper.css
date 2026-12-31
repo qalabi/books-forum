@@ -1,0 +1,36 @@
+/* C — دافي ورقي: كريمي، طيني و زيتوني، عناوين سيريف، إحساس تحريري */
+:root{
+  --ink:#2e2620; --ink-2:#6b5f54; --ink-3:#8a7d71;
+  --canvas:#f6efe4; --card:#fdf9f2;
+  --line:#e2d7c6; --line-2:#d3c5b0;
+  --accent:#a8543a; --accent-2:#bd6a4c; --soft:#f3e2d9;
+  --warm:#5d6b4a; --warm-soft:#e8ecdf;
+  --ok:#5d6b4a; --ok-soft:#e8ecdf;
+  --r:4px;
+  --font-display:'Amiri',Georgia,serif;
+}
+html,body{background:var(--canvas)!important;color:var(--ink)!important;
+  background-image:radial-gradient(700px 400px at 90% -10%,rgba(168,84,58,.06),transparent 60%)!important}
+h1,h2,h3,h4,.file-header h1,.v4-head h2,.file-group>h3,.v4-card h3,.file-card h1{
+  font-family:var(--font-display)!important;font-weight:700!important;letter-spacing:0!important}
+h1,.file-header h1{font-size:clamp(34px,4.4vw,60px)!important;line-height:1.16!important}
+.card,.v4-card,.file-group,.panel,.q-card,.file-card,.sidecard,article{
+  background:var(--card)!important;border:1px solid var(--line)!important;
+  border-radius:var(--r)!important;box-shadow:0 1px 0 var(--line)!important}
+a{color:var(--accent)!important;text-decoration-color:rgba(168,84,58,.35)!important}
+.btn-primary,button[type=submit]{background:var(--accent)!important;color:#fff8f2!important}
+.tag,.badge,.chip{background:var(--warm-soft)!important;color:var(--warm)!important;border:1px solid #d8dfcb!important}
+/* الهيرو: معالجة ورقية دافية، والنص بنّي غامق */
+.file-header{min-height:clamp(300px,32vw,420px)!important;background-image:
+  linear-gradient(to left, rgba(246,239,228,.93) 0%, rgba(246,239,228,.80) 45%, rgba(246,239,228,.42) 75%, rgba(246,239,228,.20) 100%),
+  url(../hero-books.webp)!important;border-color:var(--line)!important;border-radius:4px!important}
+.file-title{color:#2e2620!important;text-shadow:none!important}
+.file-intro{color:#5b5045!important}
+.file-fact{color:var(--accent)!important}
+/* أزرار الإرسال: نص واضح على الأكسنت، والمعطّل شفاف قليلًا */
+button.go,button.ok,.btn-primary{background:var(--accent)!important;color:#fff!important;border:0!important}
+button.go:disabled{opacity:.55!important}
+/* أزرار على شكل روابط: النص لازم يبان على الأكسنت */
+a.fm-cta,a.btn,a.button,.fm-cta,.btn{color:#fff!important}
+a.fm-cta{background:var(--accent)!important}
+a.btn.ghost,.btn.ghost{background:transparent!important;color:var(--accent)!important;border:1px solid var(--line-2)!important}

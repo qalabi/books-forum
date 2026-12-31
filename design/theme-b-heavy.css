@@ -1,0 +1,33 @@
+/* B — غامق ثقيل: أسود شبه صلب، ذهبي كهرماني، عناوين سيريف، كثافة أعلى */
+:root{
+  --ink:#f4f1ea; --ink-2:#b3ada1; --ink-3:#8d877c;
+  --canvas:#0b0b0d; --card:#151518;
+  --line:#2a2a2f; --line-2:#3a3a41;
+  --accent:#e0a23c; --accent-2:#f2bd63; --soft:rgba(224,162,60,.13);
+  --warm:#e0a23c; --warm-soft:rgba(224,162,60,.10);
+  --ok:#8fd6a8; --ok-soft:rgba(143,214,168,.12);
+  --r:6px;
+  --font-display:'Amiri',Georgia,serif;
+}
+html,body{background:var(--canvas)!important;color:var(--ink)!important;background-image:none!important}
+h1,h2,h3,h4,.file-header h1,.v4-head h2,.file-group>h3,.v4-card h3,.file-card h1{
+  font-family:var(--font-display)!important;font-weight:700!important;letter-spacing:0!important}
+h1,.file-header h1{font-size:clamp(36px,4.6vw,64px)!important;line-height:1.12!important}
+.card,.v4-card,.file-group,.panel,.q-card,.file-card,.sidecard,article{
+  background:var(--card)!important;border:1px solid var(--line)!important;
+  border-radius:var(--r)!important;box-shadow:none!important}
+a{color:var(--accent)!important}
+.btn-primary,button[type=submit]{background:var(--accent)!important;color:#161000!important;font-weight:700!important}
+.tag,.badge,.chip{background:transparent!important;color:var(--accent)!important;border:1px solid var(--line-2)!important}
+/* الهيرو: تعتيم أثقل مع لمسة كهرمانية، والعنوان سيريف كبير */
+.file-header{background-image:
+  linear-gradient(to left, rgba(11,11,13,.94) 0%, rgba(11,11,13,.78) 42%, rgba(11,11,13,.40) 75%, rgba(11,11,13,.18) 100%),
+  url(../hero-books.webp)!important;border-color:var(--line)!important;border-radius:6px!important}
+.file-title{color:#f4f1ea!important;text-shadow:0 2px 18px rgba(0,0,0,.6)!important}
+.file-intro{color:#cfc9bd!important}
+.file-fact{color:var(--accent)!important}
+button.go,button.ok,.btn-primary{background:var(--accent)!important;color:#161000!important;border:0!important;font-weight:700!important}
+button.go:disabled{opacity:.5!important}
+a.fm-cta,a.btn,a.button,.fm-cta,.btn{color:#161000!important}
+a.fm-cta{background:var(--accent)!important;font-weight:700!important}
+a.btn.ghost,.btn.ghost{background:transparent!important;color:var(--accent)!important;border:1px solid var(--line-2)!important}

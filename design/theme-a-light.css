@@ -1,0 +1,35 @@
+/* A — فاتح هادي: ورق أبيض، حبر أخضر داكن، مساحات واسعة، بلا زخرفة */
+:root{
+  --ink:#16211f; --ink-2:#5a6a66; --ink-3:#7b8a86;
+  --canvas:#fbfbf9; --card:#ffffff;
+  --line:#e4e7e2; --line-2:#d3d8d2;
+  --accent:#0f6b5c; --accent-2:#12826f; --soft:#e6f2ee;
+  --warm:#9a6b1f; --warm-soft:#f6efe1;
+  --ok:#0f6b5c; --ok-soft:#e6f2ee;
+  --r:14px;
+  --font-display:'IBM Plex Sans Arabic',system-ui,sans-serif;
+}
+html,body{background:var(--canvas)!important;color:var(--ink)!important;background-image:none!important}
+h1,h2,h3,h4,.file-header h1,.v4-head h2,.file-group>h3,.v4-card h3,.file-card h1{
+  font-family:var(--font-display)!important;font-weight:600!important;letter-spacing:-.01em}
+h1,.file-header h1{font-size:clamp(32px,4vw,54px)!important;line-height:1.18!important}
+.card,.v4-card,.file-group,.panel,.q-card,.file-card,.sidecard,article{
+  background:var(--card)!important;border:1px solid var(--line)!important;
+  border-radius:var(--r)!important;box-shadow:0 1px 2px rgba(20,30,25,.04)!important}
+a{color:var(--accent)!important}
+button,.btn,.pill{border-radius:10px!important;box-shadow:none!important}
+.btn-primary,button[type=submit]{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.tag,.badge,.chip{background:var(--soft)!important;color:var(--accent)!important;border:1px solid #cfe6df!important}
+/* الهيرو: نفس الصورة بمعالجة فاتحة، والنص حبر غامق */
+.file-header{background-image:linear-gradient(to left, rgba(238,244,241,.95) 0%, rgba(238,244,241,.88) 45%, rgba(238,244,241,.62) 78%, rgba(238,244,241,.35) 100%), url(../hero-books.webp)!important;
+  url(../hero-books.webp)!important;border-color:var(--line)!important;background-color:#eef4f1!important;border-inline-start:3px solid var(--accent)!important}
+.file-title{color:#16211f!important;text-shadow:none!important}
+.file-intro{color:#4a5a56!important}
+.file-fact{color:var(--accent)!important}
+/* أزرار الإرسال: نص واضح على الأكسنت، والمعطّل شفاف قليلًا */
+button.go,button.ok,.btn-primary{background:var(--accent)!important;color:#fff!important;border:0!important}
+button.go:disabled{opacity:.55!important}
+/* أزرار على شكل روابط: النص لازم يبان على الأكسنت */
+a.fm-cta,a.btn,a.button,.fm-cta,.btn{color:#fff!important}
+a.fm-cta{background:var(--accent)!important}
+a.btn.ghost,.btn.ghost{background:transparent!important;color:var(--accent)!important;border:1px solid var(--line-2)!important}
