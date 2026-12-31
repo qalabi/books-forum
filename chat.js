@@ -218,11 +218,11 @@ function render(){renderTabs();renderStream();updateComposer()}
 function updateComposer(){
  var signed=!!me();
  var btn=document.getElementById('fchat-send');
- if(btn){btn.disabled=S.sending||!signed;btn.textContent=S.sending?T('بيبعت…','Sending…'):(signed?T('إرسال','Send'):T('سجّل دخولك','Sign in'))}
+ if(btn){btn.disabled=S.sending||!signed;btn.textContent=S.sending?T('جارٍ الإرسال…','Sending…'):(signed?T('إرسال','Send'):T('سجّل دخولك','Sign in'))}
  var rb=document.getElementById('fchat-repbar'),rt=document.getElementById('fchat-reptxt');
- if(rb&&rt){ if(S.replyTo){rt.textContent=T('بترد على '+S.replyTo.author+': '+S.replyTo.snippet,'Replying to '+S.replyTo.author+': '+S.replyTo.snippet);rb.hidden=false} else rb.hidden=true }
+ if(rb&&rt){ if(S.replyTo){rt.textContent=T('ترد على '+S.replyTo.author+': '+S.replyTo.snippet,'Replying to '+S.replyTo.author+': '+S.replyTo.snippet);rb.hidden=false} else rb.hidden=true }
  var note=document.getElementById('fchat-note');
- if(note&&!S.sending)note.textContent=signed?T('تكتب باسم '+myName()+'.','Writing as '+myName()+'.'):T('القراية مفتوحة للكل. لتكتب، سجّل دخولك بحساب.','Reading is open to all. Sign in with an account to write.');
+ if(note&&!S.sending)note.textContent=signed?T('تكتب باسم '+myName()+'.','Writing as '+myName()+'.'):T('القراءة مفتوحة للجميع. وللكتابة، سجّل دخولك بحساب.','Reading is open to all. Sign in with an account to write.');
 }
 
 /* ---------- shell ---------- */

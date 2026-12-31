@@ -1,5 +1,5 @@
 /* خيط + المنتدى: تسجيل دخول حقيقي على سوبابيز (إيميل/باسورد + جوجل).
-   القراية مفتوحة للزائر. الكتابة والتفاعل بحساب مسجّل.
+   القراءة مفتوحة للزائر، والكتابة والتفاعل بحساب مسجّل.
    بيستخدم نفس عميل سوبابيز اللي الصفحة بتستخدمه لو اتبعت في init، وإلا بيعمل واحد. */
 (function () {
   'use strict';
@@ -67,14 +67,14 @@
       + '<div class="ka-tabs"><button type="button" class="ka-tab ' + (isUp ? '' : 'on') + '" data-mode="in">' + esc(L('دخول', 'Sign in')) + '</button>'
       + '<button type="button" class="ka-tab ' + (isUp ? 'on' : '') + '" data-mode="up">' + esc(L('حساب جديد', 'New account')) + '</button></div>'
       + (isUp ? '<label class="ka-f">' + esc(L('الاسم الذي يظهر', 'Display name')) + '<input id="ka-name" maxlength="40" autocomplete="nickname"></label>' : '')
-      + '<label class="ka-f">' + esc(L('الإيميل', 'Email')) + '<input id="ka-email" type="email" autocomplete="email" dir="ltr"></label>'
+      + '<label class="ka-f">' + esc(L('البريد', 'Email')) + '<input id="ka-email" type="email" autocomplete="email" dir="ltr"></label>'
       + '<label class="ka-f">' + esc(L('كلمة المرور', 'Password')) + '<input id="ka-pass" type="password" autocomplete="' + (isUp ? 'new-password' : 'current-password') + '" dir="ltr"></label>'
       + '<button class="ka-go" type="button" id="ka-go">' + esc(isUp ? L('أنشئ الحساب', 'Create account') : L('دخول', 'Sign in')) + '</button>'
       + '<div class="ka-or">' + esc(L('أو', 'or')) + '</div>'
       + '<button class="ka-gg" type="button" id="ka-google"><span style="font-weight:800">G</span> ' + esc(L('سجّل بجوجل', 'Continue with Google')) + '</button>'
       + '<div class="ka-msg' + (msg && msg.ok ? ' ok' : '') + '" id="ka-msg">' + esc(msg ? msg.text : '') + '</div>'
-      + (isUp ? '<div class="ka-note">' + esc(L('هنبعتلك رسالة تأكيد على بريدك — لازم تفتحها وتأكّد الإيميل قبل أول دخول.', 'We will email you a confirmation link — open it and confirm before your first sign-in.')) + '</div>' : '')
-      + '<div class="ka-note">' + esc(L('القراية مفتوحة للجميع. الكتابة والتفاعل بحساب.', 'Reading is open to everyone. Writing and reactions need an account.')) + '</div>'
+      + (isUp ? '<div class="ka-note">' + esc(L('سنرسل إليك رسالة تأكيد على بريدك — افتحها وأكّد بريدك قبل أول دخول.', 'We will email you a confirmation link — open it and confirm before your first sign-in.')) + '</div>' : '')
+      + '<div class="ka-note">' + esc(L('القراءة مفتوحة للجميع، والكتابة والتفاعل بحساب.', 'Reading is open to everyone. Writing and reactions need an account.')) + '</div>'
       + '</div>';
 
     card.querySelector('.ka-x').onclick = closeLink;
@@ -96,12 +96,12 @@
   function errText(e) {
     var m = String((e && e.message) || e || '');
     if (/Invalid login credentials/i.test(m)) return L('البريد الإلكتروني أو كلمة المرور غير صحيحة.', 'Wrong email or password.');
-    if (/Email not confirmed/i.test(m)) return L('لازم تأكّد الإيميل الأول — شوف الرسالة في بريدك.', 'Confirm your email first — check your inbox.');
-    if (/already registered|already been registered/i.test(m)) return L('هذا البريد له حساب. جرّب تسجيل الدخول.', 'That email already has an account. Try signing in.');
-    if (/Password should be at least/i.test(m)) return L('كلمة المرور قصيرة — ٦ حروف على الأقل.', 'Password too short — at least 6 characters.');
-    if (/Unable to validate email/i.test(m)) return L('اكتب إيميل صحيح.', 'Enter a valid email.');
-    if (/rate limit|too many/i.test(m)) return L('محاولات كتير — استنى شوية.', 'Too many attempts — wait a moment.');
-    return m || L('حصلت مشكلة، جرّب تاني.', 'Something went wrong, try again.');
+    if (/Email not confirmed/i.test(m)) return L('يجب تأكيد البريد أولًا — انظر الرسالة في بريدك.', 'Confirm your email first — check your inbox.');
+    if (/already registered|already been registered/i.test(m)) return L('هذا البريد له حساب. حاول تسجيل الدخول.', 'That email already has an account. Try signing in.');
+    if (/Password should be at least/i.test(m)) return L('كلمة المرور قصيرة — ٦ أحرف على الأقل.', 'Password too short — at least 6 characters.');
+    if (/Unable to validate email/i.test(m)) return L('اكتب بريدًا صحيحًا.', 'Enter a valid email.');
+    if (/rate limit|too many/i.test(m)) return L('محاولات كثيرة — انتظر قليلًا.', 'Too many attempts — wait a moment.');
+    return m || L('حدثت مشكلة، حاول مرة أخرى.', 'Something went wrong, try again.');
   }
 
   function submit(mode, card) {
@@ -110,7 +110,7 @@
     var nameEl = card.querySelector('#ka-name');
     var name = nameEl ? (nameEl.value || '').trim() : '';
     var btn = card.querySelector('#ka-go');
-    if (!email || !pass) { say(L('اكتب الإيميل وكلمة المرور.', 'Enter email and password.')); return; }
+    if (!email || !pass) { say(L('اكتب البريد وكلمة المرور.', 'Enter email and password.')); return; }
     btn.disabled = true;
     var p = mode === 'up'
       ? S.client.auth.signUp({ email: email, password: pass, options: { data: { display_name: name || email.split('@')[0] }, emailRedirectTo: location.origin + location.pathname } })
@@ -213,7 +213,7 @@
           setLinkState('linked');
           uniJoin(r.at, r.user).then(function () {
             btn.disabled = false;
-            m.className = 'ka-msg ok'; m.textContent = L('اتربط. نفس الإيميل شغال على كل مواقع المجموعة.', 'Linked. The same email now works across the group.');
+            m.className = 'ka-msg ok'; m.textContent = L('تم الربط. البريد نفسه يعمل على كل مواقع المجموعة.', 'Linked. The same email now works across the group.');
             setTimeout(closeLink, 1400);
           });
         } else if (r && r.exists) {

@@ -373,7 +373,7 @@ var I18N={
 'حكايات ناس حقيقية، وكتابات عن حياتهم.':'Stories of real people, and writing about their lives.',
 'يوم الشعر':'Poetry day',
 'بيت شعر أو جملة موزونة عجبتك، من أي كتاب.':'A verse or a rhythmical line you liked, from any book.',
-'يوم القراية الهادية':'Quiet reading day',
+'يوم القراءة الهادئة':'Quiet reading day',
 'كتاب قصير أو فصل واحد تقراه في هدوء.':'A short book or a single chapter, read in calm.',
 'يوم الرواية الرومانسية':'Romance novel day',
 'حكايات حب وروايات رومانسية، واقتباسات منها.':'Love stories and romance novels, with quotes from them.',
@@ -469,7 +469,7 @@ var I18N={
 'مثلًا: دار النشر، الطبعة الثانية':'e.g. the publisher, second edition',
 'اكتب جملة أطول من ذلك.':'Write a longer sentence than that.',
 'الحد الأقصى 600 حرف.':'600 characters max.',
-'اللينكات ممنوعة في الاقتباسات.':'Links are not allowed in quotes.',
+'الروابط ممنوعة في الاقتباسات.':'Links are not allowed in quotes.',
 'أرقام التواصل ممنوعة في الاقتباسات.':'Phone numbers are not allowed in quotes.',
 'فيه حروف مكررة كتير.':'Too many repeated characters.',
 'استنى شوية قبل ما تنشر تاني.':'Wait a moment before posting again.'
@@ -514,7 +514,7 @@ var THEMES=[
  {day:'الثلاثاء',name:'يوم الخيال العلمي',line:'عوالم مستقبلية وتكنولوجيا، وأسئلة عن القادم.'},
  {day:'الأربعاء',name:'يوم السيرة والذكريات',line:'حكايات ناس حقيقية، وكتابات عن حياتهم.'},
  {day:'الخميس',name:'يوم الشعر',line:'بيت شعر أو جملة موزونة عجبتك، من أي كتاب.'},
- {day:'الجمعة',name:'يوم القراية الهادية',line:'كتاب قصير أو فصل واحد تقراه في هدوء.'},
+ {day:'الجمعة',name:'يوم القراءة الهادئة',line:'كتاب قصير أو فصل واحد تقراه في هدوء.'},
  {day:'السبت',name:'يوم الرواية الرومانسية',line:'حكايات حب وروايات رومانسية، واقتباسات منها.'}
 ];
 var today=THEMES[new Date().getDay()];
@@ -548,7 +548,7 @@ Object.assign(I18N, {
 'البداية':'Start',
 'لا مشاركات من الزوار بعد':'No visitor posts yet',
 'اكتب أول اقتباس':'Write the first quote',
-'شوف تبويب العرض التجريبي':'Open the demo tab',
+'افتح تبويب العرض التجريبي':'Open the demo tab',
 'لماذا هنا':'Why here',
 'أشياء لن تجدها في منتدى كتب آخر':'Things you will not find in another book forum',
 'لا حساب ولا تسجيل دخول':'No account and no sign-in',
@@ -608,7 +608,7 @@ Object.assign(I18N, {
 'الفصول 9 إلى 12':'Chapters 9 to 12',
 'الخميس، 24 ديسمبر':'Thursday, 24 December',
 'الفصول 13 إلى 16 والختام':'Chapters 13 to 16 and the close',
-'اشترك في القراية':'Join the read',
+'اشترك في القراءة':'Join the read',
 'الجدول مقترح للعرض التجريبي، ولا يُرسل إلى أحد.':'The schedule is a demo suggestion and is not sent anywhere.',
 'جدول الأسبوع':'Week schedule',
 'القادم في الأيام السبعة المقبلة':'What is coming in the next seven days',
@@ -625,7 +625,7 @@ Object.assign(I18N, {
 'غرفة القراءة المباشرة':'Live reading room',
 'جلسة كل خميس 9 مساءً، وبعدها نقاش':'A session every Thursday at 9 pm, followed by a discussion',
 'الخميس، 31 ديسمبر · 9:00 م':'Thursday, 31 December · 9:00 pm',
-'القراية: الفصول 1 إلى 4':'Reading: chapters 1 to 4',
+'القراءة: الفصول 1 إلى 4':'Reading: chapters 1 to 4',
 'بعدها نقاش مفتوح تحت الجلسة':'Then an open discussion under the session',
 'حمّل المواعيد':'Download the times',
 'الجلسة الماضية · النقاش مفتوح · ما تكتبه يُحفظ على جهازك فقط، ولا يُرسل إلى أحد':'Last session · discussion open · what you write is saved on your device only and is not sent anywhere',
@@ -635,7 +635,7 @@ Object.assign(I18N, {
 'صفحات المؤلفين':'Author pages',
 'لكل مؤلف صفحة فيها كتاباته واقتباساته':'Every author has a page with their books and quotes',
 'ظل الفانوس':'Lantern Shadow',
-'شوف اقتباساته':'See their quotes',
+'اعرض اقتباساته':'See their quotes',
 'شاعرة تجريبية':'Demo poet',
 'بتكتب شعر حر، وبتنشر هنا اقتباسات من دواوينها.':'Writes free verse and posts quotes from her collections here.',
 'ديوان تجريبي':'Demo collection',
@@ -842,7 +842,7 @@ function esc(s){var d=document.createElement('div');d.textContent=s;return d.inn
 function spamCheck(s){
  if(!s||s.length<2)return T('اكتب جملة أطول من ذلك.');
  if(s.length>600)return T('الحد الأقصى 600 حرف.');
- if(/https?:\/\/|www\.|\.com|\.net|\.org|t\.me|wa\.me|bit\.ly/i.test(s))return T('اللينكات ممنوعة في الاقتباسات.');
+ if(/https?:\/\/|www\.|\.com|\.net|\.org|t\.me|wa\.me|bit\.ly/i.test(s))return T('الروابط ممنوعة في الاقتباسات.');
  if(/(\+?\d[\d\s\-]{7,})/.test(s))return T('أرقام التواصل ممنوعة في الاقتباسات.');
  if(/([\u0600-\u06FFa-zA-Z0-9])\1{6,}/.test(s))return T('فيه حروف مكررة كتير.');
  return '';
@@ -1518,7 +1518,7 @@ function guard(txt){
  var s=String(txt||'').trim();
  if(s.length<2)return t('اكتب شيئًا أطول من ذلك.','Write a little more than that.');
  if(s.length>600)return t('الحد الأقصى 600 حرف.','600 characters max.');
- if(/https?:\/\/|www\.|\.com|\.net|\.org|t\.me|wa\.me|bit\.ly/i.test(s))return t('اللينكات ممنوعة هنا.','Links are not allowed here.');
+ if(/https?:\/\/|www\.|\.com|\.net|\.org|t\.me|wa\.me|bit\.ly/i.test(s))return t('الروابط ممنوعة هنا.','Links are not allowed here.');
  if(/(\+?\d[\d\s\-]{7,})/.test(s))return t('أرقام التواصل ممنوعة.','Phone numbers are not allowed.');
  if(/([\u0600-\u06FFa-zA-Z0-9])\1{6,}/.test(s))return t('فيه حروف مكررة كتير.','Too many repeated characters.');
  return '';
@@ -1593,7 +1593,7 @@ function groupHtml(){
   rows+='<div class="v4-row '+cls+'"><span class="d">'+esc(dateT(d))+'</span><span class="c">'+esc(L()==='en'?w.en:w.ar)+'</span><span class="s">'+esc(st)+'</span></div>';
  });
  if(!th.length)rows='<div class="v4-row"><span class="c">'+esc(t('لا جلسات محددة هذا الشهر.','No sessions set for this month.'))+'</span></div>';
- var btn='<button class="v4-btn'+(S.groupread?' is-on':'')+'" data-act="group">'+esc(S.groupread?t('أنت مشارك ✓','You are in ✓'):t('اشترك في القراية','Join the group read'))+'</button>';
+ var btn='<button class="v4-btn'+(S.groupread?' is-on':'')+'" data-act="group">'+esc(S.groupread?t('أنت مشارك ✓','You are in ✓'):t('اشترك في القراءة','Join the group read'))+'</button>';
  return sec('group',t('قراءة جماعية','Group read'),t('نقرأ كتاب الشهر بجدول واضح','We read the book of the month on a set schedule'),true,
   '<p style="font-size:15px;color:var(--ink-2);margin:0 0 4px">'+esc(t('الكتاب: ظل الفانوس. جلسة كل خميس ٩ مساءً بتوقيت جهازك، والفصول بتتقسم على أربع أسابيع.','Book: Lantern Shadow. A session every Thursday at 9 pm your device time, with the chapters split over four weeks.'))+'</p>'+
   '<div class="v4-rows">'+rows+'</div>'+btn,
@@ -1605,7 +1605,7 @@ function weekHtml(){
   var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
   var ev=[];
   if(d.getDay()===4)ev.push(t('غرفة القراءة المباشرة ٩ م','Live reading room, 9 pm'));
-  th.forEach(function(x,j){if(dkey(x)===dkey(d))ev.push(t('جلسة القراية الجماعية: ','Group read session: ')+(L()==='en'?WEEKS[j].en:WEEKS[j].ar))});
+  th.forEach(function(x,j){if(dkey(x)===dkey(d))ev.push(t('جلسة القراءة الجماعية: ','Group read session: ')+(L()==='en'?WEEKS[j].en:WEEKS[j].ar))});
   if(dkey(me)===dkey(d))ev.push(t('آخر يوم في تحدي الشهر','Last day of the month challenge'));
   if(!ev.length){empty.push(d);continue}
   count++;
@@ -1656,7 +1656,7 @@ function roomHtml(){
   '<span class="avs">'+(L()==='en'?['N','S','O','Y']:['ن','س','ع','ي']).map(function(c){return '<i>'+c+'</i>'}).join('')+'</span></div>'+
   '<h3>'+esc(dateT(ns))+' · '+esc(t('9:00 م','9:00 pm'))+'</h3>'+
   '<p>'+esc(t('جلسة نصية 45 دقيقة على كتاب الشهر: نقرأ الفصول نفسها في الوقت نفسه، وكل واحد يكتب حيث توقف. لا صوت ولا فيديو.','A 45 minute text session on the book of the month: we read the same chapters at the same time and each person writes what stopped them. No audio, no video.'))+'</p>'+
-  '<div class="agenda"><div>'+esc(t('القراية: ','Reading: '))+(L()==='en'?WEEKS[0].en:WEEKS[0].ar)+'</div>'+
+  '<div class="agenda"><div>'+esc(t('القراءة: ','Reading: '))+(L()==='en'?WEEKS[0].en:WEEKS[0].ar)+'</div>'+
   '<div>'+esc(t('بعدها نقاش مفتوح تحت الجلسة','Then an open discussion under the session'))+'</div></div>'+
   '<div class="acts"><button class="v4-btn" data-act="ics">'+esc(t('حمّل المواعيد','Download the times'))+'</button>'+
   '<button class="v4-btn ghost" data-act="goto" data-id="room-talk">'+esc(t('النقاش','The discussion'))+'</button></div></div>';
@@ -1671,7 +1671,7 @@ function authorsHtml(){
   var o=L()==='en'?a.en:a.ar;
   return '<article class="v4-card v4-author"><h3>'+esc(o.n)+'</h3><p>'+esc(o.b)+'</p>'+
    '<div class="w">'+a.works.map(function(w){return '<span class="v4-chip">'+esc(w)+'</span>'}).join('')+'</div>'+
-   '<button class="v4-btn" data-act="author" data-id="'+a.id+'">'+esc(t('شوف اقتباساته','See their quotes'))+'</button></article>';
+   '<button class="v4-btn" data-act="author" data-id="'+a.id+'">'+esc(t('اعرض اقتباساته','See their quotes'))+'</button></article>';
  }).join('');
  return sec('authors',t('صفحات المؤلفين','Author pages'),t('لكل مؤلف صفحة فيها كتاباته واقتباساته','Each author gets a page with their work and quotes'),true,
   '<div class="v4-grid">'+cards+'</div>',
@@ -1790,7 +1790,7 @@ function meHtml(){
         '<div class="v4-head"><h2 class="v4-h">'+esc(t('لا مشاركات من الزوار بعد','No visitor posts yet'))+'</h2></div>'+
         '<p>'+esc(t('المنتدى بيبدأ بأول اقتباس: اكتب جملة أعجبتك ورقم صفحتها، وستظهر بعد المراجعة. أتريد أن ترى شكل المنتدى حين يمتلئ؟ افتح تبويب «عرض تجريبي».','The forum starts with a first quote: write a line you liked and its page number, and it appears after review. Want to see the forum when it fills up? Open the “Demo” tab.'))+'</p>'+
         '<div class="bf-start-actions"><button type="button" class="v4-btn solid" id="bf-start-write">'+esc(t('اكتب أول اقتباس','Write the first quote'))+'</button>'+
-        '<button type="button" class="v4-btn" id="bf-start-demo">'+esc(t('شوف تبويب العرض التجريبي','Open the demo tab'))+'</button></div>';
+        '<button type="button" class="v4-btn" id="bf-start-demo">'+esc(t('افتح تبويب العرض التجريبي','Open the demo tab'))+'</button></div>';
       var first=main.querySelector('section.file-group, section.v4-sec');
       if(first&&first.parentNode)first.parentNode.insertBefore(card,first);else main.appendChild(card);
       var w=document.getElementById('bf-start-write'),d=document.getElementById('bf-start-demo');
